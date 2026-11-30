@@ -14,8 +14,8 @@ export default function Certifications() {
   return (
     <AppLayout>
       <HeadElement
-        pageTitle='Certifications & Education | Golden Ogbeka'
-        description='Academic degrees, professional certifications, and training achievements by Golden Ogbeka, Senior Software Engineer.'
+        pageTitle={t('common:seo.certifications.title')}
+        description={t('common:seo.certifications.description')}
         breadcrumb={[
           { name: 'Golden Ogbeka', url: '/' },
           { name: t('common:certifications.title'), url: '/certifications' },

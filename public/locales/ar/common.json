@@ -52,5 +52,19 @@
   "a11y.expandImage": "عرض بملء الشاشة",
   "a11y.showSlide": "عرض لقطة الشاشة {{number}}",
   "projectDetail.moreProjects": "مشاريع أخرى",
-  "projectDetail.viewAllProjects": "عرض جميع المشاريع"
+  "projectDetail.viewAllProjects": "عرض جميع المشاريع",
+  "seo.home.title": "Golden Ogbeka | مهندس برمجيات أول · حوكمة تقنية المعلومات والقيادة التقنية",
+  "seo.home.description": "مهندس برمجيات أول يركز على حوكمة تقنية المعلومات والقيادة التقنية، ويبني برمجيات مصرفية آمنة وحسنة الحوكمة.",
+  "seo.projects.title": "جميع المشاريع | Golden Ogbeka",
+  "seo.projects.description": "قائمة كاملة بالمشاريع التي أنجزها Golden Ogbeka.",
+  "seo.experiences.title": "الخبرة المهنية | Golden Ogbeka",
+  "seo.experiences.description": "الخبرة المهنية والأدوار التي شغلها Golden Ogbeka.",
+  "seo.openSource.title": "مشاريع مفتوحة المصدر | Golden Ogbeka",
+  "seo.openSource.description": "مجموعة من المستودعات والمكتبات والقوالب مفتوحة المصدر التي أنشأها Golden Ogbeka وشاركها مع مجتمع المطورين.",
+  "seo.certifications.title": "الشهادات والتعليم | Golden Ogbeka",
+  "seo.certifications.description": "الدرجات الأكاديمية والشهادات المهنية والإنجازات التدريبية لـ Golden Ogbeka، مهندس البرمجيات الأول.",
+  "seo.blog.title": "المدونة | Golden Ogbeka",
+  "seo.blog.description": "أفكار حول الهندسة والذكاء الاصطناعي وحرفة البرمجيات بقلم Golden Ogbeka.",
+  "seo.404.title": "404 | Golden Ogbeka",
+  "seo.404.description": "الصفحة التي تبحث عنها غير موجودة."
 }

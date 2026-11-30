@@ -52,5 +52,19 @@
   "a11y.expandImage": "全画面で表示",
   "a11y.showSlide": "スクリーンショット {{number}} を表示",
   "projectDetail.moreProjects": "その他のプロジェクト",
-  "projectDetail.viewAllProjects": "すべてのプロジェクトを見る"
+  "projectDetail.viewAllProjects": "すべてのプロジェクトを見る",
+  "seo.home.title": "Golden Ogbeka | シニアソフトウェアエンジニア · IT ガバナンスとテクノロジーリーダーシップ",
+  "seo.home.description": "IT ガバナンスとテクノロジーリーダーシップを専門とし、安全で適切に統制された銀行向けソフトウェアを構築するシニアソフトウェアエンジニア。",
+  "seo.projects.title": "すべてのプロジェクト | Golden Ogbeka",
+  "seo.projects.description": "Golden Ogbeka が手がけたプロジェクトの一覧。",
+  "seo.experiences.title": "職務経歴 | Golden Ogbeka",
+  "seo.experiences.description": "Golden Ogbeka の職務経歴と担当してきた役職。",
+  "seo.openSource.title": "オープンソースプロジェクト | Golden Ogbeka",
+  "seo.openSource.description": "Golden Ogbeka が開発し、開発者コミュニティに公開しているオープンソースのリポジトリ、ライブラリ、テンプレート集。",
+  "seo.certifications.title": "資格と学歴 | Golden Ogbeka",
+  "seo.certifications.description": "シニアソフトウェアエンジニア Golden Ogbeka の学位、専門資格、研修実績。",
+  "seo.blog.title": "ブログ | Golden Ogbeka",
+  "seo.blog.description": "Golden Ogbeka によるエンジニアリング、AI、ソフトウェアづくりについての考察。",
+  "seo.404.title": "404 | Golden Ogbeka",
+  "seo.404.description": "お探しのページは存在しません。"
 }

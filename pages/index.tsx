@@ -1,5 +1,6 @@
 import type { NextPage } from 'next';
 import React from 'react';
+import { useTranslation } from 'next-i18next';
 import AppLayout from '../components/layout/AppLayout';
 import HeadElement from '../components/layout/HeadElement';
 import Intro from '../components/pages/Home/Intro';
@@ -14,6 +15,8 @@ import FeaturedBlogPosts from '../components/pages/Home/FeaturedBlogPosts';
 import { reveal } from '../functions/animation';
 
 const Home: NextPage = () => {
+  const { t } = useTranslation('common');
+
   React.useEffect(() => {
     window.addEventListener('scroll', reveal, { passive: true });
     reveal();
@@ -22,7 +25,10 @@ const Home: NextPage = () => {
 
   return (
     <AppLayout>
-      <HeadElement pageTitle='Golden Ogbeka | Senior Software Engineer · IT Governance & Technology Leadership' />
+      <HeadElement
+        pageTitle={t('seo.home.title')}
+        description={t('seo.home.description')}
+      />
       <Intro />
       <CareerSignal />
       <StatementOfValue />

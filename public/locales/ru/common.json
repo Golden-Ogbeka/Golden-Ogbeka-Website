@@ -52,5 +52,19 @@
   "a11y.expandImage": "Открыть на весь экран",
   "a11y.showSlide": "Показать скриншот {{number}}",
   "projectDetail.moreProjects": "Другие проекты",
-  "projectDetail.viewAllProjects": "Все проекты"
+  "projectDetail.viewAllProjects": "Все проекты",
+  "seo.home.title": "Golden Ogbeka | Старший инженер-программист · IT-управление и технологическое лидерство",
+  "seo.home.description": "Старший инженер-программист, специализирующийся на IT-управлении и технологическом лидерстве, создаёт безопасное и надёжно управляемое банковское ПО.",
+  "seo.projects.title": "Все проекты | Golden Ogbeka",
+  "seo.projects.description": "Полный список проектов, созданных Golden Ogbeka.",
+  "seo.experiences.title": "Опыт работы | Golden Ogbeka",
+  "seo.experiences.description": "Профессиональный опыт и должности Golden Ogbeka.",
+  "seo.openSource.title": "Проекты с открытым исходным кодом | Golden Ogbeka",
+  "seo.openSource.description": "Коллекция репозиториев, библиотек и шаблонов с открытым исходным кодом, созданных Golden Ogbeka для сообщества разработчиков.",
+  "seo.certifications.title": "Сертификаты и образование | Golden Ogbeka",
+  "seo.certifications.description": "Учёные степени, профессиональные сертификаты и достижения в обучении Golden Ogbeka, старшего инженера-программиста.",
+  "seo.blog.title": "Блог | Golden Ogbeka",
+  "seo.blog.description": "Размышления Golden Ogbeka об инженерии, ИИ и мастерстве разработки ПО.",
+  "seo.404.title": "404 | Golden Ogbeka",
+  "seo.404.description": "Страница, которую вы ищете, не существует."
 }

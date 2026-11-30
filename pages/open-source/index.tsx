@@ -40,8 +40,8 @@ const OpenSourcePage: NextPage = () => {
   return (
     <AppLayout>
       <HeadElement
-        pageTitle='Open Source Projects | Golden Ogbeka'
-        description='A collection of open source repositories, libraries, and templates built and shared by Golden Ogbeka with the developer community.'
+        pageTitle={t('common:seo.openSource.title')}
+        description={t('common:seo.openSource.description')}
         breadcrumb={[
           { name: 'Golden Ogbeka', url: '/' },
           { name: t('openSource:title'), url: '/open-source' },

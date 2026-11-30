@@ -9,8 +9,8 @@ export default function Projects() {
   return (
     <AppLayout>
       <HeadElement
-        pageTitle='All Projects | Golden Ogbeka'
-        description='A complete list of projects built by Golden Ogbeka'
+        pageTitle={t('common:seo.projects.title')}
+        description={t('common:seo.projects.description')}
         breadcrumb={[
           { name: 'Golden Ogbeka', url: '/' },
           { name: t('common:nav.projects'), url: '/projects' },

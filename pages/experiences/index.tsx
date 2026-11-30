@@ -23,8 +23,8 @@ export default function Experiences() {
   return (
     <AppLayout>
       <HeadElement
-        pageTitle='Professional Experience | Golden Ogbeka'
-        description='My professional work experience and roles.'
+        pageTitle={t('common:seo.experiences.title')}
+        description={t('common:seo.experiences.description')}
         breadcrumb={[
           { name: 'Golden Ogbeka', url: '/' },
           { name: t('common:nav.experience'), url: '/experiences' },

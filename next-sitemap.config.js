@@ -2,7 +2,7 @@
 module.exports = {
   siteUrl: 'https://www.goldenogbeka.com',
   generateRobotsTxt: true,
-  exclude: ['/404'],
+  exclude: ['/404', '/*/404'],
   robotsTxtOptions: {
     policies: [
       { userAgent: '*', allow: '/' },

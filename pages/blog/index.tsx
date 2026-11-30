@@ -141,8 +141,8 @@ export default function Blog() {
   return (
     <AppLayout>
       <HeadElement
-        pageTitle='Blog | Golden Ogbeka'
-        description='Thoughts on engineering, AI, and software craft by Golden Ogbeka.'
+        pageTitle={t('common:seo.blog.title')}
+        description={t('common:seo.blog.description')}
         siteLink={blogUrl}
         breadcrumb={[
           { name: 'Golden Ogbeka', url: '/' },

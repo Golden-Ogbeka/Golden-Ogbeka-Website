@@ -52,5 +52,19 @@
   "a11y.expandImage": "全屏查看",
   "a11y.showSlide": "显示第 {{number}} 张截图",
   "projectDetail.moreProjects": "更多项目",
-  "projectDetail.viewAllProjects": "查看全部项目"
+  "projectDetail.viewAllProjects": "查看全部项目",
+  "seo.home.title": "Golden Ogbeka | 高级软件工程师 · IT 治理与技术领导力",
+  "seo.home.description": "专注于 IT 治理与技术领导力的高级软件工程师，致力于构建安全、治理完善的银行软件。",
+  "seo.projects.title": "全部项目 | Golden Ogbeka",
+  "seo.projects.description": "Golden Ogbeka 构建的全部项目列表。",
+  "seo.experiences.title": "工作经历 | Golden Ogbeka",
+  "seo.experiences.description": "Golden Ogbeka 的职业经历与担任的职位。",
+  "seo.openSource.title": "开源项目 | Golden Ogbeka",
+  "seo.openSource.description": "Golden Ogbeka 构建并与开发者社区分享的开源仓库、库和模板合集。",
+  "seo.certifications.title": "认证与教育 | Golden Ogbeka",
+  "seo.certifications.description": "高级软件工程师 Golden Ogbeka 获得的学位、专业认证及培训成果。",
+  "seo.blog.title": "博客 | Golden Ogbeka",
+  "seo.blog.description": "Golden Ogbeka 关于工程、人工智能与软件技艺的思考。",
+  "seo.404.title": "404 | Golden Ogbeka",
+  "seo.404.description": "您要查找的页面不存在。"
 }

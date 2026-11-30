@@ -52,5 +52,19 @@
   "a11y.expandImage": "Ver en pantalla completa",
   "a11y.showSlide": "Mostrar captura {{number}}",
   "projectDetail.moreProjects": "Más proyectos",
-  "projectDetail.viewAllProjects": "Ver todos los proyectos"
+  "projectDetail.viewAllProjects": "Ver todos los proyectos",
+  "seo.home.title": "Golden Ogbeka | Ingeniero de software sénior · Gobernanza de TI y liderazgo tecnológico",
+  "seo.home.description": "Ingeniero de software sénior enfocado en la gobernanza de TI y el liderazgo tecnológico, que desarrolla software bancario seguro y bien gobernado.",
+  "seo.projects.title": "Todos los proyectos | Golden Ogbeka",
+  "seo.projects.description": "La lista completa de proyectos desarrollados por Golden Ogbeka.",
+  "seo.experiences.title": "Experiencia profesional | Golden Ogbeka",
+  "seo.experiences.description": "La experiencia profesional y los cargos de Golden Ogbeka.",
+  "seo.openSource.title": "Proyectos de código abierto | Golden Ogbeka",
+  "seo.openSource.description": "Una colección de repositorios, bibliotecas y plantillas de código abierto creados y compartidos por Golden Ogbeka con la comunidad de desarrolladores.",
+  "seo.certifications.title": "Certificaciones y formación | Golden Ogbeka",
+  "seo.certifications.description": "Títulos académicos, certificaciones profesionales y logros formativos de Golden Ogbeka, ingeniero de software sénior.",
+  "seo.blog.title": "Blog | Golden Ogbeka",
+  "seo.blog.description": "Reflexiones sobre ingeniería, IA y el oficio del software por Golden Ogbeka.",
+  "seo.404.title": "404 | Golden Ogbeka",
+  "seo.404.description": "La página que buscas no existe."
 }

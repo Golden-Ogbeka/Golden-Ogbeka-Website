@@ -10,8 +10,9 @@ const Custom404: NextPage = () => {
   return (
     <AppLayout>
       <HeadElement
-        pageTitle='404 | Golden Ogbeka'
-        description='The page you are looking for does not exist.'
+        pageTitle={t('common:seo.404.title')}
+        description={t('common:seo.404.description')}
+        noIndex
       />
 
       <div className='min-h-[70vh] flex flex-col justify-center py-20'>

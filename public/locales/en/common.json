@@ -52,5 +52,19 @@
   "a11y.expandImage": "View full screen",
   "a11y.showSlide": "Show screenshot {{number}}",
   "projectDetail.moreProjects": "More projects",
-  "projectDetail.viewAllProjects": "View all projects"
+  "projectDetail.viewAllProjects": "View all projects",
+  "seo.home.title": "Golden Ogbeka | Senior Software Engineer · IT Governance & Technology Leadership",
+  "seo.home.description": "Senior Software Engineer focused on IT governance and technology leadership, building secure, well-governed banking software.",
+  "seo.projects.title": "All Projects | Golden Ogbeka",
+  "seo.projects.description": "A complete list of projects built by Golden Ogbeka.",
+  "seo.experiences.title": "Professional Experience | Golden Ogbeka",
+  "seo.experiences.description": "The professional work experience and roles of Golden Ogbeka.",
+  "seo.openSource.title": "Open Source Projects | Golden Ogbeka",
+  "seo.openSource.description": "A collection of open source repositories, libraries, and templates built and shared by Golden Ogbeka with the developer community.",
+  "seo.certifications.title": "Certifications & Education | Golden Ogbeka",
+  "seo.certifications.description": "Academic degrees, professional certifications, and training achievements by Golden Ogbeka, Senior Software Engineer.",
+  "seo.blog.title": "Blog | Golden Ogbeka",
+  "seo.blog.description": "Thoughts on engineering, AI, and software craft by Golden Ogbeka.",
+  "seo.404.title": "404 | Golden Ogbeka",
+  "seo.404.description": "The page you are looking for does not exist."
 }

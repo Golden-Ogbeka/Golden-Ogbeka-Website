@@ -2,8 +2,12 @@ import Document, { Head, Html, Main, NextScript } from 'next/document';
 
 class MyDocument extends Document {
   render() {
+    // Server-render the page's language so crawlers see e.g. lang="zh" on /zh/*
+    // (previously every locale was declared as English until JS ran).
+    const locale = this.props.locale || 'en';
+    const dir = locale === 'ar' ? 'rtl' : 'ltr';
     return (
-      <Html lang='en' translate='no'>
+      <Html lang={locale} dir={dir} translate='no'>
         <Head>
           <link
             rel='preconnect'
