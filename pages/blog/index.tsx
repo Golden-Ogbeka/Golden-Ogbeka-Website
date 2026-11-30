@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import AppLayout from '../../components/layout/AppLayout';
 import HeadElement from '../../components/layout/HeadElement';
+import { getLocalizedUrl } from '../../utils/site';
 import BlogPosts, { BLOG_CATEGORIES, BlogCategory, BlogPostType } from '../../data/BlogPosts';
 import BlogCard from '../../components/pages/Blog/BlogCard';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
@@ -112,9 +113,7 @@ export default function Blog() {
     syncUrl(activeCategory, sortOrder, page);
   };
 
-  const blogUrl = router.locale === router.defaultLocale
-    ? 'https://goldenogbeka.com/blog'
-    : `https://goldenogbeka.com/${router.locale}/blog`;
+  const blogUrl = getLocalizedUrl('/blog', router.locale, router.defaultLocale);
 
   const blogListingSchema = {
     '@context': 'https://schema.org',

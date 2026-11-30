@@ -1,7 +1,6 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-
-const SITE_URL = 'https://goldenogbeka.com';
+import { SITE_URL, getLocalizedUrl as buildLocalizedUrl } from '../../utils/site';
 const LOCALES = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'ko', 'pt', 'ru', 'ar'];
 
 const OG_LOCALE_MAP: Record<string, string> = {
@@ -57,7 +56,7 @@ function HeadElement({
   pageTitle = 'Golden Ogbeka | Senior Software Engineer',
   description = 'Senior Software Engineer focused on IT governance and technology leadership, building secure, well-governed banking software.',
   noIndex = false,
-  siteLink = SITE_URL,
+  siteLink,
   ogImage = '/og-image.png',
   ogType = 'website',
   articlePublishedTime,
@@ -83,15 +82,18 @@ function HeadElement({
   const router = useRouter();
   const fullOgImageUrl = `${SITE_URL}${ogImage}`;
 
+  // asPath can carry ?query / #hash (e.g. blog filters); those variants are
+  // duplicates of the clean URL, so drop them from canonical and hreflang.
   const pathWithoutLocale =
-    router.locale === router.defaultLocale
-      ? router.asPath
-      : router.asPath.replace(new RegExp(`^/${router.locale}`), '') || '/';
+    router.asPath
+      .split(/[?#]/)[0]
+      .replace(new RegExp(`^/${router.locale}(?=/|$)`), '') || '/';
 
   const getLocalizedUrl = (locale: string) =>
-    locale === router.defaultLocale
-      ? `${SITE_URL}${pathWithoutLocale}`
-      : `${SITE_URL}/${locale}${pathWithoutLocale}`;
+    buildLocalizedUrl(pathWithoutLocale, locale, router.defaultLocale);
+
+  // Every page is self-canonical in its own locale unless a page overrides it.
+  const canonicalUrl = siteLink ?? getLocalizedUrl(router.locale || 'en');
 
   const breadcrumbSchema = breadcrumb
     ? {
@@ -142,7 +144,7 @@ function HeadElement({
       <title>{pageTitle}</title>
       <meta name='title' content={pageTitle} />
       <meta name='description' content={description} />
-      <link rel='canonical' href={siteLink} />
+      <link rel='canonical' href={canonicalUrl} />
 
       {/* Internationalization - Hreflang */}
       <link rel='alternate' hrefLang='x-default' href={getLocalizedUrl('en')} />
@@ -154,7 +156,7 @@ function HeadElement({
       <meta property='og:type' content={ogType} />
       <meta property='og:site_name' content='Golden Ogbeka' />
       <meta property='og:locale' content={OG_LOCALE_MAP[router.locale || 'en'] || 'en_US'} />
-      <meta property='og:url' content={siteLink} />
+      <meta property='og:url' content={canonicalUrl} />
       <meta property='og:title' content={pageTitle} />
       <meta property='og:description' content={description} />
       <meta property='og:image' content={fullOgImageUrl} />
@@ -172,7 +174,7 @@ function HeadElement({
 
       {/* Twitter / X */}
       <meta name='twitter:card' content='summary_large_image' />
-      <meta name='twitter:url' content={siteLink} />
+      <meta name='twitter:url' content={canonicalUrl} />
       <meta name='twitter:title' content={pageTitle} />
       <meta name='twitter:description' content={description} />
       <meta name='twitter:image' content={fullOgImageUrl} />

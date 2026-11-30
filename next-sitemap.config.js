@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://goldenogbeka.com',
+  siteUrl: 'https://www.goldenogbeka.com',
   generateRobotsTxt: true,
   exclude: ['/404'],
   robotsTxtOptions: {

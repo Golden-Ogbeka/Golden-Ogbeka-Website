@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://goldenogbeka.com
+Host: https://www.goldenogbeka.com
 
 # Sitemaps
-Sitemap: https://goldenogbeka.com/sitemap.xml
+Sitemap: https://www.goldenogbeka.com/sitemap.xml

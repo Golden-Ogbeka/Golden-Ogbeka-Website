@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import AppLayout from '../../components/layout/AppLayout';
 import HeadElement from '../../components/layout/HeadElement';
+import { SITE_URL } from '../../utils/site';
 import BlogDetail from '../../components/pages/Blog/BlogDetail';
 import RelatedPosts, { getRelatedPosts } from '../../components/pages/Blog/RelatedPosts';
 import BlogPosts, { BlogPostType } from '../../data/BlogPosts';
@@ -20,7 +21,7 @@ export default function BlogPost({ post }: BlogPostProps) {
   if (!post) return null;
 
   const postUrl = `${router.locale === router.defaultLocale ? '' : '/' + router.locale}/blog/${post.slug}`;
-  const fullPageUrl = `https://goldenogbeka.com${postUrl}`;
+  const fullPageUrl = `${SITE_URL}${postUrl}`;
   const paragraphs = t(`blog:post.${post.slug}.paragraphs`, {
     returnObjects: true,
     defaultValue: [],
@@ -36,9 +37,9 @@ export default function BlogPost({ post }: BlogPostProps) {
     author: {
       '@type': 'Person',
       name: 'Golden Ogbeka',
-      url: 'https://goldenogbeka.com',
+      url: SITE_URL,
     },
-    image: `${'https://goldenogbeka.com'}${post.ogImagePath}`,
+    image: `${SITE_URL}${post.ogImagePath}`,
     url: fullPageUrl,
     mainEntityOfPage: fullPageUrl,
     publisher: {
