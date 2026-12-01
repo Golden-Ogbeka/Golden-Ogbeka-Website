@@ -2,7 +2,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import Image, { StaticImageData } from 'next/image';
 import { useRouter } from 'next/router';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../../utils/analytics';
 
 interface ImageGalleryProps {
@@ -37,7 +37,7 @@ function DeviceFrame({ src, alt, label, priority }: { src: StaticImageData; alt:
         style={{ aspectRatio: `${src.width} / ${src.height}` }}
       >
         <span aria-hidden='true' className='absolute top-1.5 left-1/2 -translate-x-1/2 z-10 w-16 h-4 rounded-full bg-zinc-900' />
-        <Image src={src} alt={alt} layout='fill' objectFit='cover' sizes='(max-width: 768px) 60vw, 320px' priority={priority} draggable={false} />
+        <Image src={src} alt={alt} fill sizes='(max-width: 768px) 60vw, 320px' priority={priority} draggable={false} className='object-cover' />
       </div>
     );
   }
@@ -55,7 +55,7 @@ function DeviceFrame({ src, alt, label, priority }: { src: StaticImageData; alt:
         <span className='w-[46px]' />
       </div>
       <div className='relative w-full' style={{ aspectRatio: `${src.width} / ${src.height}` }}>
-        <Image src={src} alt={alt} layout='fill' objectFit='contain' sizes='(max-width: 768px) 100vw, 900px' priority={priority} draggable={false} />
+        <Image src={src} alt={alt} fill sizes='(max-width: 768px) 100vw, 900px' priority={priority} draggable={false} className='object-contain' />
       </div>
     </div>
   );
@@ -190,7 +190,7 @@ export default function ImageGallery({ screenshots, projectName }: ImageGalleryP
         >
           {/* Ambient backdrop: a blurred copy of the current screenshot */}
           <div key={`bg-${index}`} aria-hidden='true' className='absolute inset-0 gallery-ambient'>
-            <Image src={current} alt='' layout='fill' objectFit='cover' sizes='20vw' className='scale-125 blur-3xl opacity-40 dark:opacity-30' />
+            <Image src={current} alt='' fill sizes='20vw' className='object-cover scale-125 blur-3xl opacity-40 dark:opacity-30' />
           </div>
 
           <div className='absolute inset-0 flex items-center justify-center p-4 sm:p-10 md:p-14' style={dragStyle}>
@@ -298,7 +298,7 @@ export default function ImageGallery({ screenshots, projectName }: ImageGalleryP
                     : 'border-zinc-200 dark:border-zinc-800 opacity-60 hover:opacity-100'
                 }`}
               >
-                <Image src={src} alt='' layout='fill' objectFit='cover' objectPosition='center' sizes='144px' />
+                <Image src={src} alt='' fill sizes='144px' className='object-cover object-center' />
               </button>
             ))}
           </div>
@@ -352,7 +352,7 @@ export default function ImageGallery({ screenshots, projectName }: ImageGalleryP
             <div {...swipeHandlers} className='relative flex-1 min-h-0 mx-2 sm:mx-16 select-none touch-pan-y'>
               <div className='absolute inset-0' style={dragStyle}>
               <div key={`lb-${index}`} className={`absolute inset-0 ${direction === 'next' ? 'gallery-in-next' : 'gallery-in-prev'}`}>
-                <Image src={current} alt={alt(index + 1)} layout='fill' objectFit='contain' sizes='100vw' draggable={false} />
+                <Image src={current} alt={alt(index + 1)} fill sizes='100vw' draggable={false} className='object-contain' />
               </div>
               </div>
             </div>
@@ -388,7 +388,7 @@ export default function ImageGallery({ screenshots, projectName }: ImageGalleryP
                         i === index ? 'ring-2 ring-accent opacity-100' : 'opacity-40 hover:opacity-80'
                       }`}
                     >
-                      <Image src={src} alt='' layout='fill' objectFit='cover' sizes='80px' />
+                      <Image src={src} alt='' fill sizes='80px' className='object-cover' />
                     </button>
                   ))}
                   </div>

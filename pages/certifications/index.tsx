@@ -3,7 +3,7 @@ import HeadElement from '../../components/layout/HeadElement';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
 import ValueImpactModal from '../../components/reusable/ValueImpactModal/ValueImpactModal';
 import CertificationsData from '../../data/Certifications';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { useState } from 'react';
 import { trackEvent } from '../../utils/analytics';
 export default function Certifications() {

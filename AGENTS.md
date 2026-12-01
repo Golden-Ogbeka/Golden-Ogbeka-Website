@@ -1,7 +1,7 @@
 # Golden Ogbeka Portfolio — Agent Rules
 
 ## Project Overview
-- Personal portfolio for Golden Ogbeka, built with **Next.js 12 (Pages Router)**, **TypeScript**, **Tailwind CSS**, and **Redux Toolkit**.
+- Personal portfolio for Golden Ogbeka, built with **Next.js 16 (Pages Router)**, **TypeScript**, **Tailwind CSS**, and **Redux Toolkit**.
 - All content is data-driven from TypeScript arrays in `data/`.
 - Dark mode is persisted via `localStorage` and managed through Redux (`darkModeSlice`).
 
@@ -31,8 +31,8 @@
 
 ### Component Patterns
 - Components are in `components/layout/`, `components/pages/<SectionName>/`, or `components/reusable/`.
-- Use `Link` from `next/link` with the legacy `<a>` child pattern (Next.js 12 style).
-- Use `Image` from `next/image` for optimized images.
+- Use `Link` from `next/link` and put `className`, `onClick`, `aria-*` etc. directly on `<Link>` — it renders the `<a>` itself. Never nest an `<a>` inside `<Link>`.
+- Use `Image` from `next/image` for optimized images (modern API: `fill` instead of `layout='fill'`, and Tailwind `object-*` classes instead of `objectFit`/`objectPosition` props).
 
 ### Experience Section
 - Experience data is in `data/Experiences.ts` — exports `ExperienceType[]`.

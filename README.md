@@ -1,6 +1,6 @@
 # Golden Ogbeka - Personal Portfolio Website
 
-Welcome to the repository for my personal portfolio website, built with Next.js 12, TypeScript, Tailwind CSS, and Redux Toolkit. This site showcases my professional experience, projects, and certifications in a modern, scalable, and responsive design.
+Welcome to the repository for my personal portfolio website, built with Next.js 16, TypeScript, Tailwind CSS, and Redux Toolkit. This site showcases my professional experience, projects, and certifications in a modern, scalable, and responsive design.
 
 ## Features
 

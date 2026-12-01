@@ -1,6 +1,6 @@
 import type { NextPage } from 'next';
 import React from 'react';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppLayout from '../components/layout/AppLayout';
 import HeadElement from '../components/layout/HeadElement';
 import Intro from '../components/pages/Home/Intro';

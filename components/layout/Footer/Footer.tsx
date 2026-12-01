@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import HighlightedText from '../../reusable/HighlightedText/HighlightedText';
 import ContactCard from './ContactCard';
 

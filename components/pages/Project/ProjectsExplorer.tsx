@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { ProjectType } from '../../../data/Projects';
 import { trackEvent } from '../../../utils/analytics';
 import ListingToolbar, { ListingView } from '../../reusable/ListingToolbar/ListingToolbar';

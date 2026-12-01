@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { BlogPostType } from '../../../data/BlogPosts';
 
 interface BlogDetailProps {
@@ -41,10 +41,10 @@ function BlogDetail({ post }: BlogDetailProps) {
         <Image
           src={post.image}
           alt={t(`blog:post.${post.slug}.title`, post.slug)}
-          layout='fill'
-          objectFit='cover'
+          fill
           sizes='(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 720px'
           priority
+          className='object-cover'
         />
       </div>
 

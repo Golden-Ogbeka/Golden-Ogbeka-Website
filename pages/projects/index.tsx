@@ -2,7 +2,7 @@ import AppLayout from '../../components/layout/AppLayout';
 import HeadElement from '../../components/layout/HeadElement';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
 import ProjectsData from '../../data/Projects';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import ProjectsExplorer from '../../components/pages/Project/ProjectsExplorer';
 export default function Projects() {
   const { t } = useTranslation(['common', 'projects']);

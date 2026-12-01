@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import StatementOfValueData, { STATEMENT_STATUS_LABELS, StatementRow } from '../../../data/StatementOfValue';
 import ProjectsData from '../../../data/Projects';
 

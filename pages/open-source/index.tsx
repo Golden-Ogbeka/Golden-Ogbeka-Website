@@ -4,7 +4,7 @@ import AppLayout from '../../components/layout/AppLayout';
 import HeadElement from '../../components/layout/HeadElement';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
 import OpenSourceData, { rankByUsefulness } from '../../data/OpenSource';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
 import { reveal } from '../../functions/animation';
 const OpenSourcePage: NextPage = () => {

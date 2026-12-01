@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import HighlightedText from '../../reusable/HighlightedText/HighlightedText';
 import Portrait from '../../../public/brand/golden-ogbeka.jpg';
 import { trackEvent } from '../../../utils/analytics';
@@ -25,16 +25,14 @@ export default function Intro() {
           {t('home:hero.lede')}
         </p>
         <div className='flex flex-wrap gap-2.5 sm:gap-3 mt-8 sm:mt-9 animate-fade-in-up' style={{ animationDelay: '0.24s' }}>
-          <Link href='/projects'>
-            <a
-              className='inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 text-[15px] sm:text-base rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors'
-              onClick={() => trackEvent('click', 'navigation', 'Hero - Selected work')}
-            >
-              {t('home:hero.ctaWork')}
-              <svg className='w-4 h-4 rtl:-scale-x-100' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
-                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 12h14m-6-6 6 6-6 6' />
-              </svg>
-            </a>
+          <Link href='/projects'
+            className='inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 text-[15px] sm:text-base rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors'
+            onClick={() => trackEvent('click', 'navigation', 'Hero - Selected work')}
+          >
+            {t('home:hero.ctaWork')}
+            <svg className='w-4 h-4 rtl:-scale-x-100' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 12h14m-6-6 6 6-6 6' />
+            </svg>
           </Link>
           <a
             href='/brand/Golden%20Ogbeka%20Resume.pdf'
@@ -54,12 +52,11 @@ export default function Intro() {
           <Image
             src={Portrait}
             alt={t('home:hero.photoAlt')}
-            layout='fill'
-            objectFit='cover'
-            objectPosition='50% 20%'
+            fill
             priority
             placeholder='blur'
             sizes='(max-width: 768px) 90vw, 400px'
+            className='object-cover object-[50%_20%]'
           />
         </div>
         <figcaption className='flex justify-between mt-3 text-sm text-zinc-500 dark:text-zinc-400'>

@@ -37,8 +37,7 @@ function ExperienceCard({
 							alt=''
 							width={25}
 							height={25}
-							objectFit='contain'
-							className={`${experience.invertCompanyLogoInDarkMode ? 'dark:invert' : ''}`}
+							className={`object-contain ${experience.invertCompanyLogoInDarkMode ? 'dark:invert' : ''}`}
 						/>
 					</div>
 					<span>{experience.company}</span>
@@ -51,8 +50,7 @@ function ExperienceCard({
 							alt=''
 							width={25}
 							height={25}
-							objectFit='contain'
-							className={`${experience.invertCompanyLogoInDarkMode ? 'dark:invert' : ''}`}
+							className={`object-contain ${experience.invertCompanyLogoInDarkMode ? 'dark:invert' : ''}`}
 						/>
 					</div>
 					<span>{experience.company}</span>

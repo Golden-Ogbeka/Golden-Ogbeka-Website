@@ -1,4 +1,4 @@
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import ProjectsData, { ProjectType } from '../../../data/Projects';
 import ViewAllLink from '../../reusable/ViewAllLink/ViewAllLink';
 import ProjectCard from './ProjectCard';

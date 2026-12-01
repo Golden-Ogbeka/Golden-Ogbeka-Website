@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useState, useRef, useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import { toggleDarkMode } from '../../../app/slices/darkModeSlice';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AvatarImage from '../../../public/brand/golden-ogbeka.jpg';
 import { trackEvent } from '../../../utils/analytics';
 
@@ -90,33 +90,28 @@ function Navbar() {
           aria-label='Main navigation'
           className='h-16 md:h-20 px-4 sm:px-6 lg:px-8 w-full max-w-6xl mx-auto flex flex-row items-center justify-between gap-4'
         >
-          <Link href='/'>
-            <a className='flex-shrink-0 flex items-center gap-3 rounded-full'>
-              <Image
-                src={AvatarImage}
-                alt='Golden Ogbeka'
-                width={32}
-                height={32}
-                objectFit='cover'
-                priority
-                className='rounded-full'
-              />
-              <span className='font-semibold text-[15px] tracking-tight'>Golden Ogbeka</span>
-            </a>
+          <Link href='/' className='flex-shrink-0 flex items-center gap-3 rounded-full'>
+            <Image
+              src={AvatarImage}
+              alt='Golden Ogbeka'
+              width={32}
+              height={32}
+              priority
+              className='object-cover rounded-full'
+            />
+            <span className='font-semibold text-[15px] tracking-tight'>Golden Ogbeka</span>
           </Link>
 
           <div className='flex flex-row items-center gap-1 sm:gap-3 md:gap-7'>
             {NAV_LINKS.map((link) => {
               const active = router.pathname.startsWith(link.href);
               return (
-                <Link key={link.href} href={link.href}>
-                  <a
-                    className={`${linkClass} hidden md:block ${active ? '!text-zinc-900 dark:!text-zinc-100 font-medium' : ''}`}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => trackEvent('click', 'navigation', link.track)}
-                  >
-                    {t(link.key)}
-                  </a>
+                <Link key={link.href} href={link.href}
+                  className={`${linkClass} hidden md:block ${active ? '!text-zinc-900 dark:!text-zinc-100 font-medium' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => trackEvent('click', 'navigation', link.track)}
+                >
+                  {t(link.key)}
                 </Link>
               );
             })}
@@ -144,7 +139,7 @@ function Navbar() {
                     src={currentLocale.flag}
                     alt=''
                     aria-hidden='true'
-                    layout='fill'
+                    fill
                     className='object-cover'
                     unoptimized
                   />
@@ -187,7 +182,7 @@ function Navbar() {
                           src={l.flag}
                           alt=''
                           aria-hidden='true'
-                          layout='fill'
+                          fill
                           className='object-cover'
                           unoptimized
                         />
@@ -261,28 +256,26 @@ function Navbar() {
               const active = link.href === '/' ? router.pathname === '/' : router.pathname.startsWith(link.href);
               return (
                 <li key={link.href} className='border-b border-zinc-200 dark:border-zinc-800'>
-                  <Link href={link.href}>
-                    <a
-                      className={`flex items-center justify-between py-5 font-display text-3xl font-light ${
-                        active ? 'text-accent' : 'text-zinc-900 dark:text-zinc-100'
-                      }`}
-                      aria-current={active ? 'page' : undefined}
-                      onClick={() => {
-                        trackEvent('click', 'navigation', `Mobile - ${link.track}`);
-                        setMenuOpen(false);
-                      }}
+                  <Link href={link.href}
+                    className={`flex items-center justify-between py-5 font-display text-3xl font-light ${
+                      active ? 'text-accent' : 'text-zinc-900 dark:text-zinc-100'
+                    }`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => {
+                      trackEvent('click', 'navigation', `Mobile - ${link.track}`);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    {t(link.key)}
+                    <svg
+                      className='w-5 h-5 text-zinc-400 rtl:-scale-x-100'
+                      fill='none'
+                      stroke='currentColor'
+                      viewBox='0 0 24 24'
+                      aria-hidden='true'
                     >
-                      {t(link.key)}
-                      <svg
-                        className='w-5 h-5 text-zinc-400 rtl:-scale-x-100'
-                        fill='none'
-                        stroke='currentColor'
-                        viewBox='0 0 24 24'
-                        aria-hidden='true'
-                      >
-                        <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 12h14m-6-6 6 6-6 6' />
-                      </svg>
-                    </a>
+                      <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 12h14m-6-6 6 6-6 6' />
+                    </svg>
                   </Link>
                 </li>
               );

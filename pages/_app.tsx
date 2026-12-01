@@ -55,7 +55,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       fallbackLng: userConfig?.i18n?.defaultLocale || 'en',
       interpolation: { escapeValue: false },
       react: { useSuspense: false },
-      initImmediate: false,
+      initAsync: false,
       load: 'currentOnly' as const,
     };
 
@@ -64,7 +64,6 @@ function MyApp({ Component, pageProps }: AppProps) {
       instance.init(config);
     }
     return instance;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p._nextI18Next]);
 
   const appContent = (

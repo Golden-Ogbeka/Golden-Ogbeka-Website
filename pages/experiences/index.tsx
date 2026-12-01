@@ -3,7 +3,7 @@ import HeadElement from '../../components/layout/HeadElement';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
 import Image from 'next/image';
 import ExperiencesData from '../../data/Experiences';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
 
 function slugify(str: string): string {

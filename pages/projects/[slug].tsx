@@ -11,7 +11,7 @@ const ImageGallery = dynamic(
   () => import('../../components/pages/Project/ImageGallery')
 );
 import ProjectsData, { ProjectType } from '../../data/Projects';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
 
 interface ProjectDetailsProps {
@@ -44,24 +44,22 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
       />
 
       <article className='pt-10 sm:pt-14 md:pt-16 min-h-screen'>
-        <Link href='/projects'>
-          <a className='group inline-flex items-center py-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-8 transition-colors rounded-sm' onClick={() => trackEvent('click', 'navigation', 'Back to Projects')}>
-            <svg
-              className='w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 rtl:-scale-x-100 transition-transform group-hover:-translate-x-0.5'
-              aria-hidden='true'
-              fill='none'
-              stroke='currentColor'
-              viewBox='0 0 24 24'
-            >
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M10 19l-7-7m0 0l7-7m-7 7h18'
-              />
-            </svg>
-            {t('projectDetail.back')}
-          </a>
+        <Link href='/projects' className='group inline-flex items-center py-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-8 transition-colors rounded-sm' onClick={() => trackEvent('click', 'navigation', 'Back to Projects')}>
+          <svg
+            className='w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 rtl:-scale-x-100 transition-transform group-hover:-translate-x-0.5'
+            aria-hidden='true'
+            fill='none'
+            stroke='currentColor'
+            viewBox='0 0 24 24'
+          >
+            <path
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth={2}
+              d='M10 19l-7-7m0 0l7-7m-7 7h18'
+            />
+          </svg>
+          {t('projectDetail.back')}
         </Link>
 
         <header className='mb-12 md:mb-16 pb-10 md:pb-12 border-b border-zinc-200 dark:border-zinc-800 animate-fade-in-up'>

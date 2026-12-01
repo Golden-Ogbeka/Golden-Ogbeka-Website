@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { setDarkMode } from '../../app/slices/darkModeSlice';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import Footer from './Footer/Footer';
 import Navbar from './Navbar/Navbar';
 

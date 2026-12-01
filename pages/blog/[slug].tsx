@@ -7,7 +7,7 @@ import { SITE_URL } from '../../utils/site';
 import BlogDetail from '../../components/pages/Blog/BlogDetail';
 import RelatedPosts, { getRelatedPosts } from '../../components/pages/Blog/RelatedPosts';
 import BlogPosts, { BlogPostType } from '../../data/BlogPosts';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
 
 interface BlogPostProps {
@@ -68,27 +68,25 @@ export default function BlogPost({ post }: BlogPostProps) {
       />
 
       <article className='pt-10 sm:pt-14 md:pt-16 min-h-screen'>
-        <Link href='/blog'>
-          <a
-            className='group inline-flex items-center py-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-8 transition-colors rounded-sm'
-            onClick={() => trackEvent('click', 'navigation', 'Back to Blog')}
+        <Link href='/blog'
+          className='group inline-flex items-center py-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-8 transition-colors rounded-sm'
+          onClick={() => trackEvent('click', 'navigation', 'Back to Blog')}
+        >
+          <svg
+            aria-hidden='true'
+            className='w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 rtl:-scale-x-100 transition-transform group-hover:-translate-x-0.5'
+            fill='none'
+            stroke='currentColor'
+            viewBox='0 0 24 24'
           >
-            <svg
-              aria-hidden='true'
-              className='w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 rtl:-scale-x-100 transition-transform group-hover:-translate-x-0.5'
-              fill='none'
-              stroke='currentColor'
-              viewBox='0 0 24 24'
-            >
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M10 19l-7-7m0 0l7-7m-7 7h18'
-              />
-            </svg>
-            {t('blog:backToBlog')}
-          </a>
+            <path
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth={2}
+              d='M10 19l-7-7m0 0l7-7m-7 7h18'
+            />
+          </svg>
+          {t('blog:backToBlog')}
         </Link>
 
         <BlogDetail post={post} />

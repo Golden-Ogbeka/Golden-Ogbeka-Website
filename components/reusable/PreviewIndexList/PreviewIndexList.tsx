@@ -48,7 +48,7 @@ function PreviewIndexList({ items, startNumber = 1 }: { items: PreviewIndexItem[
           active ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        {active && <Image key={active.key} src={active.image} alt='' layout='fill' objectFit='cover' sizes='320px' className='gallery-ambient' />}
+        {active && <Image key={active.key} src={active.image} alt='' fill sizes='320px' className='object-cover gallery-ambient' />}
       </li>
 
       {items.map((item, i) => (
@@ -57,31 +57,29 @@ function PreviewIndexList({ items, startNumber = 1 }: { items: PreviewIndexItem[
           className='border-b border-zinc-200 dark:border-zinc-800 animate-fade-in-up'
           style={{ animationDelay: `${Math.min(i, 10) * 0.04}s` }}
         >
-          <Link href={item.href}>
-            <a
-              className='group grid grid-cols-[2.25rem_1fr_auto] md:grid-cols-[3.5rem_1fr_minmax(0,16rem)_auto] items-center gap-3 sm:gap-4 md:gap-6 py-5 md:py-7 rounded-sm'
-              onMouseEnter={() => setHovered(i)}
-              onFocus={() => setHovered(i)}
-              onBlur={() => setHovered(null)}
-              onClick={item.onClick}
-            >
-              <span className='font-display text-base sm:text-lg md:text-xl font-light text-zinc-400 tabular-nums group-hover:text-accent transition-colors'>
-                {String(startNumber + i).padStart(2, '0')}
+          <Link href={item.href}
+            className='group grid grid-cols-[2.25rem_1fr_auto] md:grid-cols-[3.5rem_1fr_minmax(0,16rem)_auto] items-center gap-3 sm:gap-4 md:gap-6 py-5 md:py-7 rounded-sm'
+            onMouseEnter={() => setHovered(i)}
+            onFocus={() => setHovered(i)}
+            onBlur={() => setHovered(null)}
+            onClick={item.onClick}
+          >
+            <span className='font-display text-base sm:text-lg md:text-xl font-light text-zinc-400 tabular-nums group-hover:text-accent transition-colors'>
+              {String(startNumber + i).padStart(2, '0')}
+            </span>
+            <span className='min-w-0'>
+              <span className='block font-display text-lg sm:text-2xl md:text-[2rem] font-light leading-tight transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2'>
+                {item.title}
               </span>
-              <span className='min-w-0'>
-                <span className='block font-display text-lg sm:text-2xl md:text-[2rem] font-light leading-tight transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2'>
-                  {item.title}
-                </span>
-                <span className='md:hidden block mt-1 text-xs text-zinc-500 dark:text-zinc-400 truncate'>{item.meta}</span>
+              <span className='md:hidden block mt-1 text-xs text-zinc-500 dark:text-zinc-400 truncate'>{item.meta}</span>
+            </span>
+            <span className='hidden md:block text-sm text-zinc-500 dark:text-zinc-400 truncate'>{item.meta}</span>
+            <span className='flex items-center gap-3'>
+              <span className='relative lg:hidden w-14 h-10 sm:w-20 sm:h-14 rounded-md overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700'>
+                <Image src={item.image} alt='' fill sizes='80px' className='object-cover' />
               </span>
-              <span className='hidden md:block text-sm text-zinc-500 dark:text-zinc-400 truncate'>{item.meta}</span>
-              <span className='flex items-center gap-3'>
-                <span className='relative lg:hidden w-14 h-10 sm:w-20 sm:h-14 rounded-md overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700'>
-                  <Image src={item.image} alt='' layout='fill' objectFit='cover' sizes='80px' />
-                </span>
-                <ArrowUpRight className='hidden sm:block text-zinc-400 group-hover:text-accent transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1' />
-              </span>
-            </a>
+              <ArrowUpRight className='hidden sm:block text-zinc-400 group-hover:text-accent transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1' />
+            </span>
           </Link>
         </li>
       ))}

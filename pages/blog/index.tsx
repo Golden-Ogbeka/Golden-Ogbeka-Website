@@ -8,7 +8,7 @@ import BlogCard from '../../components/pages/Blog/BlogCard';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
 import ListingToolbar, { ListingView } from '../../components/reusable/ListingToolbar/ListingToolbar';
 import PreviewIndexList from '../../components/reusable/PreviewIndexList/PreviewIndexList';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
 
 const POSTS_PER_PAGE = 9;

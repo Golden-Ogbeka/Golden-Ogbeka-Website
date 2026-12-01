@@ -1,6 +1,6 @@
 import React from 'react';
 import Education from '../../../data/Education';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import EducationCard from '../../layout/EducationCard/EducationCard';
 
 function EducationSection() {

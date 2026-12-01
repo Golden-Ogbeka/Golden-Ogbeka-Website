@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import ExperiencesData from '../../../data/Experiences';
 import { trackEvent } from '../../../utils/analytics';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import SectionHeader from '../../reusable/SectionHeader/SectionHeader';
 import ViewAllLink from '../../reusable/ViewAllLink/ViewAllLink';
 

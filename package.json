@@ -7,23 +7,23 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
-    "type:check": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type:check": "next typegen && tsc --noEmit",
     "prepare": "husky"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.2",
     "@reduxjs/toolkit": "^1.8.5",
     "@tailwindcss/typography": "^0.5.20",
-    "i18next": "^21.10.0",
-    "next": "12.3.1",
-    "next-i18next": "^12.1.0",
+    "i18next": "^27.2.10",
+    "next": "16.4.6",
+    "next-i18next": "^16.5.2",
     "next-redux-wrapper": "^8.1.0",
     "next-sitemap": "^4.2.3",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "react-i18next": "^11.18.6",
+    "react-i18next": "^18.0.3",
     "react-redux": "^8.0.4",
     "react-toggle-dark-mode": "^1.1.0",
     "sharp": "^0.35.2"
@@ -35,15 +35,18 @@
     "edge 90"
   ],
   "devDependencies": {
-    "@types/node": "18.7.18",
-    "@types/react": "18.0.20",
-    "@types/react-dom": "18.0.6",
-    "autoprefixer": "^10.4.12",
-    "eslint": "8.23.1",
-    "eslint-config-next": "12.3.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "husky": "^9.1.7",
-    "postcss": "^8.4.16",
+    "postcss": "^8.5.34",
     "tailwindcss": "^3.1.8",
-    "typescript": "4.8.3"
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

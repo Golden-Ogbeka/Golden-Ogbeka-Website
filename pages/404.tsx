@@ -4,7 +4,7 @@ import React from 'react';
 import AppLayout from '../components/layout/AppLayout';
 import HeadElement from '../components/layout/HeadElement';
 import HighlightedText from '../components/reusable/HighlightedText/HighlightedText';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 const Custom404: NextPage = () => {
   const { t } = useTranslation(['common']);
   return (
@@ -24,13 +24,11 @@ const Custom404: NextPage = () => {
           {t('page404.message')}
         </p>
         <div className='mt-9 animate-fade-in-up' style={{ animationDelay: '0.24s' }}>
-          <Link href='/'>
-            <a className='inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors'>
-              <svg className='w-4 h-4 rtl:-scale-x-100' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
-                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 12H5m6 6-6-6 6-6' />
-              </svg>
-              {t('page404.backHome')}
-            </a>
+          <Link href='/' className='inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors'>
+            <svg className='w-4 h-4 rtl:-scale-x-100' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 12H5m6 6-6-6 6-6' />
+            </svg>
+            {t('page404.backHome')}
           </Link>
         </div>
       </div>
