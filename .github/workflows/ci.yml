@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
-    branches: [main]
+    branches: [master]
 
 jobs:
   build:
@@ -24,7 +24,5 @@ jobs:
 
       - run: npm run type:check
 
+      # `build` also runs the `postbuild` script (next-sitemap).
       - run: npm run build
-
-      - run: npm run postbuild
-        if: github.ref == 'refs/heads/main'
