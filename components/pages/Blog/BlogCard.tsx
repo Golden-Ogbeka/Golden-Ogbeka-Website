@@ -8,9 +8,11 @@ import { trackEvent } from '../../../utils/analytics';
 interface BlogCardProps {
   post: BlogPostType;
   index: number;
+  /** Shown next to the date when known (the listing page computes it at build time). */
+  readingMinutes?: number;
 }
 
-function BlogCard({ post, index }: BlogCardProps) {
+function BlogCard({ post, index, readingMinutes }: BlogCardProps) {
   const { t } = useTranslation(['blog']);
   const { locale } = useRouter();
 
@@ -37,6 +39,12 @@ function BlogCard({ post, index }: BlogCardProps) {
           <time dateTime={post.date}>
             {new Date(post.date).toLocaleDateString(locale || 'en', { year: 'numeric', month: 'long', day: 'numeric' })}
           </time>
+          {readingMinutes ? (
+            <>
+              <span aria-hidden='true'> · </span>
+              <span>{t('blog:readingTime', { count: readingMinutes })}</span>
+            </>
+          ) : null}
         </p>
         <h2 className='text-2xl leading-snug mb-2 group-hover:text-accent transition-colors'>
           {t(`blog:post.${post.slug}.title`, post.slug)}

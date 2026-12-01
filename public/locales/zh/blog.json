@@ -431,5 +431,22 @@
     "label": "布局",
     "grid": "网格",
     "index": "索引"
+  },
+  "readingTime": "阅读约 {{count}} 分钟",
+  "share": {
+    "title": "分享这篇文章",
+    "native": "分享",
+    "linkedin": "分享到 LinkedIn",
+    "x": "分享到 X",
+    "whatsapp": "分享到 WhatsApp",
+    "facebook": "分享到 Facebook",
+    "copy": "复制链接",
+    "copied": "链接已复制"
+  },
+  "search": {
+    "label": "搜索文章",
+    "placeholder": "搜索文章",
+    "clear": "清除搜索",
+    "noResults": "没有与搜索内容匹配的文章。"
   }
 }

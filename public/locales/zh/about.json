@@ -1,0 +1,20 @@
+{
+  "eyebrow": "关于",
+  "title": "你好，我是 Golden。",
+  "highlight": "Golden。",
+  "subtitle": "软件工程师、前 CTO，打造值得信赖的银行技术：领导有方、治理完善、构建扎实。",
+  "story.heading": "我的经历",
+  "story.paragraphs": [
+    "我是一名常驻尼日利亚拉各斯的软件工程师。在 Abbey Bank，我参与向 Finacle 核心银行平台的迁移并接入 Entrust 身份认证。在这项工作中，访问控制和审批流程与代码同样重要。",
+    "我的职业生涯始于 2019 年，当时我创办了 The Chicken Universe，并将其发展到 1,000 多名用户。此后，我为银行、金融科技公司和初创企业打造网页和移动产品，包括 Sterling Bank、Alerzo 和 Rova (FCMB Group)，并曾担任 Kanaga Technologies 的 CTO，负责架构、路线图和交付。",
+    "在这些岗位上，我认识到：技术只有在领导有方、治理完善、构建扎实时才能创造价值。在银行业，这意味着从设计之初就融入监管机构和客户期望的控制措施，例如双人复核（maker–checker）审批、基于角色的访问控制和强身份认证，并以严谨的方式交付。",
+    "我拥有 Covenant University 计算机科学一等荣誉学士学位（First Class）和 Six Sigma Green Belt 认证，目前正在 University of East London 攻读 MBA，并通过 Chartered Institute of Bankers of Nigeria 备考 ACIB。2026 年，我还在 Tech Skool 教授产品管理。"
+  ],
+  "glance.heading": "概览",
+  "glance.location": "所在地",
+  "glance.openSource": "开源仓库",
+  "beyond.heading": "工作之外",
+  "beyond.body": "我在 The Father's House Church 担任媒体与现场音响工程师，并为教会开发了网站、管理后台、API 和移动应用，作为其他教会也能使用的开源模板。我还撰写关于信仰、家庭、个人成长和非洲的文章。",
+  "beyond.blog": "阅读博客",
+  "beyond.openSource": "查看开源项目"
+}

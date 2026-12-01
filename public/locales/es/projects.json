@@ -735,5 +735,9 @@
   "viewLabel": "Vista",
   "viewIndex": "Índice",
   "viewGrid": "Cuadrícula",
-  "noResults": "Aún no hay proyectos con esta tecnología."
+  "noResults": "Aún no hay proyectos con esta tecnología.",
+  "searchLabel": "Buscar proyectos",
+  "searchPlaceholder": "Buscar proyectos por nombre o tecnología",
+  "searchClear": "Borrar búsqueda",
+  "searchNoResults": "Ningún proyecto coincide con tu búsqueda."
 }

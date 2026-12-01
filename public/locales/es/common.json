@@ -41,6 +41,7 @@
   "certifications.titleHighlight": "Certificaciones",
   "page404.titleHighlight": "no encontrada",
   "nav.home": "Inicio",
+  "nav.about": "Sobre mí",
   "a11y.openMenu": "Abrir menú",
   "a11y.closeMenu": "Cerrar menú",
   "projectDetail.screenshotAlt": "Captura {{number}} de {{project}}",
@@ -66,5 +67,8 @@
   "seo.blog.title": "Blog | Golden Ogbeka",
   "seo.blog.description": "Reflexiones sobre ingeniería, IA y el oficio del software por Golden Ogbeka.",
   "seo.404.title": "404 | Golden Ogbeka",
-  "seo.404.description": "La página que buscas no existe."
+  "seo.404.description": "La página que buscas no existe.",
+  "footer.bookCall": "Reservar una llamada",
+  "seo.about.title": "Sobre mí | Golden Ogbeka",
+  "seo.about.description": "Golden Ogbeka es ingeniero de software y ex-CTO en Lagos que crea tecnología bancaria bien gobernada."
 }

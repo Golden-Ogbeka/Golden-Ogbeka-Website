@@ -5,6 +5,7 @@ import { trackEvent } from '../../../utils/analytics';
 import ListingToolbar, { ListingView } from '../../reusable/ListingToolbar/ListingToolbar';
 import PreviewIndexList from '../../reusable/PreviewIndexList/PreviewIndexList';
 import ProjectCard, { projectThumb } from './ProjectCard';
+import { matchesQuery } from '../../../utils/text';
 
 const VIEW_KEY = 'projects-view';
 const TOP_TOOLS = 8;
@@ -14,6 +15,7 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectType[]
   const { t } = useTranslation(['common', 'projects']);
   const [view, setView] = useState<ListingView>('grid');
   const [tool, setTool] = useState<string>('');
+  const [query, setQuery] = useState('');
 
   // Remember the visitor's preferred view (convenience only).
   useEffect(() => {
@@ -44,7 +46,20 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectType[]
       .map(([name]) => name);
   }, [projects]);
 
-  const visible = useMemo(() => (tool ? projects.filter((p) => p.coreTools.includes(tool)) : projects), [projects, tool]);
+  const visible = useMemo(
+    () =>
+      projects.filter(
+        (p) =>
+          (!tool || p.coreTools.includes(tool)) &&
+          matchesQuery(query, [
+            t(`projects:project.${p.slug}.title`, p.title),
+            t(`projects:project.${p.slug}.description`, p.description),
+            p.title,
+            ...p.coreTools,
+          ])
+      ),
+    [projects, tool, query, t]
+  );
   const titleOf = (p: ProjectType) => t(`projects:project.${p.slug}.title`, p.title);
 
   return (
@@ -63,6 +78,14 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectType[]
         gridLabel={t('projects:viewGrid')}
         indexLabel={t('projects:viewIndex')}
         resultText={t('projects:count', { count: visible.length })}
+        search={{
+          id: 'projects-search',
+          value: query,
+          onChange: setQuery,
+          label: t('projects:searchLabel'),
+          placeholder: t('projects:searchPlaceholder'),
+          clearLabel: t('projects:searchClear'),
+        }}
       />
 
       {view === 'index' ? (
@@ -84,7 +107,7 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectType[]
         </div>
       )}
 
-      {visible.length === 0 && <p className='py-16 text-center text-zinc-500 dark:text-zinc-400'>{t('projects:noResults')}</p>}
+      {visible.length === 0 && <p className='py-16 text-center text-zinc-500 dark:text-zinc-400'>{query.trim() ? t('projects:searchNoResults') : t('projects:noResults')}</p>}
     </div>
   );
 }

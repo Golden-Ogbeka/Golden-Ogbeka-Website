@@ -41,6 +41,7 @@
   "certifications.titleHighlight": "والشهادات",
   "page404.titleHighlight": "غير موجودة",
   "nav.home": "الرئيسية",
+  "nav.about": "نبذة عني",
   "a11y.openMenu": "فتح القائمة",
   "a11y.closeMenu": "إغلاق القائمة",
   "projectDetail.screenshotAlt": "لقطة شاشة {{number}} من {{project}}",
@@ -66,5 +67,8 @@
   "seo.blog.title": "المدونة | Golden Ogbeka",
   "seo.blog.description": "أفكار حول الهندسة والذكاء الاصطناعي وحرفة البرمجيات بقلم Golden Ogbeka.",
   "seo.404.title": "404 | Golden Ogbeka",
-  "seo.404.description": "الصفحة التي تبحث عنها غير موجودة."
+  "seo.404.description": "الصفحة التي تبحث عنها غير موجودة.",
+  "footer.bookCall": "احجز مكالمة",
+  "seo.about.title": "نبذة عني | Golden Ogbeka",
+  "seo.about.description": "Golden Ogbeka مهندس برمجيات ومدير تقني سابق مقيم في لاغوس، يبني تقنيات مصرفية محكمة الحوكمة."
 }

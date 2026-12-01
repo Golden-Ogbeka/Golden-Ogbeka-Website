@@ -431,5 +431,22 @@
     "label": "طريقة العرض",
     "grid": "شبكة",
     "index": "فهرس"
+  },
+  "readingTime": "قراءة في {{count}} دقيقة",
+  "share": {
+    "title": "شارك هذا المقال",
+    "native": "مشاركة",
+    "linkedin": "شارك على LinkedIn",
+    "x": "شارك على X",
+    "whatsapp": "شارك على WhatsApp",
+    "facebook": "شارك على Facebook",
+    "copy": "نسخ الرابط",
+    "copied": "تم نسخ الرابط"
+  },
+  "search": {
+    "label": "ابحث في المقالات",
+    "placeholder": "ابحث في المقالات",
+    "clear": "مسح البحث",
+    "noResults": "لا توجد مقالات تطابق بحثك."
   }
 }

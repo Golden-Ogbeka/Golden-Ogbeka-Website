@@ -41,6 +41,7 @@
   "certifications.titleHighlight": "자격증",
   "page404.titleHighlight": "찾을 수 없습니다",
   "nav.home": "홈",
+  "nav.about": "소개",
   "a11y.openMenu": "메뉴 열기",
   "a11y.closeMenu": "메뉴 닫기",
   "projectDetail.screenshotAlt": "{{project}} 스크린샷 {{number}}",
@@ -66,5 +67,8 @@
   "seo.blog.title": "블로그 | Golden Ogbeka",
   "seo.blog.description": "엔지니어링, AI, 소프트웨어 장인정신에 대한 Golden Ogbeka의 생각.",
   "seo.404.title": "404 | Golden Ogbeka",
-  "seo.404.description": "찾으시는 페이지가 존재하지 않습니다."
+  "seo.404.description": "찾으시는 페이지가 존재하지 않습니다.",
+  "footer.bookCall": "통화 예약하기",
+  "seo.about.title": "소개 | Golden Ogbeka",
+  "seo.about.description": "Golden Ogbeka는 라고스에 기반을 둔 소프트웨어 엔지니어이자 전 CTO로, 거버넌스가 잘 갖춰진 은행 기술을 만듭니다."
 }

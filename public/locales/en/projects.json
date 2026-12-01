@@ -735,5 +735,9 @@
   "viewLabel": "Layout",
   "viewIndex": "Index",
   "viewGrid": "Grid",
-  "noResults": "No projects use this technology yet."
+  "noResults": "No projects use this technology yet.",
+  "searchLabel": "Search projects",
+  "searchPlaceholder": "Search projects by name or technology",
+  "searchClear": "Clear search",
+  "searchNoResults": "No projects match your search."
 }

@@ -1,0 +1,20 @@
+{
+  "eyebrow": "À propos",
+  "title": "Bonjour, je suis Golden.",
+  "highlight": "Golden.",
+  "subtitle": "Ingénieur logiciel et ancien CTO, je conçois des technologies bancaires dignes de confiance : bien dirigées, bien gouvernées et bien construites.",
+  "story.heading": "Mon parcours",
+  "story.paragraphs": [
+    "Je suis ingénieur logiciel, basé à Lagos, au Nigeria. Chez Abbey Bank, je travaille sur la migration vers la plateforme bancaire centrale Finacle avec l'authentification Entrust, où la maîtrise des accès et des validations compte autant que le code.",
+    "Ma carrière a commencé en 2019, lorsque j'ai fondé The Chicken Universe et l'ai fait grandir jusqu'à plus de 1 000 utilisateurs. Depuis, j'ai développé des produits web et mobiles pour des banques, des fintechs et des startups, dont Sterling Bank, Alerzo et Rova (FCMB Group), et j'ai été CTO de Kanaga Technologies, où j'étais responsable de l'architecture, de la feuille de route et de la livraison.",
+    "Dans tous ces rôles, j'ai appris que la technologie ne crée de la valeur que si elle est bien dirigée, bien gouvernée et bien construite. Dans la banque, cela signifie intégrer dès la conception les contrôles attendus par les régulateurs et les clients, comme la validation à quatre yeux (maker–checker), les accès basés sur les rôles et une authentification forte, et livrer avec rigueur.",
+    "Je suis titulaire d'une licence en informatique avec la plus haute mention (First Class) de Covenant University et d'une Six Sigma Green Belt, et je prépare un MBA à la University of East London ainsi que l'ACIB auprès du Chartered Institute of Bankers of Nigeria. En 2026, j'ai également enseigné la gestion de produit à Tech Skool."
+  ],
+  "glance.heading": "En bref",
+  "glance.location": "Basé à",
+  "glance.openSource": "Dépôts open source",
+  "beyond.heading": "Au-delà du travail",
+  "beyond.body": "Je suis ingénieur média et ingénieur du son en direct à The Father's House Church, et j'ai créé son site web, son tableau de bord d'administration, son API et son application mobile sous forme de modèles open source que d'autres églises peuvent utiliser. J'écris aussi sur la foi, la famille, le développement personnel et l'Afrique.",
+  "beyond.blog": "Lire le blog",
+  "beyond.openSource": "Voir les projets open source"
+}

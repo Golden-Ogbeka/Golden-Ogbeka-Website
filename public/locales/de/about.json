@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Über mich",
+  "title": "Hallo, ich bin Golden.",
+  "highlight": "Golden.",
+  "subtitle": "Softwareentwickler und ehemaliger CTO, der Banking-Technologie baut, der Menschen vertrauen können: gut geführt, gut gesteuert und gut gebaut.",
+  "story.heading": "Mein Weg",
+  "story.paragraphs": [
+    "Ich bin Softwareentwickler in Lagos, Nigeria. Bei Abbey Bank arbeite ich an der Migration auf die Kernbankenplattform Finacle mit Entrust-Authentifizierung, bei der korrekte Zugriffskontrollen und Freigaben genauso wichtig sind wie der Code.",
+    "Meine Laufbahn begann 2019, als ich The Chicken Universe gründete und auf über 1.000 Nutzer ausbaute. Seitdem habe ich Web- und Mobilprodukte für Banken, Fintechs und Start-ups entwickelt, darunter Sterling Bank, Alerzo und Rova (FCMB Group), und war CTO von Kanaga Technologies, verantwortlich für Architektur, Roadmap und Umsetzung.",
+    "In all diesen Rollen habe ich gelernt, dass Technologie nur dann Wert schafft, wenn sie gut geführt, gut gesteuert und gut gebaut ist. Im Banking heißt das, die Kontrollen, die Aufsicht und Kunden erwarten, von Anfang an einzuplanen – etwa Vier-Augen-Freigaben (Maker–Checker), rollenbasierte Zugriffe und starke Authentifizierung – und diszipliniert zu liefern.",
+    "Ich habe einen B.Sc. in Informatik mit Auszeichnung (First Class) der Covenant University und einen Six Sigma Green Belt und studiere derzeit für einen MBA an der University of East London sowie für den ACIB beim Chartered Institute of Bankers of Nigeria. 2026 habe ich außerdem Produktmanagement bei Tech Skool unterrichtet."
+  ],
+  "glance.heading": "Auf einen Blick",
+  "glance.location": "Standort",
+  "glance.openSource": "Open-Source-Repositories",
+  "beyond.heading": "Über die Arbeit hinaus",
+  "beyond.body": "Ich engagiere mich als Medien- und Live-Tontechniker bei The Father's House Church und habe deren Website, Admin-Dashboard, API und mobile App als Open-Source-Vorlagen gebaut, die andere Gemeinden nutzen können. Außerdem schreibe ich über Glauben, Familie, persönliches Wachstum und Afrika.",
+  "beyond.blog": "Zum Blog",
+  "beyond.openSource": "Open-Source-Projekte ansehen"
+}

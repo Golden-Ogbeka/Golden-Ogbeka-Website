@@ -447,5 +447,22 @@
     "label": "Affichage",
     "grid": "Grille",
     "index": "Index"
+  },
+  "readingTime": "{{count}} min de lecture",
+  "share": {
+    "title": "Partager cet article",
+    "native": "Partager",
+    "linkedin": "Partager sur LinkedIn",
+    "x": "Partager sur X",
+    "whatsapp": "Partager sur WhatsApp",
+    "facebook": "Partager sur Facebook",
+    "copy": "Copier le lien",
+    "copied": "Lien copié"
+  },
+  "search": {
+    "label": "Rechercher des articles",
+    "placeholder": "Rechercher des articles",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucun article ne correspond à votre recherche."
   }
 }

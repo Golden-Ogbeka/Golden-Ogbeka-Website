@@ -41,6 +41,7 @@
   "certifications.titleHighlight": "认证",
   "page404.titleHighlight": "未找到",
   "nav.home": "首页",
+  "nav.about": "关于",
   "a11y.openMenu": "打开菜单",
   "a11y.closeMenu": "关闭菜单",
   "projectDetail.screenshotAlt": "{{project}} 截图 {{number}}",
@@ -66,5 +67,8 @@
   "seo.blog.title": "博客 | Golden Ogbeka",
   "seo.blog.description": "Golden Ogbeka 关于工程、人工智能与软件技艺的思考。",
   "seo.404.title": "404 | Golden Ogbeka",
-  "seo.404.description": "您要查找的页面不存在。"
+  "seo.404.description": "您要查找的页面不存在。",
+  "footer.bookCall": "预约通话",
+  "seo.about.title": "关于 | Golden Ogbeka",
+  "seo.about.description": "Golden Ogbeka 是常驻拉各斯的软件工程师和前 CTO，致力于打造治理完善的银行技术。"
 }

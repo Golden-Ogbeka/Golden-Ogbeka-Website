@@ -41,6 +41,7 @@
   "certifications.titleHighlight": "сертификаты",
   "page404.titleHighlight": "не найдена",
   "nav.home": "Главная",
+  "nav.about": "Обо мне",
   "a11y.openMenu": "Открыть меню",
   "a11y.closeMenu": "Закрыть меню",
   "projectDetail.screenshotAlt": "{{project}}: скриншот {{number}}",
@@ -66,5 +67,8 @@
   "seo.blog.title": "Блог | Golden Ogbeka",
   "seo.blog.description": "Размышления Golden Ogbeka об инженерии, ИИ и мастерстве разработки ПО.",
   "seo.404.title": "404 | Golden Ogbeka",
-  "seo.404.description": "Страница, которую вы ищете, не существует."
+  "seo.404.description": "Страница, которую вы ищете, не существует.",
+  "footer.bookCall": "Записаться на звонок",
+  "seo.about.title": "Обо мне | Golden Ogbeka",
+  "seo.about.description": "Golden Ogbeka — инженер-программист и бывший CTO из Лагоса, создающий банковские технологии с надёжным управлением."
 }

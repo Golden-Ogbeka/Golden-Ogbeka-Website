@@ -447,5 +447,22 @@
     "label": "Ansicht",
     "grid": "Raster",
     "index": "Index"
+  },
+  "readingTime": "{{count}} Min. Lesezeit",
+  "share": {
+    "title": "Beitrag teilen",
+    "native": "Teilen",
+    "linkedin": "Auf LinkedIn teilen",
+    "x": "Auf X teilen",
+    "whatsapp": "Auf WhatsApp teilen",
+    "facebook": "Auf Facebook teilen",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert"
+  },
+  "search": {
+    "label": "Beiträge durchsuchen",
+    "placeholder": "Beiträge durchsuchen",
+    "clear": "Suche löschen",
+    "noResults": "Keine Beiträge passen zu Ihrer Suche."
   }
 }

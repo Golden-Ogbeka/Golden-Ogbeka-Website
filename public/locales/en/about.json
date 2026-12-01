@@ -1,0 +1,20 @@
+{
+  "eyebrow": "About",
+  "title": "Hello, I'm Golden.",
+  "highlight": "Golden.",
+  "subtitle": "A software engineer and former CTO who builds banking technology people can trust: well led, well governed and well built.",
+  "story.heading": "My story",
+  "story.paragraphs": [
+    "I'm a software engineer based in Lagos, Nigeria. At Abbey Bank I work on the migration to the Finacle core banking platform with Entrust authentication, where getting access control and approvals right matters as much as the code.",
+    "My career started in 2019, when I founded The Chicken Universe and grew it to more than 1,000 users. Since then I have built web and mobile products for banks, fintechs and startups, including Sterling Bank, Alerzo and Rova (FCMB Group), and served as CTO of Kanaga Technologies, where I owned architecture, roadmap and delivery.",
+    "Across those roles I have learned that technology only creates value when it is led well, governed well and built well. In banking that means designing in the controls regulators and customers expect, such as maker–checker approvals, role-based access and strong authentication, and delivering with discipline.",
+    "I hold a First Class B.Sc. in Computer Science from Covenant University and a Six Sigma Green Belt, and I'm studying for an MBA at the University of East London and the ACIB with the Chartered Institute of Bankers of Nigeria. In 2026 I also taught product management at Tech Skool."
+  ],
+  "glance.heading": "At a glance",
+  "glance.location": "Based in",
+  "glance.openSource": "Open source repositories",
+  "beyond.heading": "Beyond work",
+  "beyond.body": "I serve as a media and live audio engineer at The Father's House Church, and I built its website, admin dashboard, API and mobile app as open-source templates other churches can use. I also write about faith, family, personal growth and Africa.",
+  "beyond.blog": "Read the blog",
+  "beyond.openSource": "See open source work"
+}

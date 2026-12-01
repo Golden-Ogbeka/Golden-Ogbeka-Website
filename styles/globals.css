@@ -91,6 +91,12 @@
     scrollbar-width: none;
   }
 
+  /* The listing search draws its own clear button. */
+  .search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

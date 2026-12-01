@@ -41,6 +41,7 @@
   "certifications.titleHighlight": "資格",
   "page404.titleHighlight": "見つかりません",
   "nav.home": "ホーム",
+  "nav.about": "自己紹介",
   "a11y.openMenu": "メニューを開く",
   "a11y.closeMenu": "メニューを閉じる",
   "projectDetail.screenshotAlt": "{{project}} のスクリーンショット {{number}}",
@@ -66,5 +67,8 @@
   "seo.blog.title": "ブログ | Golden Ogbeka",
   "seo.blog.description": "Golden Ogbeka によるエンジニアリング、AI、ソフトウェアづくりについての考察。",
   "seo.404.title": "404 | Golden Ogbeka",
-  "seo.404.description": "お探しのページは存在しません。"
+  "seo.404.description": "お探しのページは存在しません。",
+  "footer.bookCall": "通話を予約",
+  "seo.about.title": "自己紹介 | Golden Ogbeka",
+  "seo.about.description": "Golden Ogbeka はラゴスを拠点とするソフトウェアエンジニア・元 CTO で、ガバナンスの行き届いた銀行システムを構築しています。"
 }

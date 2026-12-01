@@ -735,5 +735,9 @@
   "viewLabel": "Affichage",
   "viewIndex": "Index",
   "viewGrid": "Grille",
-  "noResults": "Aucun projet n’utilise encore cette technologie."
+  "noResults": "Aucun projet n’utilise encore cette technologie.",
+  "searchLabel": "Rechercher des projets",
+  "searchPlaceholder": "Rechercher des projets par nom ou technologie",
+  "searchClear": "Effacer la recherche",
+  "searchNoResults": "Aucun projet ne correspond à votre recherche."
 }

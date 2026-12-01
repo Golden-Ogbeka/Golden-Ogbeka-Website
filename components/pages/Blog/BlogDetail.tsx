@@ -2,12 +2,16 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import { BlogPostType } from '../../../data/BlogPosts';
+import { readingMinutes } from '../../../utils/text';
+import ShareButtons from './ShareButtons';
 
 interface BlogDetailProps {
   post: BlogPostType;
+  /** Absolute URL of this post, used for sharing. */
+  shareUrl: string;
 }
 
-function BlogDetail({ post }: BlogDetailProps) {
+function BlogDetail({ post, shareUrl }: BlogDetailProps) {
   const { t } = useTranslation(['blog']);
   const { locale } = useRouter();
 
@@ -15,6 +19,7 @@ function BlogDetail({ post }: BlogDetailProps) {
     returnObjects: true,
     defaultValue: [],
   }) as string[];
+  const title = t(`blog:post.${post.slug}.title`, post.slug);
 
   return (
     <article>
@@ -25,6 +30,8 @@ function BlogDetail({ post }: BlogDetailProps) {
           <time dateTime={post.date}>
             {new Date(post.date).toLocaleDateString(locale || 'en', { year: 'numeric', month: 'long', day: 'numeric' })}
           </time>
+          <span aria-hidden='true'> · </span>
+          <span>{t('blog:readingTime', { count: readingMinutes(paragraphs, locale) })}</span>
         </p>
         <h1 className='text-4xl sm:text-5xl md:text-6xl font-light leading-[1.05] tracking-tight mb-6'>
           {t(`blog:post.${post.slug}.title`, post.slug)}
@@ -57,6 +64,8 @@ function BlogDetail({ post }: BlogDetailProps) {
             <p key={idx}>{paragraph}</p>
           ))}
       </div>
+
+      <ShareButtons url={shareUrl} title={title} />
     </article>
   );
 }

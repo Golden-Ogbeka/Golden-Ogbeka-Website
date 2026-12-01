@@ -734,5 +734,9 @@
   "viewLabel": "보기",
   "viewIndex": "목록",
   "viewGrid": "그리드",
-  "noResults": "이 기술을 사용한 프로젝트가 아직 없습니다."
+  "noResults": "이 기술을 사용한 프로젝트가 아직 없습니다.",
+  "searchLabel": "프로젝트 검색",
+  "searchPlaceholder": "이름이나 기술로 프로젝트 검색",
+  "searchClear": "검색 지우기",
+  "searchNoResults": "검색어와 일치하는 프로젝트가 없습니다."
 }

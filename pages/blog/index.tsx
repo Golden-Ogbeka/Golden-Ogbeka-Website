@@ -10,6 +10,7 @@ import ListingToolbar, { ListingView } from '../../components/reusable/ListingTo
 import PreviewIndexList from '../../components/reusable/PreviewIndexList/PreviewIndexList';
 import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
+import { matchesQuery, readingMinutes } from '../../utils/text';
 
 const POSTS_PER_PAGE = 9;
 const VIEW_KEY = 'blog-view';
@@ -22,12 +23,18 @@ function sortPosts(posts: BlogPostType[], order: SortOrder): BlogPostType[] {
   return order === 'newest' ? sorted.reverse() : sorted;
 }
 
-export default function Blog() {
+interface BlogProps {
+  /** Minutes to read each post in this locale, keyed by slug. */
+  readingTimes: Record<string, number>;
+}
+
+export default function Blog({ readingTimes }: BlogProps) {
   const { t } = useTranslation(['common', 'blog']);
   const router = useRouter();
   const [activeCategory, setActiveCategory] = useState<BlogCategory | 'all'>('all');
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
   const [currentPage, setCurrentPage] = useState(1);
+  const [query, setQuery] = useState('');
   const [view, setView] = useState<ListingView>('grid');
   const hasInitialized = useRef(false);
 
@@ -59,7 +66,8 @@ export default function Blog() {
   useEffect(() => {
     if (!router.isReady || hasInitialized.current) return;
     hasInitialized.current = true;
-    const { category, sort, page } = router.query;
+    const { category, sort, page, q } = router.query;
+    if (q && typeof q === 'string') setQuery(q);
     if (category && typeof category === 'string' && VALID_CATEGORIES.includes(category as BlogCategory)) {
       setActiveCategory(category as BlogCategory);
     }
@@ -73,11 +81,17 @@ export default function Blog() {
   }, [router.isReady, router.query]);
 
   const filteredAndSorted = useMemo(() => {
-    const filtered = activeCategory === 'all'
-      ? BlogPosts
-      : BlogPosts.filter((post) => post.category === activeCategory);
+    const filtered = BlogPosts.filter(
+      (post) =>
+        (activeCategory === 'all' || post.category === activeCategory) &&
+        matchesQuery(query, [
+          t(`blog:post.${post.slug}.title`, post.slug),
+          t(`blog:post.${post.slug}.summary`, ''),
+          t(`blog:category.${post.category}`),
+        ])
+    );
     return sortPosts(filtered, sortOrder);
-  }, [activeCategory, sortOrder]);
+  }, [activeCategory, sortOrder, query, t]);
 
   const totalPages = Math.ceil(filteredAndSorted.length / POSTS_PER_PAGE);
   const safePage = Math.min(currentPage, Math.max(1, totalPages));
@@ -86,8 +100,9 @@ export default function Blog() {
     safePage * POSTS_PER_PAGE
   );
 
-  const syncUrl = useCallback((cat: BlogCategory | 'all', sort: SortOrder, page: number) => {
+  const syncUrl = useCallback((cat: BlogCategory | 'all', sort: SortOrder, page: number, search: string) => {
     const params = new URLSearchParams();
+    if (search.trim()) params.set('q', search.trim());
     if (cat !== 'all') params.set('category', cat);
     if (sort !== 'newest') params.set('sort', sort);
     if (page > 1) params.set('page', String(page));
@@ -96,21 +111,27 @@ export default function Blog() {
     router.replace(href, undefined, { shallow: true });
   }, [router]);
 
+  const handleSearchChange = (value: string) => {
+    setQuery(value);
+    setCurrentPage(1);
+    syncUrl(activeCategory, sortOrder, 1, value);
+  };
+
   const handleCategoryChange = (cat: BlogCategory | 'all') => {
     setActiveCategory(cat);
     setCurrentPage(1);
-    syncUrl(cat, sortOrder, 1);
+    syncUrl(cat, sortOrder, 1, query);
   };
 
   const handleSortChange = (order: SortOrder) => {
     setSortOrder(order);
     setCurrentPage(1);
-    syncUrl(activeCategory, order, 1);
+    syncUrl(activeCategory, order, 1, query);
   };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    syncUrl(activeCategory, sortOrder, page);
+    syncUrl(activeCategory, sortOrder, page, query);
   };
 
   const blogUrl = getLocalizedUrl('/blog', router.locale, router.defaultLocale);
@@ -172,6 +193,14 @@ export default function Blog() {
           gridLabel={t('blog:view.grid')}
           indexLabel={t('blog:view.index')}
           resultText={t('blog:page.count', { count: filteredAndSorted.length })}
+          search={{
+            id: 'blog-search',
+            value: query,
+            onChange: handleSearchChange,
+            label: t('blog:search.label'),
+            placeholder: t('blog:search.placeholder'),
+            clearLabel: t('blog:search.clear'),
+          }}
           extra={
             <button
               type='button'
@@ -202,7 +231,7 @@ export default function Blog() {
               meta: `${t(`blog:category.${post.category}`)} · ${new Date(post.date).toLocaleDateString(router.locale || 'en', {
                 year: 'numeric',
                 month: 'short',
-              })}`,
+              })} · ${t('blog:readingTime', { count: readingTimes[post.slug] ?? 1 })}`,
               image: post.image,
               onClick: () => trackEvent('click', 'blog_card', post.slug),
             }))}
@@ -210,14 +239,14 @@ export default function Blog() {
         ) : (
           <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
             {paginatedPosts.map((post, index) => (
-              <BlogCard key={post.slug} post={post} index={index} />
+              <BlogCard key={post.slug} post={post} index={index} readingMinutes={readingTimes[post.slug]} />
             ))}
           </div>
         )}
 
         {filteredAndSorted.length === 0 && (
           <p className='text-zinc-500 dark:text-zinc-400 text-center py-16'>
-            {t('blog:page.noPosts')}
+            {query.trim() ? t('blog:search.noResults') : t('blog:page.noPosts')}
           </p>
         )}
 
@@ -272,10 +301,12 @@ export async function getStaticProps({ locale }: { locale: string }) {
 
   // The listing only shows titles and summaries, so drop each post's paragraphs from the page data.
   const blog = loadNs('blog');
-  const posts = (blog.post || {}) as Record<string, { title?: string; summary?: string }>;
+  const posts = (blog.post || {}) as Record<string, { title?: string; summary?: string; paragraphs?: string[] }>;
   const listingPosts: Record<string, { title?: string; summary?: string }> = {};
+  const readingTimes: Record<string, number> = {};
   for (const slug of Object.keys(posts)) {
     listingPosts[slug] = { title: posts[slug].title, summary: posts[slug].summary };
+    readingTimes[slug] = readingMinutes(posts[slug].paragraphs, locale);
   }
 
   const initialI18nStore: Record<string, Record<string, unknown>> = {};
@@ -286,6 +317,7 @@ export async function getStaticProps({ locale }: { locale: string }) {
 
   return {
     props: {
+      readingTimes,
       _nextI18Next: {
         initialI18nStore,
         initialLocale: locale,

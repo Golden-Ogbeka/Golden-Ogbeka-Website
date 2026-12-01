@@ -432,5 +432,22 @@
     "label": "Vista",
     "grid": "Cuadrícula",
     "index": "Índice"
+  },
+  "readingTime": "{{count}} min de lectura",
+  "share": {
+    "title": "Compartir esta publicación",
+    "native": "Compartir",
+    "linkedin": "Compartir en LinkedIn",
+    "x": "Compartir en X",
+    "whatsapp": "Compartir en WhatsApp",
+    "facebook": "Compartir en Facebook",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado"
+  },
+  "search": {
+    "label": "Buscar publicaciones",
+    "placeholder": "Buscar publicaciones",
+    "clear": "Borrar búsqueda",
+    "noResults": "Ninguna publicación coincide con tu búsqueda."
   }
 }

@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Sobre mí",
+  "title": "Hola, soy Golden.",
+  "highlight": "Golden.",
+  "subtitle": "Ingeniero de software y ex-CTO que crea tecnología bancaria en la que la gente puede confiar: bien dirigida, bien gobernada y bien construida.",
+  "story.heading": "Mi historia",
+  "story.paragraphs": [
+    "Soy ingeniero de software y vivo en Lagos, Nigeria. En Abbey Bank trabajo en la migración a la plataforma de core bancario Finacle con autenticación de Entrust, donde acertar con el control de accesos y las aprobaciones importa tanto como el código.",
+    "Mi carrera empezó en 2019, cuando fundé The Chicken Universe y lo hice crecer hasta más de 1.000 usuarios. Desde entonces he creado productos web y móviles para bancos, fintechs y startups, como Sterling Bank, Alerzo y Rova (FCMB Group), y fui CTO de Kanaga Technologies, donde me encargué de la arquitectura, la hoja de ruta y la entrega.",
+    "En todos esos puestos he aprendido que la tecnología solo crea valor cuando está bien dirigida, bien gobernada y bien construida. En la banca eso significa diseñar desde el principio los controles que esperan los reguladores y los clientes, como las aprobaciones de doble control (maker–checker), el acceso basado en roles y la autenticación robusta, y entregar con disciplina.",
+    "Tengo una licenciatura en Informática con la máxima calificación (First Class) por Covenant University y una Six Sigma Green Belt, y estoy cursando un MBA en la University of East London y el ACIB con el Chartered Institute of Bankers of Nigeria. En 2026 también enseñé gestión de producto en Tech Skool."
+  ],
+  "glance.heading": "De un vistazo",
+  "glance.location": "Ubicación",
+  "glance.openSource": "Repositorios de código abierto",
+  "beyond.heading": "Más allá del trabajo",
+  "beyond.body": "Sirvo como ingeniero de medios y de sonido en directo en The Father's House Church, y creé su sitio web, panel de administración, API y aplicación móvil como plantillas de código abierto que otras iglesias pueden usar. También escribo sobre fe, familia, crecimiento personal y África.",
+  "beyond.blog": "Leer el blog",
+  "beyond.openSource": "Ver proyectos de código abierto"
+}

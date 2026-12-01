@@ -1,0 +1,20 @@
+{
+  "eyebrow": "소개",
+  "title": "안녕하세요, Golden입니다.",
+  "highlight": "Golden",
+  "subtitle": "소프트웨어 엔지니어이자 전 CTO로서, 사람들이 신뢰할 수 있는 은행 기술을 만듭니다. 잘 이끌고, 잘 관리하고, 잘 만드는 기술입니다.",
+  "story.heading": "나의 이야기",
+  "story.paragraphs": [
+    "저는 나이지리아 라고스에 거주하는 소프트웨어 엔지니어입니다. Abbey Bank에서 Entrust 인증을 갖춘 Finacle 코어뱅킹 플랫폼으로의 전환 작업을 하고 있으며, 이 일에서는 접근 제어와 승인 절차를 제대로 갖추는 것이 코드만큼 중요합니다.",
+    "제 경력은 2019년 The Chicken Universe를 창업해 1,000명 이상의 사용자로 성장시키면서 시작되었습니다. 이후 Sterling Bank, Alerzo, Rova (FCMB Group) 등 은행, 핀테크, 스타트업을 위한 웹·모바일 제품을 만들었고, Kanaga Technologies에서 CTO로서 아키텍처, 로드맵, 딜리버리를 책임졌습니다.",
+    "이러한 경험을 통해 기술은 잘 이끌고, 잘 관리하고, 잘 만들 때에만 가치를 만든다는 것을 배웠습니다. 은행에서는 메이커-체커 승인, 역할 기반 접근 제어, 강력한 인증처럼 규제 기관과 고객이 기대하는 통제를 설계 단계부터 반영하고, 규율 있게 전달하는 것을 의미합니다.",
+    "Covenant University에서 컴퓨터공학 학사 학위를 최우등(First Class)으로 받았고 Six Sigma Green Belt를 보유하고 있으며, 현재 University of East London에서 MBA를, Chartered Institute of Bankers of Nigeria에서 ACIB를 공부하고 있습니다. 2026년에는 Tech Skool에서 프로덕트 매니지먼트를 가르치기도 했습니다."
+  ],
+  "glance.heading": "한눈에 보기",
+  "glance.location": "거주지",
+  "glance.openSource": "오픈소스 저장소",
+  "beyond.heading": "일 밖에서",
+  "beyond.body": "The Father's House Church에서 미디어 및 라이브 음향 엔지니어로 섬기고 있으며, 교회의 웹사이트, 관리자 대시보드, API, 모바일 앱을 다른 교회도 사용할 수 있는 오픈소스 템플릿으로 만들었습니다. 또한 신앙, 가족, 개인 성장, 아프리카에 대해 글을 씁니다.",
+  "beyond.blog": "블로그 읽기",
+  "beyond.openSource": "오픈소스 보기"
+}

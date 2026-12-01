@@ -431,5 +431,22 @@
     "label": "보기",
     "grid": "그리드",
     "index": "목록"
+  },
+  "readingTime": "{{count}}분 분량",
+  "share": {
+    "title": "이 글 공유하기",
+    "native": "공유",
+    "linkedin": "LinkedIn에 공유",
+    "x": "X에 공유",
+    "whatsapp": "WhatsApp에 공유",
+    "facebook": "Facebook에 공유",
+    "copy": "링크 복사",
+    "copied": "링크가 복사되었습니다"
+  },
+  "search": {
+    "label": "글 검색",
+    "placeholder": "글 검색",
+    "clear": "검색 지우기",
+    "noResults": "검색어와 일치하는 글이 없습니다."
   }
 }

@@ -447,5 +447,22 @@
     "label": "Layout",
     "grid": "Grid",
     "index": "Index"
+  },
+  "readingTime": "{{count}} min read",
+  "share": {
+    "title": "Share this post",
+    "native": "Share",
+    "linkedin": "Share on LinkedIn",
+    "x": "Share on X",
+    "whatsapp": "Share on WhatsApp",
+    "facebook": "Share on Facebook",
+    "copy": "Copy link",
+    "copied": "Link copied"
+  },
+  "search": {
+    "label": "Search posts",
+    "placeholder": "Search posts",
+    "clear": "Clear search",
+    "noResults": "No posts match your search."
   }
 }

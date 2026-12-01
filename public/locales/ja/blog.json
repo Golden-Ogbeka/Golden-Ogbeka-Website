@@ -431,5 +431,22 @@
     "label": "表示",
     "grid": "グリッド",
     "index": "一覧"
+  },
+  "readingTime": "{{count}} 分で読めます",
+  "share": {
+    "title": "この記事をシェア",
+    "native": "シェア",
+    "linkedin": "LinkedIn でシェア",
+    "x": "X でシェア",
+    "whatsapp": "WhatsApp でシェア",
+    "facebook": "Facebook でシェア",
+    "copy": "リンクをコピー",
+    "copied": "リンクをコピーしました"
+  },
+  "search": {
+    "label": "記事を検索",
+    "placeholder": "記事を検索",
+    "clear": "検索をクリア",
+    "noResults": "検索に一致する記事はありません。"
   }
 }

@@ -734,5 +734,9 @@
   "viewLabel": "表示",
   "viewIndex": "一覧",
   "viewGrid": "グリッド",
-  "noResults": "この技術を使ったプロジェクトはまだありません。"
+  "noResults": "この技術を使ったプロジェクトはまだありません。",
+  "searchLabel": "プロジェクトを検索",
+  "searchPlaceholder": "名前や技術でプロジェクトを検索",
+  "searchClear": "検索をクリア",
+  "searchNoResults": "検索に一致するプロジェクトはありません。"
 }

@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Sobre",
+  "title": "Olá, sou o Golden.",
+  "highlight": "Golden.",
+  "subtitle": "Engenheiro de software e ex-CTO que cria tecnologia bancária em que as pessoas podem confiar: bem liderada, bem governada e bem construída.",
+  "story.heading": "Minha história",
+  "story.paragraphs": [
+    "Sou engenheiro de software e moro em Lagos, na Nigéria. No Abbey Bank, trabalho na migração para a plataforma de core bancário Finacle com autenticação Entrust, onde acertar o controle de acesso e as aprovações importa tanto quanto o código.",
+    "Minha carreira começou em 2019, quando fundei a The Chicken Universe e a fiz crescer para mais de 1.000 usuários. Desde então, criei produtos web e mobile para bancos, fintechs e startups, incluindo Sterling Bank, Alerzo e Rova (FCMB Group), e fui CTO da Kanaga Technologies, responsável por arquitetura, roadmap e entrega.",
+    "Nessas funções aprendi que a tecnologia só gera valor quando é bem liderada, bem governada e bem construída. No setor bancário, isso significa projetar desde o início os controles que reguladores e clientes esperam, como aprovações com dupla verificação (maker–checker), acesso baseado em papéis e autenticação forte, e entregar com disciplina.",
+    "Sou bacharel em Ciência da Computação com distinção máxima (First Class) pela Covenant University e tenho a Six Sigma Green Belt, e estou cursando um MBA na University of East London e o ACIB pelo Chartered Institute of Bankers of Nigeria. Em 2026 também ensinei gestão de produtos na Tech Skool."
+  ],
+  "glance.heading": "Em resumo",
+  "glance.location": "Localização",
+  "glance.openSource": "Repositórios open source",
+  "beyond.heading": "Além do trabalho",
+  "beyond.body": "Sirvo como engenheiro de mídia e de áudio ao vivo na The Father's House Church, e criei o site, o painel administrativo, a API e o aplicativo móvel da igreja como modelos open source que outras igrejas podem usar. Também escrevo sobre fé, família, crescimento pessoal e África.",
+  "beyond.blog": "Ler o blog",
+  "beyond.openSource": "Ver projetos open source"
+}

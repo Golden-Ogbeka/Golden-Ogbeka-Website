@@ -28,6 +28,7 @@ const LOCALES: LocaleInfo[] = [
 ];
 
 const NAV_LINKS = [
+  { href: '/about', key: 'nav.about', track: 'About' },
   { href: '/projects', key: 'nav.projects', track: 'Projects' },
   { href: '/experiences', key: 'nav.experience', track: 'Experience' },
   { href: '/certifications', key: 'nav.certifications', track: 'Certifications' },

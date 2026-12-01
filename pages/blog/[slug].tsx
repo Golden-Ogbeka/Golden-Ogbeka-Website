@@ -89,7 +89,7 @@ export default function BlogPost({ post }: BlogPostProps) {
           {t('blog:backToBlog')}
         </Link>
 
-        <BlogDetail post={post} />
+        <BlogDetail post={post} shareUrl={fullPageUrl} />
         <RelatedPosts currentSlug={post.slug} currentCategory={post.category} />
       </article>
     </AppLayout>

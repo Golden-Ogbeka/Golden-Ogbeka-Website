@@ -735,5 +735,9 @@
   "viewLabel": "Ansicht",
   "viewIndex": "Index",
   "viewGrid": "Raster",
-  "noResults": "Noch keine Projekte mit dieser Technologie."
+  "noResults": "Noch keine Projekte mit dieser Technologie.",
+  "searchLabel": "Projekte durchsuchen",
+  "searchPlaceholder": "Projekte nach Name oder Technologie durchsuchen",
+  "searchClear": "Suche löschen",
+  "searchNoResults": "Keine Projekte passen zu Ihrer Suche."
 }

@@ -3,6 +3,10 @@
 // sitemap URLs point at a redirect and Google ignores them.
 export const SITE_URL = 'https://www.goldenogbeka.com';
 
+// Public booking page for calls.
+export const CALENDLY_URL = 'https://calendly.com/goldenogbeka';
+export const CONTACT_EMAIL = 'ogbekagolden@gmail.com';
+
 // Absolute, locale-prefixed URL for a path ('' or '/...') without query or hash.
 export const getLocalizedUrl = (
   path: string,
