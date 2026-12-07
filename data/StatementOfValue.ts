@@ -92,6 +92,12 @@ const StatementOfValue: StatementGroup[] = [
         status: 'certified',
       },
       {
+        id: 'itil',
+        label: 'ITIL Foundation',
+        detail: 'PeopleCert',
+        status: 'certified',
+      },
+      {
         id: 'mba',
         label: 'MBA',
         detail: 'University of East London',

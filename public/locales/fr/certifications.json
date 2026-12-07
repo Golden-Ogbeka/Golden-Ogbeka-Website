@@ -17,217 +17,226 @@
     "Renforce l'éligibilité aux postes de direction et de responsabilité, tel que reflété dans les référentiels de compétences du secteur.",
     "Donne accès à la communauté de pratique de la CIBN, aux programmes de CPD, au mentorat et aux réseaux professionnels."
   ],
-  "certification.2.title": "Six Sigma Green Belt Certification",
-  "certification.2.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.2.benefit.intro": "La Green Belt du Council for Six Sigma Certification (C.S.S.C) qualifie pour piloter de bout en bout des projets d’amélioration Lean Six Sigma selon la méthode DMAIC.",
+  "certification.2.title": "ITIL Foundation (Version 5)",
+  "certification.2.organization": "PeopleCert",
+  "certification.2.benefit.intro": "L'ITIL Foundation (Version 5) de PeopleCert atteste d'une maîtrise opérationnelle d'ITIL, le cadre le plus largement adopté pour gérer les produits et services numériques, de la stratégie jusqu'à l'exploitation.",
   "certification.2.benefit.points": [
+    "Établit un langage commun des pratiques de gestion des services, de la gestion des incidents, des problèmes et des changements à la gestion des niveaux de service.",
+    "Renforce la gouvernance informatique en reliant la livraison technologique à la valeur métier, aux risques et aux exigences réglementaires du secteur bancaire.",
+    "Applique la logique des chaînes de valeur et de l'amélioration continue à la livraison logicielle et aux opérations, en complément de Six Sigma.",
+    "Pose les bases des certifications ITIL avancées, avec un renouvellement prévu d'ici décembre 2029 pour maintenir les connaissances à jour."
+  ],
+  "certification.3.title": "Six Sigma Green Belt Certification",
+  "certification.3.organization": "Council for Six Sigma Certification (C.S.S.C)",
+  "certification.3.benefit.intro": "La Green Belt du Council for Six Sigma Certification (C.S.S.C) qualifie pour piloter de bout en bout des projets d’amélioration Lean Six Sigma selon la méthode DMAIC.",
+  "certification.3.benefit.points": [
     "Permet de piloter des projets d’amélioration, de définir le périmètre et les indicateurs de référence, et de gérer les parties prenantes tout au long du DMAIC.",
     "Ajoute des outils statistiques comme les tests d’hypothèse, la régression et la capabilité des processus pour l’analyse des causes racines.",
     "Renforce la gouvernance IT grâce à des plans de contrôle fondés sur les données pour la livraison logicielle et les opérations bancaires.",
     "S’appuie directement sur la Yellow Belt et prépare au pilotage de programmes de niveau Black Belt."
   ],
-  "certification.3.title": "Six Sigma Yellow Belt Certification",
-  "certification.3.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.3.benefit.intro": "Délivrée par le Council for Six Sigma Certification (C.S.S.C), cette certification Yellow Belt approfondit les fondamentaux Lean Six Sigma avec des outils pratiques d’amélioration des processus et de soutien aux projets.",
-  "certification.3.benefit.points": [
+  "certification.4.title": "Six Sigma Yellow Belt Certification",
+  "certification.4.organization": "Council for Six Sigma Certification (C.S.S.C)",
+  "certification.4.benefit.intro": "Délivrée par le Council for Six Sigma Certification (C.S.S.C), cette certification Yellow Belt approfondit les fondamentaux Lean Six Sigma avec des outils pratiques d’amélioration des processus et de soutien aux projets.",
+  "certification.4.benefit.points": [
     "Démontre la compréhension des rôles Six Sigma, de la méthode DMAIC et des outils statistiques de base.",
     "Apporte des techniques pratiques pour identifier, mesurer et réduire les inefficacités des processus.",
     "Renforce la résolution de problèmes fondée sur les données, applicable à la livraison logicielle et aux opérations bancaires.",
     "Pose des bases solides pour progresser vers les certifications Six Sigma Green Belt et Black Belt."
   ],
-  "certification.4.title": "Six Sigma White Belt Certification",
-  "certification.4.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.4.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
-  "certification.4.benefit.points": [
+  "certification.5.title": "Six Sigma White Belt Certification",
+  "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
+  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.points": [
     "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
     "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
     "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
     "Meets the degree requirements for graduate roles and advanced study programmes."
   ],
-  "certification.5.title": "Baccalauréat en informatique (première classe)",
-  "certification.5.organization": "Covenant University",
-  "certification.5.benefit.intro": "Un diplôme de premier cycle en informatique avec mention First Class de Covenant University, fournissant une base académique solide pour une carrière en génie logiciel.",
-  "certification.5.benefit.points": [
+  "certification.6.title": "Baccalauréat en informatique (première classe)",
+  "certification.6.organization": "Covenant University",
+  "certification.6.benefit.intro": "Un diplôme de premier cycle en informatique avec mention First Class de Covenant University, fournissant une base académique solide pour une carrière en génie logiciel.",
+  "certification.6.benefit.points": [
     "La mention First Class témoigne d'une discipline académique exceptionnelle, de capacités analytiques et de rigueur intellectuelle.",
     "Couvre les fondements essentiels du génie logiciel : algorithmes, structures de données, bases de données et conception de systèmes.",
     "Fournit les bases théoriques derrière les technologies utilisées au quotidien en ingénierie logicielle.",
     "Répond aux exigences académiques pour les postes de diplômé et les programmes d'études supérieures."
   ],
-  "certification.6.title": "Diplôme en développement du leadership",
-  "certification.6.organization": "African Leadership Development Centre",
-  "certification.6.benefit.intro": "Un programme structuré de développement du leadership au African Leadership Development Centre de Covenant University, axé sur la formation de leaders intègres et orientés vers les solutions.",
-  "certification.6.benefit.points": [
+  "certification.7.title": "Diplôme en développement du leadership",
+  "certification.7.organization": "African Leadership Development Centre",
+  "certification.7.benefit.intro": "Un programme structuré de développement du leadership au African Leadership Development Centre de Covenant University, axé sur la formation de leaders intègres et orientés vers les solutions.",
+  "certification.7.benefit.points": [
     "Fournit des cadres pratiques pour diriger des équipes, des projets et le changement organisationnel.",
     "Développe les compétences en communication, collaboration et gestion d'équipe.",
     "Cultive le raisonnement éthique et une mentalité de leadership au service des autres.",
     "Offre un réseau de professionnels partageant les mêmes valeurs et d'anciens élèves dans divers secteurs."
   ],
-  "certification.7.title": "L'essentiel technique d'AWS",
-  "certification.7.organization": "Amazon Web Services (AWS)",
-  "certification.7.benefit.intro": "Certification introductive d'Amazon Web Services sur les services AWS fondamentaux, les concepts cloud et les meilleures pratiques d'exploitation cloud.",
-  "certification.7.benefit.points": [
+  "certification.8.title": "L'essentiel technique d'AWS",
+  "certification.8.organization": "Amazon Web Services (AWS)",
+  "certification.8.benefit.intro": "Certification introductive d'Amazon Web Services sur les services AWS fondamentaux, les concepts cloud et les meilleures pratiques d'exploitation cloud.",
+  "certification.8.benefit.points": [
     "Développe une maîtrise pratique des services AWS : calcul, stockage, réseau et sécurité.",
     "Soutient la conception, le déploiement et l'exploitation d'applications hébergées dans le cloud en tenant compte des coûts et des performances.",
     "Renforce la préparation aux migrations cloud et aux discussions d'architecture au sein d'équipes d'ingénierie et de fintech.",
     "Jette les bases pour des certifications AWS spécialisées et professionnelles plus approfondies."
   ],
-  "certification.8.title": "Certification Dante niveau 2",
-  "certification.8.organization": "Audinate",
-  "certification.8.benefit.intro": "Certification avancée d'Audinate en réseau Dante pour l'audio professionnel, s'appuyant sur le Niveau 1 pour approfondir la conception et le dépannage des réseaux audio.",
-  "certification.8.benefit.points": [
+  "certification.9.title": "Certification Dante niveau 2",
+  "certification.9.organization": "Audinate",
+  "certification.9.benefit.intro": "Certification avancée d'Audinate en réseau Dante pour l'audio professionnel, s'appuyant sur le Niveau 1 pour approfondir la conception et le dépannage des réseaux audio.",
+  "certification.9.benefit.points": [
     "Approfondit l'expertise dans la conception et la configuration des réseaux audio Dante.",
     "Renforce la compréhension de la qualité de service, de la synchronisation, de la latence et de la sécurité réseau pour les systèmes AV.",
     "Valide des compétences avancées recherchées par les professionnels de la diffusion, du son live et de l'intégration AV.",
     "Complète les compétences en génie logiciel par une expertise spécialisée en audio sur IP."
   ],
-  "certification.9.title": "Certification Dante niveau 1",
-  "certification.9.organization": "Audinate",
-  "certification.9.benefit.intro": "Certification fondamentale d'Audinate en réseau audio Dante, la norme de l'industrie pour le transport audio numérique sur IP.",
-  "certification.9.benefit.points": [
+  "certification.10.title": "Certification Dante niveau 1",
+  "certification.10.organization": "Audinate",
+  "certification.10.benefit.intro": "Certification fondamentale d'Audinate en réseau audio Dante, la norme de l'industrie pour le transport audio numérique sur IP.",
+  "certification.10.benefit.points": [
     "Initie à Dante Controller, à la configuration des appareils et aux fondamentaux de l'audio sur réseau.",
     "Fournit une certification reconnue dans l'industrie de la technologie AV-over-IP.",
     "Fait le pont entre le génie logiciel et l'ingénierie de diffusion grâce à des connaissances pratiques du réseau audio.",
     "Prépare à la certification Dante Niveau 2."
   ],
-  "certification.10.title": "Gestion des opérations",
-  "certification.10.organization": "Unicaf University",
-  "certification.10.benefit.intro": "Un cours universitaire couvrant les principes et pratiques de la gestion des opérations : conception, exécution et amélioration des systèmes productifs.",
-  "certification.10.benefit.points": [
+  "certification.11.title": "Gestion des opérations",
+  "certification.11.organization": "Unicaf University",
+  "certification.11.benefit.intro": "Un cours universitaire couvrant les principes et pratiques de la gestion des opérations : conception, exécution et amélioration des systèmes productifs.",
+  "certification.11.benefit.points": [
     "Développe des compétences en conception de processus, planification des capacités, contrôle qualité et fondamentaux de la chaîne d'approvisionnement.",
     "Renforce l'approche analytique pour optimiser les flux de travail dans les environnements d'ingénierie et bancaires.",
     "Améliore la capacité à équilibrer efficacité, qualité et valeur client.",
     "Complète les compétences techniques par une vision managériale et d'amélioration des processus."
   ],
-  "certification.11.title": "Théories et philosophies de gestion",
-  "certification.11.organization": "Unicaf University",
-  "certification.11.benefit.intro": "Une exploration académique des principales théories, penseurs et philosophies de gestion et de leur impact sur les organisations modernes.",
-  "certification.11.benefit.points": [
+  "certification.12.title": "Théories et philosophies de gestion",
+  "certification.12.organization": "Unicaf University",
+  "certification.12.benefit.intro": "Une exploration académique des principales théories, penseurs et philosophies de gestion et de leur impact sur les organisations modernes.",
+  "certification.12.benefit.points": [
     "Fournit une compréhension globale de l'évolution de la pratique managériale et de son importance.",
     "Dote d'un vocabulaire et de cadres pour les discussions sur le leadership, le comportement organisationnel et la stratégie.",
     "Aiguise la pensée critique sur ce qui motive les équipes et génère la performance.",
     "Renforce la dimension managériale d'un ensemble de compétences techniques et commerciales."
   ],
-  "certification.12.title": "Leadership organisationnel : réussir grâce à la maximisation des capacités des employés",
-  "certification.12.organization": "University of California, Riverside Extension",
-  "certification.12.benefit.intro": "Un cours de l'University of California, Riverside Extension sur la performance organisationnelle par la maximisation des capacités des employés.",
-  "certification.12.benefit.points": [
+  "certification.13.title": "Leadership organisationnel : réussir grâce à la maximisation des capacités des employés",
+  "certification.13.organization": "University of California, Riverside Extension",
+  "certification.13.benefit.intro": "Un cours de l'University of California, Riverside Extension sur la performance organisationnelle par la maximisation des capacités des employés.",
+  "certification.13.benefit.points": [
     "Développe des stratégies pour bâtir des équipes performantes et engagées.",
     "Couvre le développement des talents, la délégation, le feedback et le leadership du changement.",
     "Améliore la capacité à diriger par influence plutôt que par l'autorité seule.",
     "S'applique directement au leadership en ingénierie et aux responsabilités de gestion d'équipe."
   ],
-  "certification.13.title": "Certification Javascript de niveau débutant à avancé",
-  "certification.13.organization": "Udemy: Farda Karimov",
-  "certification.13.benefit.intro": "Une certification JavaScript complète, couvrant des fondamentaux aux fonctionnalités avancées du langage.",
-  "certification.13.benefit.points": [
+  "certification.14.title": "Certification Javascript de niveau débutant à avancé",
+  "certification.14.organization": "Udemy: Farda Karimov",
+  "certification.14.benefit.intro": "Une certification JavaScript complète, couvrant des fondamentaux aux fonctionnalités avancées du langage.",
+  "certification.14.benefit.points": [
     "Valide une solide maîtrise de JavaScript, le langage de base du web.",
     "Couvre les fonctions, les fermetures, la programmation asynchrone, la manipulation du DOM et les modèles modernes.",
     "Soutient le développement front-end et full-stack avec React, Next.js et Node.js.",
     "Démontre un engagement envers l'apprentissage structuré et continu."
   ],
-  "certification.14.title": "Fondamentaux du marketing numérique",
-  "certification.14.organization": "Google",
-  "certification.14.benefit.intro": "Le cours certifiant de Google couvrant les fondamentaux du marketing numérique : recherche, réseaux sociaux, display, analytics et e-commerce.",
-  "certification.14.benefit.points": [
+  "certification.15.title": "Fondamentaux du marketing numérique",
+  "certification.15.organization": "Google",
+  "certification.15.benefit.intro": "Le cours certifiant de Google couvrant les fondamentaux du marketing numérique : recherche, réseaux sociaux, display, analytics et e-commerce.",
+  "certification.15.benefit.points": [
     "Développe des connaissances pratiques du SEO, SEM, des réseaux sociaux, de l'email et du marketing display.",
     "Améliore la capacité à développer et mesurer la portée des produits numériques et des portfolios.",
     "Fournit une certification reconnue mondialement par Google.",
     "Utile aux ingénieurs qui créent des produits à destination des utilisateurs et ont besoin d'un contexte marketing."
   ],
-  "certification.15.title": "Formation soft skills",
-  "certification.15.organization": "Jobberman Nigeria",
-  "certification.15.benefit.intro": "Un programme de formation Jobberman Nigeria axé sur les compétences relationnelles en milieu professionnel : communication, travail d'équipe et professionnalisme.",
-  "certification.15.benefit.points": [
+  "certification.16.title": "Formation soft skills",
+  "certification.16.organization": "Jobberman Nigeria",
+  "certification.16.benefit.intro": "Un programme de formation Jobberman Nigeria axé sur les compétences relationnelles en milieu professionnel : communication, travail d'équipe et professionnalisme.",
+  "certification.16.benefit.points": [
     "Renforce les compétences en communication, présentation et relations interpersonnelles.",
     "Prépare à l'intégration professionnelle : CV, entretiens et conduite professionnelle.",
     "Améliore le travail d'équipe et la résolution des conflits.",
     "Très apprécié des employeurs comme un signe d'employabilité et de professionnalisme."
   ],
-  "certification.16.title": "Masterclass de mixage de diffusion",
-  "certification.16.organization": "Davidic Music Academy",
-  "certification.16.benefit.intro": "Une masterclass spécialisée en mixage audio pour la diffusion, en live et en enregistrement.",
-  "certification.16.benefit.points": [
+  "certification.17.title": "Masterclass de mixage de diffusion",
+  "certification.17.organization": "Davidic Music Academy",
+  "certification.17.benefit.intro": "Une masterclass spécialisée en mixage audio pour la diffusion, en live et en enregistrement.",
+  "certification.17.benefit.points": [
     "Développe des compétences pratiques sur console, mise en gain et équilibre du mix de diffusion.",
     "Approfondit la compréhension du chemin du signal audio en environnement live et studio.",
     "Complète les compétences en génie logiciel par un savoir-faire créatif en production audio.",
     "Valide une compétence spécialisée appréciée dans la diffusion et la production audiovisuelle."
   ],
-  "certification.17.title": "Académie du cinéma du Mont Sion",
-  "certification.17.organization": "Mount Zion Christian Academy",
-  "certification.17.benefit.intro": "Un programme de formation cinématographique à la Mount Zion Christian Academy couvrant les fondamentaux de la production cinématographique chrétienne.",
-  "certification.17.benefit.points": [
+  "certification.18.title": "Académie du cinéma du Mont Sion",
+  "certification.18.organization": "Mount Zion Christian Academy",
+  "certification.18.benefit.intro": "Un programme de formation cinématographique à la Mount Zion Christian Academy couvrant les fondamentaux de la production cinématographique chrétienne.",
+  "certification.18.benefit.points": [
     "Développe les bases de la production cinématographique, de la narration et de la réalisation.",
     "Développe la créativité et la communication visuelle parallèlement à une carrière technique.",
     "Offre une expérience de collaboration dans des flux de production narrative.",
     "Permet de contribuer efficacement aux projets de médias et de communication à vocation chrétienne."
   ],
-  "certification.18.title": "Programme McKinsey Forward",
-  "certification.18.organization": "McKinsey & Company",
-  "certification.18.benefit.intro": "Le programme de développement en ligne gratuit de McKinsey & Company, axé sur la résolution de problèmes, le leadership et les compétences numériques essentielles.",
-  "certification.18.benefit.points": [
+  "certification.19.title": "Programme McKinsey Forward",
+  "certification.19.organization": "McKinsey & Company",
+  "certification.19.benefit.intro": "Le programme de développement en ligne gratuit de McKinsey & Company, axé sur la résolution de problèmes, le leadership et les compétences numériques essentielles.",
+  "certification.19.benefit.points": [
     "Apprend la résolution structurée de problèmes selon les approches utilisées par les consultants en management de premier plan.",
     "Développe le leadership, l'adaptabilité et la collaboration pour le monde professionnel moderne.",
     "Fournit une certification reconnue mondialement par McKinsey & Company.",
     "Donne accès à une communauté de apprenants Forward et à des ressources continues."
   ],
-  "certification.19.title": "Marketing de contenu",
-  "certification.19.organization": "Hubspot Academy",
-  "certification.19.benefit.intro": "Certification HubSpot Academy en stratégie de marketing de contenu : planification, création et distribution de contenu générateur de croissance.",
-  "certification.19.benefit.points": [
+  "certification.20.title": "Marketing de contenu",
+  "certification.20.organization": "Hubspot Academy",
+  "certification.20.benefit.intro": "Certification HubSpot Academy en stratégie de marketing de contenu : planification, création et distribution de contenu générateur de croissance.",
+  "certification.20.benefit.points": [
     "Développe des compétences en stratégie, création, promotion et mesure du contenu.",
     "Renforce la capacité à développer une audience et à soutenir les produits par un contenu de valeur.",
     "Fournit une certification marketing gratuite et reconnue mondialement.",
     "S'applique directement au blogging technique, à la documentation et au personal branding."
   ],
-  "certification.20.title": "Certification SEO",
-  "certification.20.organization": "Hubspot Academy",
-  "certification.20.benefit.intro": "Certification SEO de HubSpot Academy couvrant l'optimisation on-page, technique et de contenu pour la visibilité dans les moteurs de recherche.",
-  "certification.20.benefit.points": [
+  "certification.21.title": "Certification SEO",
+  "certification.21.organization": "Hubspot Academy",
+  "certification.21.benefit.intro": "Certification SEO de HubSpot Academy couvrant l'optimisation on-page, technique et de contenu pour la visibilité dans les moteurs de recherche.",
+  "certification.21.benefit.points": [
     "Développe des compétences en recherche de mots-clés, optimisation on-page et stratégie de liens.",
     "Améliore la capacité à rendre les sites web et le contenu découvrables sur les moteurs de recherche.",
     "Fournit une certification marketing largement reconnue.",
     "Complète les compétences en développement web par une expertise en performance SEO."
   ],
-  "certification.21.title": "Cours de maîtrise en gestion de projet",
-  "certification.21.organization": "Udemy",
-  "certification.21.benefit.intro": "Un cours complet de gestion de projet couvrant l'intégralité du cycle de vie : initiation, planification, exécution, contrôle et clôture.",
-  "certification.21.benefit.points": [
+  "certification.22.title": "Cours de maîtrise en gestion de projet",
+  "certification.22.organization": "Udemy",
+  "certification.22.benefit.intro": "Un cours complet de gestion de projet couvrant l'intégralité du cycle de vie : initiation, planification, exécution, contrôle et clôture.",
+  "certification.22.benefit.points": [
     "Couvre la portée, le calendrier, le coût, les risques et la gestion des parties prenantes.",
     "Renforce la capacité à planifier et livrer des projets d'ingénierie dans les temps et le budget impartis.",
     "Améliore la coordination inter-fonctionnelle et la communication.",
     "Fournit une base solide pour les méthodologies formelles telles que PMP et Agile."
   ],
-  "certification.22.title": "Programme de mentorat CUALA",
-  "certification.22.organization": "Covenant University Alumni Association",
-  "certification.22.benefit.intro": "Un programme de mentorat de la Covenant University Alumni Association reliant étudiants et jeunes professionnels à des anciens élèves expérimentés.",
-  "certification.22.benefit.points": [
+  "certification.23.title": "Programme de mentorat CUALA",
+  "certification.23.organization": "Covenant University Alumni Association",
+  "certification.23.benefit.intro": "Un programme de mentorat de la Covenant University Alumni Association reliant étudiants et jeunes professionnels à des anciens élèves expérimentés.",
+  "certification.23.benefit.points": [
     "Fournit un accompagnement structuré par des anciens élèves accomplis dans divers secteurs.",
     "Développe le réseau professionnel au sein d'une association d'anciens élèves solide.",
     "Développe les compétences en définition d'objectifs, planification de carrière et développement personnel.",
     "Encourage une culture de transmission et de mentorat."
   ],
-  "certification.23.title": "Principes et pratiques DevOps",
-  "certification.23.organization": "Digital Nigeria",
-  "certification.23.benefit.intro": "Une certification Digital Nigeria couvrant les pratiques et principes DevOps fondamentaux pour la livraison logicielle moderne.",
-  "certification.23.benefit.points": [
+  "certification.24.title": "Principes et pratiques DevOps",
+  "certification.24.organization": "Digital Nigeria",
+  "certification.24.benefit.intro": "Une certification Digital Nigeria couvrant les pratiques et principes DevOps fondamentaux pour la livraison logicielle moderne.",
+  "certification.24.benefit.points": [
     "Développe la compréhension de l'intégration continue, de la livraison continue et de la collaboration entre développement et opérations.",
     "Soutient des déploiements logiciels plus rapides, plus fiables et plus fréquents.",
     "S'aligne sur les pratiques industrielles recherchées pour la livraison logicielle à grande échelle.",
     "Complète les compétences en génie logiciel par l'automatisation et la discipline opérationnelle."
   ],
-  "certification.24.title": "Fondamentaux du développement HTML5 et CSS3 pour débutants absolus",
-  "certification.24.organization": "Digital Nigeria",
-  "certification.24.benefit.intro": "Une certification Digital Nigeria couvrant les fondamentaux du développement web moderne avec HTML5 et CSS3.",
-  "certification.24.benefit.points": [
+  "certification.25.title": "Fondamentaux du développement HTML5 et CSS3 pour débutants absolus",
+  "certification.25.organization": "Digital Nigeria",
+  "certification.25.benefit.intro": "Une certification Digital Nigeria couvrant les fondamentaux du développement web moderne avec HTML5 et CSS3.",
+  "certification.25.benefit.points": [
     "Établit des bases solides en balisage sémantique, mise en page et design responsive.",
     "Fournit les éléments essentiels pour le développement front-end avec des frameworks modernes.",
     "Propose une certification soutenue par l'État dans le domaine des compétences numériques.",
     "Renforce l'employabilité dans l'économie numérique nigériane en pleine croissance."
   ],
-  "certification.25.title": "Introduction à la science des données",
-  "certification.25.organization": "Digital Nigeria",
-  "certification.25.benefit.intro": "Une certification Digital Nigeria introduisant les concepts fondamentaux, les outils et les applications de la science des données.",
-  "certification.25.benefit.points": [
+  "certification.26.title": "Introduction à la science des données",
+  "certification.26.organization": "Digital Nigeria",
+  "certification.26.benefit.intro": "Une certification Digital Nigeria introduisant les concepts fondamentaux, les outils et les applications de la science des données.",
+  "certification.26.benefit.points": [
     "Développe une connaissance de base de l'analyse de données, des statistiques et des concepts d'apprentissage automatique.",
     "Renforce la prise de décision basée sur les données dans les contextes techniques et commerciaux.",
     "Complète le génie logiciel par la pensée analytique et statistique.",

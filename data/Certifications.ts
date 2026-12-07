@@ -44,6 +44,22 @@ const Certifications: CertificationType[] = [
     },
   },
   {
+    title: 'ITIL Foundation (Version 5)',
+    organization: 'PeopleCert',
+    link: '/certificates/itil-v5-foundation-certificate.pdf',
+    date: 'December 2026',
+    featured: true,
+    benefits: {
+      intro: "PeopleCert's ITIL Foundation (Version 5) certifies a working command of ITIL, the most widely adopted framework for managing digital products and services from strategy through to operation.",
+      points: [
+        'Establishes a shared language of service management practices, from incident, problem, and change to service level management.',
+        'Strengthens IT governance by tying technology delivery to business value, risk, and regulatory expectations in banking.',
+        'Applies value-stream and continual-improvement thinking to software delivery and operations, complementing Six Sigma.',
+        'Lays the foundation for advanced ITIL designations, with renewal due by December 2029 to keep knowledge current.',
+      ],
+    },
+  },
+  {
     title: 'Six Sigma Green Belt Certification',
     organization: 'Council for Six Sigma Certification (C.S.S.C)',
     link: '/certificates/six-sigma-green-belt-certification.pdf',
