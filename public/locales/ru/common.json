@@ -13,6 +13,8 @@
   "projectDetail.back": "Назад к проектам",
   "projectDetail.keyFeatures": "Ключевые функции",
   "projectDetail.coreTools": "Основные инструменты",
+  "projectDetail.showAllFeatures": "Показать все функции ({{count}})",
+  "projectDetail.showFewerFeatures": "Свернуть",
   "projectDetail.livePreview": "Живой просмотр",
   "projectDetail.code": "Код",
   "projectDetail.design": "Дизайн",

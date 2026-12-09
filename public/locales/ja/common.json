@@ -13,6 +13,8 @@
   "projectDetail.back": "プロジェクト一覧に戻る",
   "projectDetail.keyFeatures": "主な機能",
   "projectDetail.coreTools": "主要ツール",
+  "projectDetail.showAllFeatures": "すべての機能を表示（{{count}}）",
+  "projectDetail.showFewerFeatures": "表示を減らす",
   "projectDetail.livePreview": "ライブプレビュー",
   "projectDetail.code": "コード",
   "projectDetail.design": "デザイン",

@@ -21,7 +21,7 @@
 - Fonts: `font-sans` (Inter) for body, `font-display` (Fraunces serif) for headings. Headings use light/normal weight; emphasis is an italic gold word via `HighlightedText` (`.display-em`), not bold.
 - Font `@font-face` rules live in `pages/_document.tsx` and must be injected with `dangerouslySetInnerHTML` (React escapes quotes in `<style>` children, which silently breaks the fonts).
 - Available utility classes: `glass-panel`, `minimal-card` (white bordered card), `soft-card` (zinc-50 card), `reveal`/`reveal.active` (only hidden when `html.js` is set), `link-underline` (animated underline inside a `group`), `signal-bar`, `text-start`/`text-end` (logical alignment for RTL).
-- Reusable layout pieces: `SectionHeader` (homepage section title + optional action), `PageHeader` (inner page title), `ViewAllLink` (the standard "view all" link: label, count pill and arrow circle; render it in the header on desktop and below the section on mobile), `HighlightedText`.
+- Reusable layout pieces: `SectionHeader` (homepage section title + optional action), `PageHeader` (inner page title), `ViewAllLink` (the standard "view all" link: label, count pill and arrow circle; render it in the header on desktop and below the section on mobile), `HighlightedText`, `DeviceShowcase` (project thumbnails), `CertificatePreview` (certificate thumbnails).
 - Homepage order: Intro (hero + photo) → CareerSignal → StatementOfValue → ValuePillars → FeaturedProjects → ExperienceSection → OpenSourceSection → CertificationsSection (Education & certifications) → FeaturedBlogPosts. Homepage copy for the hero, ledger and pillars lives in `data/StatementOfValue.ts`, `data/ValuePillars.ts`, `data/CareerMilestones.ts` with translations in the `home` namespace.
 - Typography plugin (`@tailwindcss/typography`) is installed — use `prose prose-zinc dark:prose-invert` for rich text content (blog posts). Use `prose-lg` for larger body text.
 
@@ -33,6 +33,14 @@
 - Components are in `components/layout/`, `components/pages/<SectionName>/`, or `components/reusable/`.
 - Use `Link` from `next/link` and put `className`, `onClick`, `aria-*` etc. directly on `<Link>` — it renders the `<a>` itself. Never nest an `<a>` inside `<Link>`.
 - Use `Image` from `next/image` for optimized images (modern API: `fill` instead of `layout='fill'`, and Tailwind `object-*` classes instead of `objectFit`/`objectPosition` props).
+
+### Projects Section
+- Project data lives in `data/Projects.ts` (`ProjectType[]`); the homepage subset is `data/FeaturedProjects.ts`.
+- Thumbnails are never a bare cropped image: `components/reusable/DeviceShowcase/` frames them in a **desktop monitor** (web projects) or a **fan of three phones** (mobile apps) on a designed backdrop. It is used by `ProjectCard.tsx` and the homepage `FeaturedProjects.tsx` (which looks up the full project by slug so it gets all screenshots).
+- `ProjectType.platform?: 'web' | 'mobile'` picks the frame; omitted means `'web'`. **Set `platform: 'mobile'` on every new mobile app project.**
+- `projectScreens()` chooses the screenshots that fit the frame: portrait screens for mobile (skipping landscape banners), landscape screens for web (skipping tall full-page captures). Put a good representative screen first in `screenshots`.
+- Each device screen takes the aspect ratio of its screenshot (monitor clamped to 4:3–2.3:1, phone to 0.42–0.56), so screenshots are not cropped. Standard captures are ~1920×940 for web and 1080×2400 for mobile.
+- The listing's filter chips are a curated list of headline technologies (`FILTER_TOOLS` in `components/pages/Project/ProjectsExplorer.tsx`), most significant first — not ranked by usage count. Keep supporting libraries (Axios, Formik, etc.) out of it; add a technology there when it becomes a headline skill.
 
 ### Experience Section
 - Experience data is in `data/Experiences.ts` — exports `ExperienceType[]`.
@@ -56,7 +64,15 @@
 - **Brand names MUST NOT be translated.** This includes: company names, organization names, institution names, technology names (React, Next.js, etc.), project/repo names, university names, and certification program names. Only translate descriptive content that the user reads (role titles, task descriptions, feature lists, UI chrome, project descriptions, repo descriptions). Check `data/` files to identify which fields are descriptive vs. brand names before translating.
 
 ### Certifications Section
-- Certification data lives in `data/Certifications.ts` — exports `CertificationType[]` with `title`, `organization`, `date`, optional `link`, optional `featured`, and a **required** `benefits` field.
+- Certification data lives in `data/Certifications.ts` — exports `CertificationType[]` with `title`, `organization`, `date`, optional `link`, optional `preview`, optional `featured`, and a **required** `benefits` field.
+- Certificate files (PDF/PNG/JPG) live in `public/certificates/`; `link` points at the file.
+- **Every certificate with a file MUST have a preview image.** When adding a certificate:
+  1. Put the file in `public/certificates/<slug>.pdf` (or `.png`/`.jpg`).
+  2. Run `npm run cert:preview -- public/certificates/<slug>.pdf`. It renders the first page to `public/images/Certificates/<slug>.webp` (1200px wide landscape / 900px portrait, WebP). On Windows it uses the built-in PDF engine; elsewhere it needs `pdftoppm` (poppler-utils).
+  3. Open the generated WebP and check it is upright and legible. If a landscape certificate came out sideways, rerun with `--rotate 90` (or `270`).
+  4. Import it at the top of `data/Certifications.ts` and set `preview: <import>` on the entry.
+- `components/reusable/CertificatePreview/` shows the preview as a tilted sheet of paper on a warm backdrop. Entries without `preview` (e.g. in-progress qualifications) get a designed placeholder sheet with a seal, the organization, the title and an "In progress" badge — no image needed.
+- On `pages/certifications/index.tsx` the preview sits at the top of each card and opens the certificate on click (it is `aria-hidden` with `tabIndex={-1}`; the labelled "View Certificate" link is the accessible route). The homepage `CertificationsSection` shows a small thumbnail beside each featured credential.
 - `benefits` is a `CertificationBenefits` object: `{ intro: string; points: string[] }` — a 1-sentence intro plus 3-4 concise bullet points describing the value impact of that certification (what it adds to Golden's skills, career, and service). Every certification MUST have this field.
 - When adding a new certification, research the credential and write genuine, specific benefit content (not generic filler). Match the concise tone of existing entries.
 - The Value Impact modal (`components/reusable/ValueImpactModal/`) reads translated overrides with the data file as fallback: translation keys are `certification.{index}.benefit.intro` and `certification.{index}.benefit.points` (array) in the `certifications` namespace. Indexes are array positions in `data/Certifications.ts` — keep them in sync.

@@ -13,6 +13,8 @@
   "projectDetail.back": "返回项目列表",
   "projectDetail.keyFeatures": "主要功能",
   "projectDetail.coreTools": "核心技术",
+  "projectDetail.showAllFeatures": "显示全部功能（{{count}}）",
+  "projectDetail.showFewerFeatures": "收起",
   "projectDetail.livePreview": "在线预览",
   "projectDetail.code": "源代码",
   "projectDetail.design": "设计稿",

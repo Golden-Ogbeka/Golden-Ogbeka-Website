@@ -14,6 +14,8 @@
   "projectDetail.back": "Back to Projects",
   "projectDetail.keyFeatures": "Key Features",
   "projectDetail.coreTools": "Core Tools",
+  "projectDetail.showAllFeatures": "Show all features ({{count}})",
+  "projectDetail.showFewerFeatures": "Show fewer",
   "projectDetail.livePreview": "Live Preview",
   "projectDetail.code": "Code",
   "projectDetail.design": "Design",

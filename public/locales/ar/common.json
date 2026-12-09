@@ -13,6 +13,8 @@
   "projectDetail.back": "العودة إلى المشاريع",
   "projectDetail.keyFeatures": "الميزات الرئيسية",
   "projectDetail.coreTools": "الأدوات الأساسية",
+  "projectDetail.showAllFeatures": "عرض كل الميزات ({{count}})",
+  "projectDetail.showFewerFeatures": "عرض أقل",
   "projectDetail.livePreview": "معاينة حية",
   "projectDetail.code": "الكود",
   "projectDetail.design": "التصميم",

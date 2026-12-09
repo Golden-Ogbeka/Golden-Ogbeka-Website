@@ -13,6 +13,8 @@
   "projectDetail.back": "Retour aux projets",
   "projectDetail.keyFeatures": "Fonctionnalités clés",
   "projectDetail.coreTools": "Outils principaux",
+  "projectDetail.showAllFeatures": "Voir toutes les fonctionnalités ({{count}})",
+  "projectDetail.showFewerFeatures": "Voir moins",
   "projectDetail.livePreview": "Aperçu en direct",
   "projectDetail.code": "Code",
   "projectDetail.design": "Design",

@@ -13,6 +13,8 @@
   "projectDetail.back": "프로젝트로 돌아가기",
   "projectDetail.keyFeatures": "주요 기능",
   "projectDetail.coreTools": "핵심 도구",
+  "projectDetail.showAllFeatures": "모든 기능 보기 ({{count}})",
+  "projectDetail.showFewerFeatures": "간단히 보기",
   "projectDetail.livePreview": "라이브 미리보기",
   "projectDetail.code": "코드",
   "projectDetail.design": "디자인",

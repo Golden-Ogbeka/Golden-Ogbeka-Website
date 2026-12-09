@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import AppLayout from '../../components/layout/AppLayout';
 import HeadElement from '../../components/layout/HeadElement';
 import dynamic from 'next/dynamic';
+import KeyFeatures from '../../components/pages/Project/KeyFeatures';
 import VideoDemo from '../../components/pages/Project/VideoDemo';
 import RelatedProjects, { getRelatedProjects } from '../../components/pages/Project/RelatedProjects';
 
@@ -144,30 +145,9 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
           style={{ animationDelay: '0.1s' }}
         >
           <div className='md:col-span-2 space-y-12'>
-            <section>
-              <h2 className='text-3xl font-light mb-6'>{t('projectDetail.keyFeatures')}</h2>
-              <ul className='border-t border-zinc-200 dark:border-zinc-800'>
-                {project.features.map((feature, idx) => (
-                  <li key={idx} className='flex items-start py-3.5 border-b border-zinc-200 dark:border-zinc-800'>
-                    <svg
-                      aria-hidden='true'
-                      className='w-5 h-5 text-accent mt-0.5 mr-3 rtl:mr-0 rtl:ml-3 shrink-0'
-                      fill='none'
-                      stroke='currentColor'
-                      viewBox='0 0 24 24'
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        strokeWidth={2}
-                        d='M5 13l4 4L19 7'
-                      />
-                    </svg>
-                    <span className='text-zinc-700 dark:text-zinc-300'>{t(`projects:project.${project.slug}.features.${idx}`, feature)}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <KeyFeatures
+              features={project.features.map((feature, idx) => t(`projects:project.${project.slug}.features.${idx}`, feature))}
+            />
           </div>
 
           <aside className='space-y-8'>
