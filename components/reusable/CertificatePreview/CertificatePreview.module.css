@@ -1,0 +1,188 @@
+/*
+ * Certificate preview: the certificate's first page as a sheet of paper, stacked on
+ * a second sheet, on a warm backdrop. Sized in container units so it fits any box.
+ */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(90% 80% at 50% 40%, rgb(var(--accent) / 0.12), transparent 70%),
+    linear-gradient(160deg, #fafaf9 0%, #f3f1ec 60%, #ebe7de 100%);
+}
+
+:global(.dark) .stage {
+  background:
+    radial-gradient(90% 80% at 50% 40%, rgb(var(--accent) / 0.14), transparent 70%),
+    linear-gradient(160deg, #1c1c20 0%, #141416 60%, #0d0d0f 100%);
+}
+
+/* Fine diagonal guilloche-style lines, like security paper. */
+.pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgb(var(--accent) / 0.07) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, rgb(var(--accent) / 0.05) 0 1px, transparent 1px 12px);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 35%, #000 90%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 35%, #000 90%);
+  pointer-events: none;
+}
+
+.sheet {
+  /* --ar is the certificate's aspect ratio (width / height). */
+  --ar: 1.414;
+  position: relative;
+  width: min(80cqw, calc(80cqh * var(--ar)));
+  aspect-ratio: var(--ar);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: rotate(-1.5deg);
+}
+
+.stage:hover .sheet {
+  transform: rotate(0deg) translateY(-1.5cqh) scale(1.02);
+}
+
+/* The sheet underneath, peeking out for a stacked-paper look. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.35);
+  transform: rotate(4deg) translate(2%, 2%);
+  opacity: 0.85;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:global(.dark) .sheet::before {
+  background: #d4d4d8;
+  opacity: 0.35;
+}
+
+.stage:hover .sheet::before {
+  transform: rotate(6deg) translate(3%, 3%);
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 2px 4px rgb(0 0 0 / 0.06),
+    0 24px 40px -18px rgb(0 0 0 / 0.45);
+}
+
+/* Soft sheen across the paper. */
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 35%);
+  pointer-events: none;
+}
+
+/* ---------- In-progress placeholder ---------- */
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3cqh;
+  padding: 8% 10%;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(var(--accent) / 0.08), transparent 60%),
+    #fffdf8;
+  color: #27272a;
+}
+
+/* Double rule border inset from the paper edge. */
+.placeholder::before,
+.placeholder::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgb(140 100 20 / 0.55);
+}
+
+.placeholder::before {
+  inset: 4%;
+}
+
+.placeholder::after {
+  inset: 5.5%;
+  border-color: rgb(140 100 20 / 0.3);
+}
+
+.seal {
+  width: 12cqmin;
+  height: 12cqmin;
+  color: #8c6414;
+}
+
+.org {
+  font-size: clamp(8px, 3.2cqh, 13px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #71717a;
+}
+
+.title {
+  font-size: clamp(11px, 6cqh, 26px);
+  line-height: 1.15;
+  color: #18181b;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.badge {
+  font-size: clamp(8px, 3cqh, 12px);
+  padding: 0.35em 0.9em;
+  border-radius: 9999px;
+  border: 1px solid rgb(140 100 20 / 0.5);
+  color: #8c6414;
+  background: rgb(140 100 20 / 0.06);
+  font-weight: 500;
+}
+
+/* Tiny thumbnails (homepage list): keep only the seal and title. */
+.paper {
+  container-type: inline-size;
+}
+
+@container (max-width: 180px) {
+  .org,
+  .badge {
+    display: none;
+  }
+
+  .placeholder {
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet::before {
+    transition: none;
+  }
+}

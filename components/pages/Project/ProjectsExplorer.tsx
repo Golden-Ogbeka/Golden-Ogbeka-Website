@@ -8,7 +8,12 @@ import ProjectCard, { projectThumb } from './ProjectCard';
 import { matchesQuery } from '../../../utils/text';
 
 const VIEW_KEY = 'projects-view';
-const TOP_TOOLS = 8;
+/**
+ * Filter chips, most significant first: core frameworks, languages and platforms that
+ * define a project, not supporting libraries (Axios, Formik...). A chip shows only if
+ * at least one project uses that technology.
+ */
+const FILTER_TOOLS = ['React', 'Next.js', 'TypeScript', 'React Native', 'Redux Toolkit', 'GraphQL', 'Tailwind CSS', 'Express', 'Vue'];
 
 /** Filterable project listing: card grid (default) or an editorial index with hover previews. */
 export default function ProjectsExplorer({ projects }: { projects: ProjectType[] }) {
@@ -36,15 +41,7 @@ export default function ProjectsExplorer({ projects }: { projects: ProjectType[]
     }
   };
 
-  const tools = useMemo(() => {
-    const counts = new Map<string, number>();
-    projects.forEach((p) => p.coreTools.forEach((tl) => counts.set(tl, (counts.get(tl) || 0) + 1)));
-    return [...counts.entries()]
-      .filter(([, n]) => n > 1)
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, TOP_TOOLS)
-      .map(([name]) => name);
-  }, [projects]);
+  const tools = useMemo(() => FILTER_TOOLS.filter((name) => projects.some((p) => p.coreTools.includes(name))), [projects]);
 
   const visible = useMemo(
     () =>

@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "type:check": "next typegen && tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "cert:preview": "node scripts/certificate-preview/make-certificate-preview.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.2",

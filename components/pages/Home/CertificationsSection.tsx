@@ -1,6 +1,7 @@
 import CertificationsData from '../../../data/Certifications';
 import { trackEvent } from '../../../utils/analytics';
 import { useTranslation } from 'next-i18next/pages';
+import CertificatePreview from '../../reusable/CertificatePreview/CertificatePreview';
 import SectionHeader from '../../reusable/SectionHeader/SectionHeader';
 import ViewAllLink from '../../reusable/ViewAllLink/ViewAllLink';
 
@@ -36,17 +37,25 @@ export default function CertificationsSection() {
       <ul className='grid grid-cols-1 md:grid-cols-2 md:gap-x-14 border-t border-zinc-200 dark:border-zinc-800 md:border-t-0'>
         {featured.map(({ cert, index }) => {
           const title = t(`certifications:certification.${index}.title`, cert.title);
+          const organization = t(`certifications:certification.${index}.organization`, cert.organization);
           const inProgress = cert.date === IN_PROGRESS;
           return (
             <li
               key={index}
-              className='flex items-start justify-between gap-6 py-5 border-b border-zinc-200 dark:border-zinc-800 md:first:border-t md:[&:nth-child(2)]:border-t'
+              className='flex items-start gap-4 sm:gap-5 py-5 border-b border-zinc-200 dark:border-zinc-800 md:first:border-t md:[&:nth-child(2)]:border-t'
             >
-              <div className='min-w-0'>
+              <div className='relative w-24 sm:w-28 aspect-[4/3] shrink-0 overflow-hidden rounded-md border border-zinc-200 dark:border-zinc-800'>
+                <CertificatePreview
+                  preview={cert.preview}
+                  title={title}
+                  organization={organization}
+                  statusLabel={t('certifications:inProgress')}
+                  sizes='112px'
+                />
+              </div>
+              <div className='min-w-0 flex-1'>
                 <h3 className='font-sans text-base font-medium text-zinc-900 dark:text-zinc-100 tracking-normal'>{title}</h3>
-                <p className='text-sm text-zinc-500 dark:text-zinc-400 mt-0.5'>
-                  {t(`certifications:certification.${index}.organization`, cert.organization)}
-                </p>
+                <p className='text-sm text-zinc-500 dark:text-zinc-400 mt-0.5'>{organization}</p>
                 {cert.link && cert.link !== '#' && (
                   <a
                     href={cert.link}

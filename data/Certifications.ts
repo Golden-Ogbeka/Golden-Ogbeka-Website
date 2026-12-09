@@ -1,3 +1,30 @@
+import { StaticImageData } from 'next/image';
+import certItilV5FoundationCertificate from '../public/images/Certificates/itil-v5-foundation-certificate.webp';
+import certSixSigmaGreenBeltCertification from '../public/images/Certificates/six-sigma-green-belt-certification.webp';
+import certSixSigmaYellowBeltCertification from '../public/images/Certificates/six-sigma-yellow-belt-certification.webp';
+import certSixSigmaWhiteBeltCertification from '../public/images/Certificates/six-sigma-white-belt-certification.webp';
+import certCovenantUniversityBsc from '../public/images/Certificates/covenant-university-bsc.webp';
+import certDiplomaInLeadershipDevelopment from '../public/images/Certificates/diploma-in-leadership-development.webp';
+import certAwsTechnicalEssentials from '../public/images/Certificates/aws-technical-essentials.webp';
+import certDanteCertificationLevel2 from '../public/images/Certificates/dante-certification-level-2.webp';
+import certDanteCertificationLevel1 from '../public/images/Certificates/dante-certification-level-1.webp';
+import certOperationsManagement from '../public/images/Certificates/operations-management.webp';
+import certManagementTheoriesAndPhilosophies from '../public/images/Certificates/management-theories-and-philosophies.webp';
+import certOrganizationalLeadershipUcRiverside from '../public/images/Certificates/organizational-leadership-uc-riverside.webp';
+import certJavascriptBeginnerToAdvancedUdemy from '../public/images/Certificates/javascript-beginner-to-advanced-udemy.webp';
+import certFundamentalsOfDigitalMarketingGoogle from '../public/images/Certificates/fundamentals-of-digital-marketing-google.webp';
+import certJobbermanSoftSkillsTraining from '../public/images/Certificates/jobberman-soft-skills-training.webp';
+import certBroadcastMixingMasterclass from '../public/images/Certificates/broadcast-mixing-masterclass.webp';
+import certMountZionFilmAcademy from '../public/images/Certificates/mount-zion-film-academy.webp';
+import certMckinseyForwardProgram from '../public/images/Certificates/mckinsey-forward-program.webp';
+import certContentMarketingHubspot from '../public/images/Certificates/content-marketing-hubspot.webp';
+import certSeoHubspot from '../public/images/Certificates/seo-hubspot.webp';
+import certMasterCourseInProjectManagementUdemy from '../public/images/Certificates/master-course-in-project-management-udemy.webp';
+import certCualaMentoringProgram from '../public/images/Certificates/cuala-mentoring-program.webp';
+import certDigitalNigeriaDevopsPracticesPrinciples from '../public/images/Certificates/digital-nigeria-devops-practices-principles.webp';
+import certDigitalNigeriaHtml5Css3Fundamentals from '../public/images/Certificates/digital-nigeria-html5-css3-fundamentals.webp';
+import certDigitalNigeriaIntroductionToDataScience from '../public/images/Certificates/digital-nigeria-introduction-to-data-science.webp';
+
 export interface CertificationBenefits {
   intro: string;
   points: string[];
@@ -8,6 +35,8 @@ export interface CertificationType {
   organization: string;
   date: string;
   link?: string;
+  /** First page of the certificate, rendered to WebP (see public/images/Certificates). */
+  preview?: StaticImageData;
   featured?: boolean;
   benefits: CertificationBenefits;
 }
@@ -47,6 +76,7 @@ const Certifications: CertificationType[] = [
     title: 'ITIL Foundation (Version 5)',
     organization: 'PeopleCert',
     link: '/certificates/itil-v5-foundation-certificate.pdf',
+    preview: certItilV5FoundationCertificate,
     date: 'December 2026',
     featured: true,
     benefits: {
@@ -63,6 +93,7 @@ const Certifications: CertificationType[] = [
     title: 'Six Sigma Green Belt Certification',
     organization: 'Council for Six Sigma Certification (C.S.S.C)',
     link: '/certificates/six-sigma-green-belt-certification.pdf',
+    preview: certSixSigmaGreenBeltCertification,
     date: 'November 2026',
     featured: true,
     benefits: {
@@ -79,6 +110,7 @@ const Certifications: CertificationType[] = [
     title: 'Six Sigma Yellow Belt Certification',
     organization: 'Council for Six Sigma Certification (C.S.S.C)',
     link: '/certificates/six-sigma-yellow-belt-certification.pdf',
+    preview: certSixSigmaYellowBeltCertification,
     date: 'October 2026',
     featured: false,
     benefits: {
@@ -95,6 +127,7 @@ const Certifications: CertificationType[] = [
     title: 'Six Sigma White Belt Certification',
     organization: 'Council for Six Sigma Certification (C.S.S.C)',
     link: '/certificates/six-sigma-white-belt-certification.pdf',
+    preview: certSixSigmaWhiteBeltCertification,
     date: 'October 2026',
     featured: false,
     benefits: {
@@ -111,6 +144,7 @@ const Certifications: CertificationType[] = [
     title: "Bachelor's Degree in Computer Science (First Class)",
     organization: 'Covenant University',
     link: '/certificates/covenant-university-bsc.pdf',
+    preview: certCovenantUniversityBsc,
     date: 'August 2018',
     featured: true,
     benefits: {
@@ -127,6 +161,7 @@ const Certifications: CertificationType[] = [
     title: 'Diploma in Leadership Development',
     organization: 'African Leadership Development Centre',
     link: '/certificates/diploma-in-leadership-development.pdf',
+    preview: certDiplomaInLeadershipDevelopment,
     date: 'August 2018',
     featured: true,
     benefits: {
@@ -143,6 +178,7 @@ const Certifications: CertificationType[] = [
     title: 'AWS Technical Essentials',
     organization: 'Amazon Web Services (AWS)',
     link: '/certificates/aws-technical-essentials.pdf',
+    preview: certAwsTechnicalEssentials,
     date: 'June 2022',
     featured: true,
     benefits: {
@@ -159,6 +195,7 @@ const Certifications: CertificationType[] = [
     title: 'Dante Certification Level 2',
     organization: 'Audinate',
     link: '/certificates/dante-certification-level-2.pdf',
+    preview: certDanteCertificationLevel2,
     date: 'September 2026',
     featured: true,
     benefits: {
@@ -175,6 +212,7 @@ const Certifications: CertificationType[] = [
     title: 'Dante Certification Level 1',
     organization: 'Audinate',
     link: '/certificates/dante-certification-level-1.pdf',
+    preview: certDanteCertificationLevel1,
     date: 'April 2026',
     featured: false,
     benefits: {
@@ -191,6 +229,7 @@ const Certifications: CertificationType[] = [
     title: 'Operations Management',
     organization: 'Unicaf University',
     link: '/certificates/operations-management.pdf',
+    preview: certOperationsManagement,
     date: 'August 2026',
     featured: true,
     benefits: {
@@ -207,6 +246,7 @@ const Certifications: CertificationType[] = [
     title: 'Management Theories and Philosophies',
     organization: 'Unicaf University',
     link: '/certificates/management-theories-and-philosophies.pdf',
+    preview: certManagementTheoriesAndPhilosophies,
     date: 'June 2024',
     featured: true,
     benefits: {
@@ -224,6 +264,7 @@ const Certifications: CertificationType[] = [
       'Organizational Leadership: Success Through Maximizing the Capabilities of the Employees',
     organization: 'University of California, Riverside Extension',
     link: '/certificates/organizational-leadership-uc-riverside.pdf',
+    preview: certOrganizationalLeadershipUcRiverside,
     date: 'May 2024',
     featured: false,
     benefits: {
@@ -240,6 +281,7 @@ const Certifications: CertificationType[] = [
     title: 'Javascript Beginner to Advanced Level Certification',
     organization: 'Udemy: Farda Karimov',
     link: '/certificates/javascript-beginner-to-advanced-udemy.pdf',
+    preview: certJavascriptBeginnerToAdvancedUdemy,
     date: 'April 2021',
     featured: false,
     benefits: {
@@ -256,6 +298,7 @@ const Certifications: CertificationType[] = [
     title: 'Fundamentals of Digital Marketing',
     organization: 'Google',
     link: '/certificates/fundamentals-of-digital-marketing-google.pdf',
+    preview: certFundamentalsOfDigitalMarketingGoogle,
     date: 'April 2021',
     featured: false,
     benefits: {
@@ -272,6 +315,7 @@ const Certifications: CertificationType[] = [
     title: 'Soft skills Training',
     organization: 'Jobberman Nigeria',
     link: '/certificates/jobberman-soft-skills-training.pdf',
+    preview: certJobbermanSoftSkillsTraining,
     date: 'November 2020',
     featured: false,
     benefits: {
@@ -288,6 +332,7 @@ const Certifications: CertificationType[] = [
     title: 'Broadcast Mixing Masterclass',
     organization: 'Davidic Music Academy',
     link: '/certificates/broadcast-mixing-masterclass.png',
+    preview: certBroadcastMixingMasterclass,
     date: 'February 2025',
     featured: false,
     benefits: {
@@ -304,6 +349,7 @@ const Certifications: CertificationType[] = [
     title: 'Mount Zion Film Academy',
     organization: 'Mount Zion Christian Academy',
     link: '/certificates/mount-zion-film-academy.jpg',
+    preview: certMountZionFilmAcademy,
     date: 'September 2024',
     featured: false,
     benefits: {
@@ -320,6 +366,7 @@ const Certifications: CertificationType[] = [
     title: 'McKinsey Forward Program',
     organization: 'McKinsey & Company',
     link: '/certificates/mckinsey-forward-program.pdf',
+    preview: certMckinseyForwardProgram,
     date: 'July 2024',
     featured: false,
     benefits: {
@@ -336,6 +383,7 @@ const Certifications: CertificationType[] = [
     title: 'Content Marketing',
     organization: 'Hubspot Academy',
     link: '/certificates/content-marketing-hubspot.png',
+    preview: certContentMarketingHubspot,
     date: 'August 2021',
     featured: false,
     benefits: {
@@ -352,6 +400,7 @@ const Certifications: CertificationType[] = [
     title: 'SEO Certification',
     organization: 'Hubspot Academy',
     link: '/certificates/seo-hubspot.pdf',
+    preview: certSeoHubspot,
     date: 'June 2021',
     featured: false,
     benefits: {
@@ -368,6 +417,7 @@ const Certifications: CertificationType[] = [
     title: 'Master Course in Project Management',
     organization: 'Udemy',
     link: '/certificates/master-course-in-project-management-udemy.pdf',
+    preview: certMasterCourseInProjectManagementUdemy,
     date: 'January 2023',
     featured: false,
     benefits: {
@@ -384,6 +434,7 @@ const Certifications: CertificationType[] = [
     title: 'CUALA Mentoring Program',
     organization: 'Covenant University Alumni Association',
     link: '/certificates/cuala-mentoring-program.pdf',
+    preview: certCualaMentoringProgram,
     date: 'July 2021',
     featured: false,
     benefits: {
@@ -400,6 +451,7 @@ const Certifications: CertificationType[] = [
     title: 'Dev Ops Practices Principles',
     organization: 'Digital Nigeria',
     link: '/certificates/digital-nigeria-devops-practices-principles.pdf',
+    preview: certDigitalNigeriaDevopsPracticesPrinciples,
     date: 'July 2021',
     featured: false,
     benefits: {
@@ -416,6 +468,7 @@ const Certifications: CertificationType[] = [
     title: 'HTML5 and CSS3 Fundamentals Development for Absolute Beginners',
     organization: 'Digital Nigeria',
     link: '/certificates/digital-nigeria-html5-css3-fundamentals.pdf',
+    preview: certDigitalNigeriaHtml5Css3Fundamentals,
     date: 'July 2021',
     featured: false,
     benefits: {
@@ -432,6 +485,7 @@ const Certifications: CertificationType[] = [
     title: 'Introduction to Data Science',
     organization: 'Digital Nigeria',
     link: '/certificates/digital-nigeria-introduction-to-data-science.pdf',
+    preview: certDigitalNigeriaIntroductionToDataScience,
     date: 'August 2021',
     featured: false,
     benefits: {
