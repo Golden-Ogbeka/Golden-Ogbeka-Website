@@ -1,0 +1,297 @@
+/*
+ * Device showcase: frames a project thumbnail in a desktop monitor or a phone,
+ * on a designed backdrop. Sizes are in container query units so the device
+ * always fits the card, whatever its aspect ratio.
+ */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 90% at 50% 110%, rgb(var(--accent) / 0.16), transparent 60%),
+    linear-gradient(160deg, #fafafa 0%, #f1f1f3 55%, #e9e7e2 100%);
+}
+
+:global(.dark) .stage {
+  background:
+    radial-gradient(120% 90% at 50% 110%, rgb(var(--accent) / 0.18), transparent 60%),
+    linear-gradient(160deg, #1c1c20 0%, #131316 55%, #0c0c0e 100%);
+}
+
+/* Dot grid that fades out towards the edges. */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(24 24 27 / 0.14) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+:global(.dark) .grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.2px);
+}
+
+/* Soft gold glow behind the device. */
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 70cqw;
+  height: 70cqh;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(var(--accent) / 0.28), transparent);
+  filter: blur(18px);
+  opacity: 0.8;
+  transition: opacity 500ms ease, transform 500ms ease;
+  pointer-events: none;
+}
+
+:global(.group:hover) .glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Thin concentric rings, a quiet "orbit" accent. */
+.rings {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120cqmin;
+  height: 120cqmin;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--accent) / 0.16);
+  pointer-events: none;
+}
+
+.rings::after {
+  content: '';
+  position: absolute;
+  inset: 18cqmin;
+  border-radius: inherit;
+  border: 1px dashed rgb(var(--accent) / 0.2);
+}
+
+/* Floor shadow under the device. */
+.floor {
+  position: absolute;
+  left: 50%;
+  bottom: 6cqh;
+  width: 56cqw;
+  height: 5cqh;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.22), transparent);
+  pointer-events: none;
+}
+
+:global(.dark) .floor {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+}
+
+.lift {
+  position: relative;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:global(.group:hover) .lift {
+  transform: translateY(-1.5cqh);
+}
+
+/* ---------- Desktop monitor ---------- */
+
+.monitor {
+  /*
+   * --ar is the screen's aspect ratio, matched to the screenshot.
+   * Monitor height = bezel + chin + stand (~0.19 of the width) + screen (0.956 of the width / --ar).
+   */
+  --ar: 1.6;
+  width: min(76cqw, calc(84cqh / (0.19 + 0.956 / var(--ar))));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bezel {
+  width: 100%;
+  padding: 2.2%;
+  padding-bottom: 0;
+  border-radius: 3.2% / 5%;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: linear-gradient(180deg, #27272a, #0f0f11);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 24px 40px -18px rgb(0 0 0 / 0.45);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  border-radius: 2px;
+  background: #18181b;
+}
+
+/* Glass reflection over the screen. */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0) 38%);
+  pointer-events: none;
+}
+
+.chin {
+  width: 100%;
+  aspect-ratio: 100 / 5.5;
+  border-bottom-left-radius: 6% 60%;
+  border-bottom-right-radius: 6% 60%;
+  background: linear-gradient(180deg, #d4d4d8, #a1a1aa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:global(.dark) .chin {
+  background: linear-gradient(180deg, #3f3f46, #27272a);
+}
+
+.chin::before {
+  content: '';
+  width: 1.6%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.neck {
+  width: 15%;
+  aspect-ratio: 15 / 9;
+  background: linear-gradient(90deg, #a1a1aa, #e4e4e7 45%, #a1a1aa);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+
+:global(.dark) .neck {
+  background: linear-gradient(90deg, #27272a, #52525b 45%, #27272a);
+}
+
+.base {
+  width: 34%;
+  aspect-ratio: 34 / 1.6;
+  border-radius: 9999px 9999px 4px 4px;
+  background: linear-gradient(180deg, #e4e4e7, #a1a1aa);
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.4);
+}
+
+:global(.dark) .base {
+  background: linear-gradient(180deg, #52525b, #27272a);
+}
+
+/* ---------- Phones ---------- */
+
+.phones {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.phone {
+  /*
+   * --ar is the screen's aspect ratio, matched to the screenshot.
+   * Phone height = frame padding (0.07 of the width) + screen (0.93 of the width / --ar).
+   */
+  --ar: 0.45;
+  --phone-w: min(30cqw, calc(84cqh / (0.07 + 0.93 / var(--ar))));
+  position: relative;
+  width: var(--phone-w);
+  padding: calc(var(--phone-w) * 0.035);
+  border-radius: calc(var(--phone-w) * 0.16);
+  background: linear-gradient(145deg, #3f3f46, #09090b 60%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08) inset,
+    0 0 0 calc(var(--phone-w) * 0.008) #52525b,
+    0 30px 50px -20px rgb(0 0 0 / 0.55);
+  flex-shrink: 0;
+}
+
+.phoneScreen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  border-radius: calc(var(--phone-w) * 0.13);
+  background: #18181b;
+}
+
+.phoneScreen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0) 35%);
+  pointer-events: none;
+}
+
+/* Dynamic-island style camera cut-out. */
+.island {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--phone-w) * 0.07);
+  left: 50%;
+  width: 30%;
+  height: calc(var(--phone-w) * 0.075);
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: #09090b;
+}
+
+.main {
+  z-index: 3;
+}
+
+.side {
+  --phone-w: min(24cqw, calc(70cqh / (0.07 + 0.93 / var(--ar))));
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  opacity: 0.92;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.left {
+  right: 50%;
+  transform: translate(-6%, -46%) rotate(-9deg);
+}
+
+.right {
+  left: 50%;
+  transform: translate(6%, -46%) rotate(9deg);
+}
+
+:global(.group:hover) .left {
+  transform: translate(-14%, -48%) rotate(-12deg);
+}
+
+:global(.group:hover) .right {
+  transform: translate(14%, -48%) rotate(12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .side,
+  .glow {
+    transition: none;
+  }
+}

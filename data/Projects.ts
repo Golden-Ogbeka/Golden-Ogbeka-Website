@@ -223,6 +223,8 @@ export interface ProjectType {
   screenshots: StaticImageData[];
   videoDemoLink?: string;
   featured?: boolean;
+  /** Device the project is framed in on thumbnails. Defaults to 'web' (desktop monitor). */
+  platform?: 'web' | 'mobile';
 }
 // const placeholderImage = '/images/placeholder.jpg';
 const Projects: ProjectType[] = [
@@ -262,6 +264,7 @@ const Projects: ProjectType[] = [
     title:
       'Enterprise Cross-Border Fintech Mobile Platform for Multi-Currency Banking and Global Payments',
     slug: 'switch3.0',
+    platform: 'mobile',
     description:
       'Fintech application built for Sterling Bank that enables users to manage multi-currency accounts, perform local and international money transfers, pay bills, access investment and insurance services, and manage their finances from a single platform. The app delivers secure digital banking experiences through authentication, account management, payment processing, and transaction tracking workflows. Built to support cross-border financial operations, it integrates banking services, real-time transactions, and financial management tools within a scalable mobile ecosystem.',
     features: [
@@ -347,6 +350,7 @@ const Projects: ProjectType[] = [
   {
     title: 'Enterprise Corporate Digital Banking Mobile Platform',
     slug: 'rova-cba-cib-ng-app-lite',
+    platform: 'mobile',
     featured: true,
     description:
       'A secure React Native mobile banking application built for FCMB Group that enables corporate customers to manage business accounts, initiate and authorize transactions, oversee beneficiaries, and perform day-to-day banking operations from anywhere. The platform delivers enterprise-grade banking workflows, account management capabilities, transaction approvals, and financial oversight through an intuitive mobile experience. Designed for corporate banking users, it supports secure financial operations, approval hierarchies, and real-time access to business banking services.',
@@ -379,6 +383,7 @@ const Projects: ProjectType[] = [
   {
     title: 'Faith-Based Social Testimony Mobile Application',
     slug: 'testimonies-mobile',
+    platform: 'mobile',
     description:
       'A React Native mobile application developed for Testimonies.com that enables users to share, discover, and engage with faith-based testimonies on the go. The app delivers a full-featured social experience through native mobile interfaces, supporting testimony creation with media attachments, infinite-scroll feed browsing, user profiles, follow interactions, direct messaging, and push notification workflows. Built with NativeWind for styling and Redux Toolkit for state management, the application provides a seamless cross-platform experience for both Android and iOS, featuring secure authentication, optimistic UI updates, and offline-aware data synchronization through TanStack React Query.',
     features: [
@@ -722,6 +727,7 @@ const Projects: ProjectType[] = [
   {
     title: 'Church Community and Digital Ministry Mobile Application',
     slug: 'tfhmobile',
+    platform: 'mobile',
     featured: true,
     description:
       'A React Native mobile application designed to strengthen church engagement by providing members and visitors with convenient access to church resources, ministry content, events, announcements, and community interactions. The app delivers a mobile-first digital ministry experience through secure user workflows, content access, and communication tools, enabling users to stay connected with church activities and spiritual resources from anywhere.',

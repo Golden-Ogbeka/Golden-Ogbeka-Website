@@ -1,11 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next/pages';
 import { ProjectType } from '../../../data/Projects';
 import { trackEvent } from '../../../utils/analytics';
+import DeviceShowcase, { projectScreens } from '../../reusable/DeviceShowcase/DeviceShowcase';
 
 export function projectThumb(project: ProjectType) {
-  return project.screenshots && project.screenshots.length > 0 ? project.screenshots[0] : project.image;
+  return projectScreens(project)[0];
 }
 
 interface ProjectCardProps {
@@ -28,13 +28,11 @@ function ProjectCard({ project, index = 0, headingLevel = 'h2', trackLabel = 'pr
       style={{ animationDelay: `${Math.min(index, 8) * 0.06}s` }}
       onClick={() => trackEvent('click', trackLabel, project.title)}
     >
-      <div className='relative w-full aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-200 dark:border-zinc-800'>
-        <Image
-          src={projectThumb(project)}
+      <div className='relative w-full aspect-[16/10] overflow-hidden border-b border-zinc-200 dark:border-zinc-800'>
+        <DeviceShowcase
+          project={project}
           alt={t('projects:thumbnailAlt', { title })}
-          fill
-          sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
-          className='object-cover object-center transform group-hover:scale-105 transition-transform duration-500'
+          sizes='(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 25vw'
         />
       </div>
       <div className='p-5 sm:p-6 flex-1 flex flex-col'>

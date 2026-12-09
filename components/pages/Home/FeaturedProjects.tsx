@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import FeaturedProjectsData from '../../../data/FeaturedProjects';
 import ProjectsData from '../../../data/Projects';
@@ -6,6 +5,7 @@ import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../../utils/analytics';
 import SectionHeader from '../../reusable/SectionHeader/SectionHeader';
 import ViewAllLink from '../../reusable/ViewAllLink/ViewAllLink';
+import DeviceShowcase from '../../reusable/DeviceShowcase/DeviceShowcase';
 
 function ArrowUpRight() {
   return (
@@ -47,23 +47,20 @@ export default function FeaturedProjects() {
         {FeaturedProjectsData.map((project, index) => {
           const title = t(`projects:project.${project.slug}.title`, project.title);
           const big = index === 0;
-          const src = project.screenshots && project.screenshots.length > 0 ? project.screenshots[0] : project.image;
           return (
             <Link key={project.slug} href={`/projects/${project.slug}`}
               className={`minimal-card group flex flex-col overflow-hidden ${big ? 'md:col-span-2 md:row-span-2' : ''}`}
               onClick={() => trackEvent('click', 'project_card', project.title)}
             >
               <div
-                className={`relative w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-800 ${
+                className={`relative w-full overflow-hidden border-b border-zinc-200 dark:border-zinc-800 ${
                   big ? 'aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[360px]' : 'aspect-[16/10]'
                 }`}
               >
-                <Image
-                  src={src}
+                <DeviceShowcase
+                  project={ProjectsData.find((p) => p.slug === project.slug) ?? project}
                   alt={t('home:featured.thumbnailAlt', { title })}
-                  fill
-                  sizes={big ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'}
-                  className='object-cover object-center transition-transform duration-500 group-hover:scale-105'
+                  sizes={big ? '(max-width: 768px) 80vw, 50vw' : '(max-width: 768px) 80vw, 25vw'}
                   priority={index === 0}
                 />
               </div>
