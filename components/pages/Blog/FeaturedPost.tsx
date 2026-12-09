@@ -31,6 +31,7 @@ export default function FeaturedPost({ post, readingMinutes }: FeaturedPostProps
           src={post.image}
           alt=''
           priority
+          coverLandscape
           sizes='(max-width: 768px) 100vw, 55vw'
           className='transition-transform duration-700 group-hover:scale-105'
         />

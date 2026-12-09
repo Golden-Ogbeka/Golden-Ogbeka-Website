@@ -2,7 +2,7 @@ import { GetStaticPaths, GetStaticProps } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import AppLayout from '../../components/layout/AppLayout';
-import HeadElement from '../../components/layout/HeadElement';
+import HeadElement, { PERSON_ID } from '../../components/layout/HeadElement';
 import { SITE_URL } from '../../utils/site';
 import BlogDetail from '../../components/pages/Blog/BlogDetail';
 import RelatedPosts, { getRelatedPosts } from '../../components/pages/Blog/RelatedPosts';
@@ -28,23 +28,38 @@ export default function BlogPost({ post }: BlogPostProps) {
     defaultValue: [],
   }) as string[];
 
+  // SVG heroes have a rendered og.png (1200x675) for social cards; raster heroes are their own og image.
+  const ogSize = post.ogImagePath.endsWith('/og.png')
+    ? { width: 1200, height: 675 }
+    : { width: post.image.width, height: post.image.height };
+  const ogImageUrl = `${SITE_URL}${post.ogImagePath}`;
+  const title = t(`blog:post.${post.slug}.title`, post.slug);
+  const body = Array.isArray(paragraphs) ? paragraphs.join('\n') : '';
+
   const blogPostingSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: t(`blog:post.${post.slug}.title`, post.slug),
+    headline: title,
     description: t(`blog:post.${post.slug}.summary`, post.slug),
-    articleBody: Array.isArray(paragraphs) ? paragraphs.join('\n') : '',
+    articleBody: body,
+    wordCount: body.split(/\s+/).filter(Boolean).length,
+    articleSection: t(`blog:category.${post.category}`),
+    inLanguage: router.locale || 'en',
     datePublished: post.date,
+    dateModified: post.date,
     author: {
       '@type': 'Person',
+      '@id': PERSON_ID,
       name: 'Golden Ogbeka',
       url: SITE_URL,
     },
-    image: `${SITE_URL}${post.ogImagePath}`,
+    image: { '@type': 'ImageObject', url: ogImageUrl, width: ogSize.width, height: ogSize.height },
     url: fullPageUrl,
-    mainEntityOfPage: fullPageUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': fullPageUrl },
+    isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/blog`, name: 'Golden Ogbeka' },
     publisher: {
       '@type': 'Person',
+      '@id': PERSON_ID,
       name: 'Golden Ogbeka',
     },
   };
@@ -52,10 +67,12 @@ export default function BlogPost({ post }: BlogPostProps) {
   return (
     <AppLayout>
       <HeadElement
-        pageTitle={`${t(`blog:post.${post.slug}.title`, post.slug)} | Golden Ogbeka`}
+        pageTitle={`${title} | Golden Ogbeka`}
         description={t(`blog:post.${post.slug}.summary`, post.slug)}
         siteLink={fullPageUrl}
         ogImage={post.ogImagePath}
+        ogImageWidth={ogSize.width}
+        ogImageHeight={ogSize.height}
         ogType='article'
         articlePublishedTime={post.date}
         articleAuthor='Golden Ogbeka'

@@ -8,12 +8,19 @@ const OG_LOCALE_MAP: Record<string, string> = {
   ja: 'ja_JP', ko: 'ko_KR', pt: 'pt_PT', ru: 'ru_RU', ar: 'ar_AR',
 };
 
+// Stable @id so other schemas (BlogPosting, SoftwareApplication) can point at the same person.
+export const PERSON_ID = `${SITE_URL}/#person`;
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': PERSON_ID,
   name: 'Golden Ogbeka',
   url: SITE_URL,
+  image: `${SITE_URL}/brand/golden-ogbeka.jpg`,
   jobTitle: 'Senior Software Engineer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Covenant University' },
   sameAs: [
     'https://www.linkedin.com/in/goldenogbeka/',
     'https://github.com/Golden-Ogbeka',
@@ -25,18 +32,13 @@ const personSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
   url: SITE_URL,
   name: 'Golden Ogbeka',
   description:
     'Senior Software Engineer focused on IT governance and technology leadership, building secure, well-governed banking software.',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
+  publisher: { '@id': PERSON_ID },
+  inLanguage: LOCALES,
 };
 
 interface BreadcrumbItem {
@@ -58,6 +60,8 @@ function HeadElement({
   noIndex = false,
   siteLink,
   ogImage = '/og-image.png',
+  ogImageWidth,
+  ogImageHeight,
   ogType = 'website',
   articlePublishedTime,
   articleAuthor,
@@ -71,6 +75,9 @@ function HeadElement({
   noIndex?: boolean;
   siteLink?: string;
   ogImage?: string;
+  /** Pixel size of ogImage. Omit when unknown: wrong values are worse than none. */
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   ogType?: 'website' | 'article';
   articlePublishedTime?: string;
   articleAuthor?: string;
@@ -80,7 +87,11 @@ function HeadElement({
   overrideSchemas?: Record<string, unknown>[];
 }) {
   const router = useRouter();
-  const fullOgImageUrl = `${SITE_URL}${ogImage}`;
+  const fullOgImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+  // The default share image is 1200x630; other images pass their own size.
+  const isDefaultOg = ogImage === '/og-image.png';
+  const ogWidth = ogImageWidth ?? (isDefaultOg ? 1200 : undefined);
+  const ogHeight = ogImageHeight ?? (isDefaultOg ? 630 : undefined);
 
   // asPath can carry ?query / #hash (e.g. blog filters); those variants are
   // duplicates of the clean URL, so drop them from canonical and hreflang.
@@ -122,11 +133,12 @@ function HeadElement({
           : `${SITE_URL}${softwareApplication.image}`,
         applicationCategory: softwareApplication.applicationCategory || 'WebApplication',
         operatingSystem: 'Web',
-        author: { '@id': `${SITE_URL}#person` },
+        author: { '@id': PERSON_ID },
       }
     : null;
 
-  const schemas = overrideSchemas ?? [personSchema, websiteSchema, breadcrumbSchema, softwareSchema].filter(Boolean);
+  // Breadcrumbs are kept even when a page overrides the main schemas.
+  const schemas = [...(overrideSchemas ?? [personSchema, websiteSchema, softwareSchema]), breadcrumbSchema].filter(Boolean);
 
   return (
     <Head>
@@ -142,7 +154,6 @@ function HeadElement({
 
       {/* Primary SEO Tags */}
       <title>{pageTitle}</title>
-      <meta name='title' content={pageTitle} />
       <meta name='description' content={description} />
       <link rel='canonical' href={canonicalUrl} />
 
@@ -156,12 +167,16 @@ function HeadElement({
       <meta property='og:type' content={ogType} />
       <meta property='og:site_name' content='Golden Ogbeka' />
       <meta property='og:locale' content={OG_LOCALE_MAP[router.locale || 'en'] || 'en_US'} />
+      {LOCALES.filter((l) => l !== (router.locale || 'en')).map((l) => (
+        <meta key={l} property='og:locale:alternate' content={OG_LOCALE_MAP[l]} />
+      ))}
       <meta property='og:url' content={canonicalUrl} />
       <meta property='og:title' content={pageTitle} />
       <meta property='og:description' content={description} />
       <meta property='og:image' content={fullOgImageUrl} />
-      <meta property='og:image:width' content='1200' />
-      <meta property='og:image:height' content='630' />
+      <meta property='og:image:alt' content={pageTitle} />
+      {ogWidth && <meta property='og:image:width' content={String(ogWidth)} />}
+      {ogHeight && <meta property='og:image:height' content={String(ogHeight)} />}
       {ogType === 'article' && articlePublishedTime && (
         <meta property='article:published_time' content={articlePublishedTime} />
       )}
@@ -178,6 +193,7 @@ function HeadElement({
       <meta name='twitter:title' content={pageTitle} />
       <meta name='twitter:description' content={description} />
       <meta name='twitter:image' content={fullOgImageUrl} />
+      <meta name='twitter:image:alt' content={pageTitle} />
 
       {/* Schema.org Structured Data */}
       {schemas.map((schema, i) => (

@@ -115,7 +115,14 @@
   - **Always use `next/image`** with responsive `sizes` attribute. For blog hero images use `priority` and `sizes='(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 720px'`. For card thumbnails use `sizes='(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'`.
   - **OG images** (`ogImagePath`): use the direct path to the original file in `public/` (e.g., `/images/Blog/my-post/hero.png`), NOT a Next.js optimized URL. Social media crawlers cannot fetch `_next/image` URLs.
   - Store blog images in `public/images/Blog/{post-slug}/` directories.
-  - Every blog image box (cards, featured post, hero, post nav, homepage list, index preview) renders through `components/reusable/FittedImage`. It shows the whole image with `object-contain` over a blurred copy of itself, so non-16:9 images (square, A4 certificates) are never cropped. Use it for any new blog image slot instead of a bare `object-cover` `Image`.
+  - Every blog image box (cards, featured post, hero, post nav, homepage list, index preview) renders through `components/reusable/FittedImage`. It shows the whole image with `object-contain` over a blurred copy of itself, so non-16:9 images (square, A4 certificates) are never cropped. Use it for any new blog image slot instead of a bare `object-cover` `Image`. The featured card's image box grows with its text, so it passes `coverLandscape`: landscape images (3:2 or wider) fill it with `object-cover` instead of showing blurred bars.
+
+## SEO
+- `components/layout/HeadElement.tsx` renders title, description, canonical, hreflang (all 10 locales + `x-default`), Open Graph, Twitter and JSON-LD. Titles stay under ~60 characters and descriptions between ~110 and 160 (keys `common:seo.*`, all 10 locales).
+- The person schema has a stable `@id` (`PERSON_ID`, exported from HeadElement). Other schemas (BlogPosting author/publisher, AboutPage, SoftwareApplication) reference it instead of repeating the person. Breadcrumbs are always added, even when a page passes `overrideSchemas`.
+- `og:image:width`/`height` are only emitted when known: the default `/og-image.png` is 1200x630, blog posts pass their image size. Social sites cannot show SVG, so an SVG blog hero needs a rendered `og.png` (1200x675) beside it and `ogImagePath` pointing at it.
+- `next-sitemap.config.js` (runs on `postbuild`) adds hreflang alternates to every URL, sets priority by depth and uses each post's `date` from `data/BlogPosts.ts` as its `<lastmod>`. Commit the regenerated `public/sitemap*.xml` with the change.
+- `next.config.js` image widths are trimmed to what the `sizes` attributes need and `minimumCacheTTL` is 31 days, to keep Vercel image transformations down. Don't add widths back without a `sizes` that needs them.
 
 ## Accessibility (Must Maintain 100%)
 - All interactive elements must have visible focus indicators (`focus-visible:ring-2` or equivalent).

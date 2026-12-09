@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next/pages';
 import AppLayout from '../../components/layout/AppLayout';
-import HeadElement from '../../components/layout/HeadElement';
+import HeadElement, { PERSON_ID } from '../../components/layout/HeadElement';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
 import ValuePillars from '../../components/pages/Home/ValuePillars';
 import ProjectsData from '../../data/Projects';
@@ -47,9 +47,10 @@ export default function About() {
     url: pageUrl,
     mainEntity: {
       '@type': 'Person',
+      '@id': PERSON_ID,
       name: 'Golden Ogbeka',
       url: SITE_URL,
-      image: `${SITE_URL}/og-image.png`,
+      image: `${SITE_URL}/brand/golden-ogbeka.jpg`,
       jobTitle: 'Senior Software Engineer',
       address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Covenant University' },

@@ -7,8 +7,12 @@ const nextConfig = {
 	images: {
 		remotePatterns: [{ protocol: 'https', hostname: 'flagcdn.com' }],
 		formats: ['image/avif', 'image/webp'],
-		deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-		imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+		// Each width x format x source image is a billed Vercel transformation.
+		// Keep only the widths the site's `sizes` attributes actually need.
+		deviceSizes: [640, 828, 1200, 1920],
+		imageSizes: [32, 64, 128, 256, 384],
+		// Static imports have content-hashed URLs, so cached results never go stale.
+		minimumCacheTTL: 2678400,
 	},
 	env: {},
 	poweredByHeader: false,
