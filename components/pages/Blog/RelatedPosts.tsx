@@ -34,7 +34,7 @@ function RelatedPosts({ currentSlug, currentCategory }: RelatedPostsProps) {
       <h2 className='text-3xl sm:text-4xl font-light mb-10'>{t('blog:relatedTitle')}</h2>
       <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
         {related.map((post, index) => (
-          <BlogCard key={post.slug} post={post} index={index} />
+          <BlogCard key={post.slug} post={post} index={index} headingLevel='h3' />
         ))}
       </div>
     </section>

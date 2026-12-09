@@ -21,7 +21,7 @@
 - Fonts: `font-sans` (Inter) for body, `font-display` (Fraunces serif) for headings. Headings use light/normal weight; emphasis is an italic gold word via `HighlightedText` (`.display-em`), not bold.
 - Font `@font-face` rules live in `pages/_document.tsx` and must be injected with `dangerouslySetInnerHTML` (React escapes quotes in `<style>` children, which silently breaks the fonts).
 - Available utility classes: `glass-panel`, `minimal-card` (white bordered card), `soft-card` (zinc-50 card), `reveal`/`reveal.active` (only hidden when `html.js` is set), `link-underline` (animated underline inside a `group`), `signal-bar`, `text-start`/`text-end` (logical alignment for RTL).
-- Reusable layout pieces: `SectionHeader` (homepage section title + optional action), `PageHeader` (inner page title), `ViewAllLink` (the standard "view all" link: label, count pill and arrow circle; render it in the header on desktop and below the section on mobile), `HighlightedText`, `DeviceShowcase` (project thumbnails), `CertificatePreview` (certificate thumbnails).
+- Reusable layout pieces: `SectionHeader` (homepage section title + optional action), `PageHeader` (inner page title), `ViewAllLink` (the standard "view all" link: label, count pill and arrow circle; render it in the header on desktop and below the section on mobile), `HighlightedText`, `DeviceShowcase` (project thumbnails), `CertificatePreview` (certificate thumbnails), `FittedImage` (uncropped image on a blurred self-backdrop; used for blog images).
 - Homepage order: Intro (hero + photo) → CareerSignal → StatementOfValue → ValuePillars → FeaturedProjects → ExperienceSection → OpenSourceSection → CertificationsSection (Education & certifications) → FeaturedBlogPosts. Homepage copy for the hero, ledger and pillars lives in `data/StatementOfValue.ts`, `data/ValuePillars.ts`, `data/CareerMilestones.ts` with translations in the `home` namespace.
 - Typography plugin (`@tailwindcss/typography`) is installed — use `prose prose-zinc dark:prose-invert` for rich text content (blog posts). Use `prose-lg` for larger body text.
 
@@ -94,6 +94,16 @@
 - Related posts: shown after blog content, prioritizes same-category posts, falls back to top 4 posts.
 - Featured blog posts on homepage use the same i18n cherry-picking pattern as featured projects.
 - Related posts are chosen by `getRelatedPosts()` in `RelatedPosts.tsx`; `pages/blog/[slug].tsx` must use the same function so it keeps the right translation keys.
+- **Listing (`pages/blog/index.tsx`)**:
+  - `FeaturedPost.tsx` shows the newest post as a wide lead card. It only appears in grid view, with "All" categories, newest-first sort, no search query and more than one post. It is set apart from the grid by a gold-tinted panel, gold border and a solid "Latest post" badge (`blog:featured.label`). A "More posts" divider (`blog:moreHeading`) follows it. Keep that distinction when restyling.
+  - Pagination is "load more", not page numbers: 9 posts per batch, a "Show more posts" button (`blog:loadMore`) and an `aria-live` count (`blog:showingCount` with `{shown, total}`). `?page=n` means n batches are shown. Focus moves to the first newly shown card.
+  - `BlogCard` exports `CategoryPill` (the pill over the image). The card image is decorative (`alt=''`) because the title is the link text. Pass `headingLevel='h3'` when cards sit under an `h2` (e.g. related posts).
+- **Post page (`BlogDetail.tsx`)**: the header and the reading column (max `48rem`) are centred under the cover image. On `lg` and up, a 3-column grid puts the sticky share rail (`<ShareButtons variant='rail'>`) in the left margin. Below `lg` only the share row after the post is shown. After the body come the share row, `AuthorCard` and `PostNavigation`. `ReadingProgress` is a fixed gold bar tracking the body.
+  - The summary is shown as an italic serif standfirst with a gold left border.
+  - Opening letter: only for `DROP_CAP_LOCALES` (`en`, `fr`, `de`, `es`, `pt`, `ru`), not for CJK or Arabic. A first paragraph of at least `DROP_CAP_MIN_CHARS` (260) characters gets the three-line `.drop-cap`. A shorter one gets `.raised-cap`, which sits on the first line, because a drop cap would hang into the next paragraph and leave a gap. Both classes are in `styles/globals.css`.
+  - **Pull quote**: optional `blog:post.{slug}.pullQuote`. It must be a sentence copied verbatim from that post's paragraphs (in each locale, the matching translated sentence), short and quotable (roughly 45–150 characters). It shows mid-post as an `aria-hidden` figure, since the text is already in the body, and only for posts with 3 or more paragraphs. Every post currently has one. Add one in all 10 locales when you add a post.
+  - `getAdjacentPosts(slug)` in `PostNavigation.tsx` returns the chronologically `previous` (older) and `next` (newer) posts. `[slug].tsx` keeps the title and summary keys for related and adjacent posts when trimming translations. If you change either function, keep that page in sync.
+  - Author card keys: `blog:author.label`, `blog:author.bio`, `blog:author.about`. Post nav keys: `blog:postNav.label`, `.previous`, `.next`.
 
 ### Blog Post Images
 - Blog post images MUST be high quality but optimized for web. Follow these rules:
@@ -105,6 +115,7 @@
   - **Always use `next/image`** with responsive `sizes` attribute. For blog hero images use `priority` and `sizes='(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 720px'`. For card thumbnails use `sizes='(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'`.
   - **OG images** (`ogImagePath`): use the direct path to the original file in `public/` (e.g., `/images/Blog/my-post/hero.png`), NOT a Next.js optimized URL. Social media crawlers cannot fetch `_next/image` URLs.
   - Store blog images in `public/images/Blog/{post-slug}/` directories.
+  - Every blog image box (cards, featured post, hero, post nav, homepage list, index preview) renders through `components/reusable/FittedImage`. It shows the whole image with `object-contain` over a blurred copy of itself, so non-16:9 images (square, A4 certificates) are never cropped. Use it for any new blog image slot instead of a bare `object-cover` `Image`.
 
 ## Accessibility (Must Maintain 100%)
 - All interactive elements must have visible focus indicators (`focus-visible:ring-2` or equivalent).

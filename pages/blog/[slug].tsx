@@ -6,6 +6,7 @@ import HeadElement from '../../components/layout/HeadElement';
 import { SITE_URL } from '../../utils/site';
 import BlogDetail from '../../components/pages/Blog/BlogDetail';
 import RelatedPosts, { getRelatedPosts } from '../../components/pages/Blog/RelatedPosts';
+import { getAdjacentPosts } from '../../components/pages/Blog/PostNavigation';
 import BlogPosts, { BlogPostType } from '../../data/BlogPosts';
 import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
@@ -122,16 +123,18 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
   const common = loadNs('common');
   const blog = loadNs('blog');
 
-  // Must match the posts RelatedPosts renders, or their titles fall back to slugs.
+  // Must match the posts RelatedPosts and PostNavigation render, or their titles fall back to slugs.
   const relatedPosts = post ? getRelatedPosts(post.slug, post.category) : [];
+  const adjacent: ReturnType<typeof getAdjacentPosts> = post ? getAdjacentPosts(post.slug) : {};
+  const linkedPosts = [...relatedPosts, adjacent.previous, adjacent.next].filter((p): p is BlogPostType => Boolean(p));
 
-  // Posts are nested under `post`: keep this post in full, and only title + summary for related posts.
-  type PostText = { title?: string; summary?: string; paragraphs?: string[] };
+  // Posts are nested under `post`: keep this post in full (incl. pullQuote), and only title + summary for linked posts.
+  type PostText = { title?: string; summary?: string; paragraphs?: string[]; pullQuote?: string };
   const allPosts = (blog.post || {}) as Record<string, PostText>;
   const keptPosts: Record<string, PostText> = {};
   if (post && allPosts[post.slug]) keptPosts[post.slug] = allPosts[post.slug];
-  for (const related of relatedPosts) {
-    if (allPosts[related.slug]) {
+  for (const related of linkedPosts) {
+    if (related.slug !== post?.slug && allPosts[related.slug]) {
       keptPosts[related.slug] = { title: allPosts[related.slug].title, summary: allPosts[related.slug].summary };
     }
   }

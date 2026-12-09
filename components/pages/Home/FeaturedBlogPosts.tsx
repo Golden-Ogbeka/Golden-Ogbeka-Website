@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import FittedImage from '../../reusable/FittedImage/FittedImage';
 import { useRouter } from 'next/router';
 import FeaturedBlogPostsData from '../../../data/FeaturedBlogPosts';
 import BlogPosts from '../../../data/BlogPosts';
@@ -52,14 +52,7 @@ export default function FeaturedBlogPosts() {
                   </span>
                 </span>
                 <span className='relative hidden sm:block w-28 h-[72px] rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800'>
-                  <Image
-                    src={post.image}
-                    alt=''
-                    aria-hidden='true'
-                    fill
-                    sizes='112px'
-                    className='object-cover transition-transform duration-500 group-hover:scale-105'
-                  />
+                  <FittedImage src={post.image} alt='' sizes='112px' className='transition-transform duration-500 group-hover:scale-105' />
                 </span>
               </Link>
             </li>

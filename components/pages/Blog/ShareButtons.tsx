@@ -5,6 +5,8 @@ import { trackEvent } from '../../../utils/analytics';
 interface ShareButtonsProps {
   url: string;
   title: string;
+  /** `row` (default): labelled row at the end of the post. `rail`: icon-only column that sticks beside the text on large screens. */
+  variant?: 'row' | 'rail';
 }
 
 const ICONS: Record<string, string> = {
@@ -29,7 +31,7 @@ function BrandIcon({ name }: { name: string }) {
 }
 
 /** Share row at the end of a blog post: network links, copy link and (where supported) the device share sheet. */
-function ShareButtons({ url, title }: ShareButtonsProps) {
+function ShareButtons({ url, title, variant = 'row' }: ShareButtonsProps) {
   const { t } = useTranslation(['blog']);
   const [canNativeShare, setCanNativeShare] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -79,10 +81,58 @@ function ShareButtons({ url, title }: ShareButtonsProps) {
     }
   };
 
+  const copyIcon = (
+    <svg className='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+      {copied ? (
+        <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='m5 12 5 5L20 7' />
+      ) : (
+        <path
+          strokeLinecap='round'
+          strokeLinejoin='round'
+          strokeWidth={1.75}
+          d='M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1'
+        />
+      )}
+    </svg>
+  );
+
+  if (variant === 'rail') {
+    return (
+      <nav aria-label={t('blog:share.title')} className='sticky top-28 flex flex-col items-center gap-2'>
+        <span aria-hidden='true' className='mb-1 h-10 w-px bg-zinc-200 dark:bg-zinc-800' />
+        <ul className='flex flex-col items-center gap-2'>
+          {networks.map((network) => (
+            <li key={network.id}>
+              <a
+                href={network.href}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label={network.label}
+                title={network.label}
+                onClick={() => trackEvent('share', 'blog_share_rail', network.id)}
+                className={buttonClass}
+              >
+                <BrandIcon name={network.id} />
+              </a>
+            </li>
+          ))}
+          <li>
+            <button type='button' onClick={copyLink} aria-label={t('blog:share.copy')} title={t('blog:share.copy')} className={buttonClass}>
+              {copyIcon}
+            </button>
+          </li>
+        </ul>
+        <span className='sr-only' role='status' aria-live='polite'>
+          {copied ? t('blog:share.copied') : ''}
+        </span>
+      </nav>
+    );
+  }
+
   return (
     <section
       aria-labelledby='share-heading'
-      className='max-w-3xl mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-x-5 gap-y-3'
+      className='mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-x-5 gap-y-3'
     >
       <h2 id='share-heading' className='text-xs font-sans font-semibold uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400'>
         {t('blog:share.title')}
@@ -114,18 +164,7 @@ function ShareButtons({ url, title }: ShareButtonsProps) {
         ))}
         <li>
           <button type='button' onClick={copyLink} className={`${buttonClass} !w-auto px-4 gap-2 !flex items-center text-sm`}>
-            <svg className='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
-              {copied ? (
-                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='m5 12 5 5L20 7' />
-              ) : (
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth={1.75}
-                  d='M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1'
-                />
-              )}
-            </svg>
+            {copyIcon}
             {t('blog:share.copy')}
           </button>
         </li>

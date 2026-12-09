@@ -5,6 +5,7 @@ import HeadElement from '../../components/layout/HeadElement';
 import { getLocalizedUrl } from '../../utils/site';
 import BlogPosts, { BLOG_CATEGORIES, BlogCategory, BlogPostType } from '../../data/BlogPosts';
 import BlogCard from '../../components/pages/Blog/BlogCard';
+import FeaturedPost from '../../components/pages/Blog/FeaturedPost';
 import PageHeader from '../../components/reusable/PageHeader/PageHeader';
 import ListingToolbar, { ListingView } from '../../components/reusable/ListingToolbar/ListingToolbar';
 import PreviewIndexList from '../../components/reusable/PreviewIndexList/PreviewIndexList';
@@ -12,6 +13,7 @@ import { useTranslation } from 'next-i18next/pages';
 import { trackEvent } from '../../utils/analytics';
 import { matchesQuery, readingMinutes } from '../../utils/text';
 
+/** Posts revealed per "Show more posts" click. `?page=n` in the URL means n batches are shown. */
 const POSTS_PER_PAGE = 9;
 const VIEW_KEY = 'blog-view';
 const VALID_CATEGORIES: BlogCategory[] = BLOG_CATEGORIES;
@@ -88,28 +90,35 @@ export default function Blog({ readingTimes }: BlogProps) {
           t(`blog:post.${post.slug}.title`, post.slug),
           t(`blog:post.${post.slug}.summary`, ''),
           t(`blog:category.${post.category}`),
-        ])
+        ]),
     );
     return sortPosts(filtered, sortOrder);
   }, [activeCategory, sortOrder, query, t]);
 
-  const totalPages = Math.ceil(filteredAndSorted.length / POSTS_PER_PAGE);
-  const safePage = Math.min(currentPage, Math.max(1, totalPages));
-  const paginatedPosts = filteredAndSorted.slice(
-    (safePage - 1) * POSTS_PER_PAGE,
-    safePage * POSTS_PER_PAGE
-  );
+  // The newest post leads as a wide featured card on the default, unfiltered grid view.
+  const showFeatured =
+    view === 'grid' && activeCategory === 'all' && sortOrder === 'newest' && !query.trim() && filteredAndSorted.length > 1;
+  const featuredPost = showFeatured ? filteredAndSorted[0] : null;
+  const listPosts = showFeatured ? filteredAndSorted.slice(1) : filteredAndSorted;
 
-  const syncUrl = useCallback((cat: BlogCategory | 'all', sort: SortOrder, page: number, search: string) => {
-    const params = new URLSearchParams();
-    if (search.trim()) params.set('q', search.trim());
-    if (cat !== 'all') params.set('category', cat);
-    if (sort !== 'newest') params.set('sort', sort);
-    if (page > 1) params.set('page', String(page));
-    const qs = params.toString();
-    const href = qs ? `/blog?${qs}` : '/blog';
-    router.replace(href, undefined, { shallow: true });
-  }, [router]);
+  const totalPages = Math.max(1, Math.ceil(listPosts.length / POSTS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const shownPosts = listPosts.slice(0, safePage * POSTS_PER_PAGE);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const syncUrl = useCallback(
+    (cat: BlogCategory | 'all', sort: SortOrder, page: number, search: string) => {
+      const params = new URLSearchParams();
+      if (search.trim()) params.set('q', search.trim());
+      if (cat !== 'all') params.set('category', cat);
+      if (sort !== 'newest') params.set('sort', sort);
+      if (page > 1) params.set('page', String(page));
+      const qs = params.toString();
+      const href = qs ? `/blog?${qs}` : '/blog';
+      router.replace(href, undefined, { shallow: true });
+    },
+    [router],
+  );
 
   const handleSearchChange = (value: string) => {
     setQuery(value);
@@ -129,9 +138,16 @@ export default function Blog({ readingTimes }: BlogProps) {
     syncUrl(activeCategory, order, 1, query);
   };
 
-  const handlePageChange = (page: number) => {
+  const handleShowMore = () => {
+    const firstNew = shownPosts.length;
+    const page = safePage + 1;
     setCurrentPage(page);
     syncUrl(activeCategory, sortOrder, page, query);
+    trackEvent('click', 'blog_show_more', String(page));
+    // Move keyboard focus to the first newly shown post.
+    requestAnimationFrame(() => {
+      listRef.current?.querySelectorAll<HTMLAnchorElement>('a[href^="/blog/"]')[firstNew]?.focus();
+    });
   };
 
   const blogUrl = getLocalizedUrl('/blog', router.locale, router.defaultLocale);
@@ -144,9 +160,9 @@ export default function Blog({ readingTimes }: BlogProps) {
     url: blogUrl,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: paginatedPosts.map((post, i) => ({
+      itemListElement: filteredAndSorted.slice(0, shownPosts.length + (featuredPost ? 1 : 0)).map((post, i) => ({
         '@type': 'ListItem',
-        position: (safePage - 1) * POSTS_PER_PAGE + i + 1,
+        position: i + 1,
         url: `${blogUrl}/${post.slug}`,
         item: {
           '@type': 'BlogPosting',
@@ -221,28 +237,39 @@ export default function Blog({ readingTimes }: BlogProps) {
           }
         />
 
-        {view === 'index' ? (
-          <PreviewIndexList
-            startNumber={(safePage - 1) * POSTS_PER_PAGE + 1}
-            items={paginatedPosts.map((post) => ({
-              key: post.slug,
-              href: `/blog/${post.slug}`,
-              title: t(`blog:post.${post.slug}.title`, post.slug),
-              meta: `${t(`blog:category.${post.category}`)} · ${new Date(post.date).toLocaleDateString(router.locale || 'en', {
-                year: 'numeric',
-                month: 'short',
-              })} · ${t('blog:readingTime', { count: readingTimes[post.slug] ?? 1 })}`,
-              image: post.image,
-              onClick: () => trackEvent('click', 'blog_card', post.slug),
-            }))}
-          />
-        ) : (
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
-            {paginatedPosts.map((post, index) => (
-              <BlogCard key={post.slug} post={post} index={index} readingMinutes={readingTimes[post.slug]} />
-            ))}
-          </div>
+        {featuredPost && (
+          <>
+            <FeaturedPost post={featuredPost} readingMinutes={readingTimes[featuredPost.slug]} />
+            <div className='mt-14 mb-6 flex items-center gap-4' aria-hidden='true'>
+              <span className='text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400'>{t('blog:moreHeading')}</span>
+              <span className='h-px flex-1 bg-zinc-200 dark:bg-zinc-800' />
+            </div>
+          </>
         )}
+
+        <div ref={listRef}>
+          {view === 'index' ? (
+            <PreviewIndexList
+              items={shownPosts.map((post) => ({
+                key: post.slug,
+                href: `/blog/${post.slug}`,
+                title: t(`blog:post.${post.slug}.title`, post.slug),
+                meta: `${t(`blog:category.${post.category}`)} · ${new Date(post.date).toLocaleDateString(router.locale || 'en', {
+                  year: 'numeric',
+                  month: 'short',
+                })} · ${t('blog:readingTime', { count: readingTimes[post.slug] ?? 1 })}`,
+                image: post.image,
+                onClick: () => trackEvent('click', 'blog_card', post.slug),
+              }))}
+            />
+          ) : (
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
+              {shownPosts.map((post, index) => (
+                <BlogCard key={post.slug} post={post} index={index % POSTS_PER_PAGE} readingMinutes={readingTimes[post.slug]} />
+              ))}
+            </div>
+          )}
+        </div>
 
         {filteredAndSorted.length === 0 && (
           <p className='text-zinc-500 dark:text-zinc-400 text-center py-16'>
@@ -250,40 +277,25 @@ export default function Blog({ readingTimes }: BlogProps) {
           </p>
         )}
 
-        {totalPages > 1 && (
-          <nav className='flex flex-wrap items-center justify-center gap-2 mt-10 md:mt-16' aria-label={t('blog:pagination.label')}>
+        {shownPosts.length < listPosts.length && (
+          <div className='mt-10 md:mt-14 flex flex-col items-center gap-3'>
             <button
-              onClick={() => handlePageChange(Math.max(1, safePage - 1))}
-              disabled={safePage === 1}
-              className='px-4 py-2 rounded-full text-sm border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-zinc-900 dark:hover:border-zinc-100 transition-colors disabled:opacity-30 disabled:cursor-not-allowed'
-              aria-label={t('blog:pagination.prev')}
+              type='button'
+              onClick={handleShowMore}
+              className='inline-flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:border-zinc-900 dark:hover:border-zinc-100 focus-visible:ring-2 focus-visible:ring-accent transition-colors'
             >
-              {t('blog:pagination.prev')}
+              {t('blog:loadMore')}
+              <svg className='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='m6 9 6 6 6-6' />
+              </svg>
             </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                onClick={() => handlePageChange(page)}
-                className={`w-10 h-10 rounded-full text-sm tabular-nums transition-colors ${
-                  safePage === page
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                }`}
-                aria-label={`${t('blog:pagination.page')} ${page}`}
-                aria-current={safePage === page ? 'page' : undefined}
-              >
-                {page}
-              </button>
-            ))}
-            <button
-              onClick={() => handlePageChange(Math.min(totalPages, safePage + 1))}
-              disabled={safePage === totalPages}
-              className='px-4 py-2 rounded-full text-sm border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-zinc-900 dark:hover:border-zinc-100 transition-colors disabled:opacity-30 disabled:cursor-not-allowed'
-              aria-label={t('blog:pagination.next')}
-            >
-              {t('blog:pagination.next')}
-            </button>
-          </nav>
+            <p className='text-xs text-zinc-500 dark:text-zinc-400' aria-live='polite'>
+              {t('blog:showingCount', {
+                shown: shownPosts.length + (featuredPost ? 1 : 0),
+                total: filteredAndSorted.length,
+              })}
+            </p>
+          </div>
         )}
       </div>
     </AppLayout>

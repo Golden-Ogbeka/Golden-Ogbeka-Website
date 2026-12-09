@@ -1,5 +1,6 @@
-import Image, { StaticImageData } from 'next/image';
+import { StaticImageData } from 'next/image';
 import Link from 'next/link';
+import FittedImage from '../FittedImage/FittedImage';
 import React, { useRef, useState } from 'react';
 
 export interface PreviewIndexItem {
@@ -48,7 +49,7 @@ function PreviewIndexList({ items, startNumber = 1 }: { items: PreviewIndexItem[
           active ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        {active && <Image key={active.key} src={active.image} alt='' fill sizes='320px' className='object-cover gallery-ambient' />}
+        {active && <FittedImage key={active.key} src={active.image} alt='' sizes='320px' className='gallery-ambient' />}
       </li>
 
       {items.map((item, i) => (
@@ -76,7 +77,7 @@ function PreviewIndexList({ items, startNumber = 1 }: { items: PreviewIndexItem[
             <span className='hidden md:block text-sm text-zinc-500 dark:text-zinc-400 truncate'>{item.meta}</span>
             <span className='flex items-center gap-3'>
               <span className='relative lg:hidden w-14 h-10 sm:w-20 sm:h-14 rounded-md overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700'>
-                <Image src={item.image} alt='' fill sizes='80px' className='object-cover' />
+                <FittedImage src={item.image} alt='' sizes='80px' />
               </span>
               <ArrowUpRight className='hidden sm:block text-zinc-400 group-hover:text-accent transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1' />
             </span>

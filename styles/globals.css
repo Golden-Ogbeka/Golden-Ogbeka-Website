@@ -262,3 +262,35 @@
     animation: none;
   }
 }
+
+/* Blog post drop cap: large gold first letter on the opening paragraph (Latin and Cyrillic locales only). */
+/* Contain the floated cap in its own paragraph so it never indents the next one. */
+.drop-cap > p:first-of-type {
+  display: flow-root;
+}
+
+.drop-cap > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 4.1em;
+  line-height: 0.82;
+  font-weight: 400;
+  color: rgb(var(--accent));
+}
+
+[dir='rtl'] .drop-cap > p:first-of-type::first-letter {
+  float: right;
+  margin: 0.08em 0 0 0.12em;
+}
+
+/* Raised cap: same letter, sitting on the first line's baseline instead of dropping beside the paragraph. */
+.raised-cap > p:first-of-type::first-letter {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 3.4em;
+  line-height: 0.9;
+  font-weight: 400;
+  margin-inline-end: 0.04em;
+  color: rgb(var(--accent));
+}
+
