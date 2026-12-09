@@ -106,6 +106,10 @@
   - Author card keys: `blog:author.label`, `blog:author.bio`, `blog:author.about`. Post nav keys: `blog:postNav.label`, `.previous`, `.next`.
 
 ### Blog Post Images
+- **Every post cover is generated** by `scripts/blog-covers/` in one house style ("Quiet Gold", see `PHILOSOPHY.md`): a warm-dark panel on the left with a gold kicker, a Fraunces title with one gold italic word and a short gold rule, and a graded photo on the right. Don't hand-make covers or bake other text into them.
+  - To add or change a cover: add an entry to `covers.json` (`photo` (file name in `photos/`), `credit` (the Unsplash photo URL; a missing photo is downloaded from it at 2400px, so `photos/` is gitignored), `kicker` (the scripture reference or the category), `title` (the English title), `emphasis` (one word of the title), optional `focus` as a CSS `object-position` like `"70% 40%"`), then run `npm run blog:covers -- <slug>`. Add `--preview` to render only to `scripts/blog-covers/out/` for checking.
+  - It needs Edge or Chrome (headless screenshot) and writes `public/images/Blog/<slug>/hero.webp` (1920x1080) and `og.jpg` (1200x630, the left of the cover so the title survives). Import `hero.webp` in `data/BlogPosts.ts` and set `ogImagePath` to `/images/Blog/<slug>/og.jpg`.
+  - Check the result at thumbnail size: the title must read at ~360px wide and the photo's subject must not be cut by the panel. Fix with `focus`, not by editing the template per post.
 - Blog post images MUST be high quality but optimized for web. Follow these rules:
   - **Minimum resolution**: 1200x630px (OG image minimum for social media).
   - **Recommended resolution**: 1920x1080px or wider (16:9 aspect ratio preferred).
@@ -120,7 +124,7 @@
 ## SEO
 - `components/layout/HeadElement.tsx` renders title, description, canonical, hreflang (all 10 locales + `x-default`), Open Graph, Twitter and JSON-LD. Titles stay under ~60 characters and descriptions between ~110 and 160 (keys `common:seo.*`, all 10 locales).
 - The person schema has a stable `@id` (`PERSON_ID`, exported from HeadElement). Other schemas (BlogPosting author/publisher, AboutPage, SoftwareApplication) reference it instead of repeating the person. Breadcrumbs are always added, even when a page passes `overrideSchemas`.
-- `og:image:width`/`height` are only emitted when known: the default `/og-image.png` is 1200x630, blog posts pass their image size. Social sites cannot show SVG, so an SVG blog hero needs a rendered `og.png` (1200x675) beside it and `ogImagePath` pointing at it.
+- `og:image:width`/`height` are only emitted when known: the default `/og-image.png` is 1200x630, blog posts pass 1200x630 for their generated `og.jpg` (otherwise the hero's own size). Social sites cannot show SVG, so never use an SVG as `ogImagePath`.
 - `next-sitemap.config.js` (runs on `postbuild`) adds hreflang alternates to every URL, sets priority by depth and uses each post's `date` from `data/BlogPosts.ts` as its `<lastmod>`. Commit the regenerated `public/sitemap*.xml` with the change.
 - `next.config.js` image widths are trimmed to what the `sizes` attributes need and `minimumCacheTTL` is 31 days, to keep Vercel image transformations down. Don't add widths back without a `sizes` that needs them.
 

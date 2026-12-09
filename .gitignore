@@ -133,3 +133,6 @@ next-env.d.ts
 
 # claude code
 .claude/
+
+# Blog cover source photos (re-downloaded from covers.json by render.js)
+scripts/blog-covers/photos/

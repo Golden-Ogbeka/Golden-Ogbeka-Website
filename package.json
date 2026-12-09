@@ -11,7 +11,8 @@
     "lint:fix": "eslint . --fix",
     "type:check": "next typegen && tsc --noEmit",
     "prepare": "husky",
-    "cert:preview": "node scripts/certificate-preview/make-certificate-preview.mjs"
+    "cert:preview": "node scripts/certificate-preview/make-certificate-preview.mjs",
+    "blog:covers": "node scripts/blog-covers/render.js"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.2",

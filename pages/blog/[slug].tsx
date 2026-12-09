@@ -28,9 +28,9 @@ export default function BlogPost({ post }: BlogPostProps) {
     defaultValue: [],
   }) as string[];
 
-  // SVG heroes have a rendered og.png (1200x675) for social cards; raster heroes are their own og image.
-  const ogSize = post.ogImagePath.endsWith('/og.png')
-    ? { width: 1200, height: 675 }
+  // og.jpg is rendered by scripts/blog-covers at 1200x630; any other og image is the hero itself.
+  const ogSize = post.ogImagePath.endsWith('/og.jpg')
+    ? { width: 1200, height: 630 }
     : { width: post.image.width, height: post.image.height };
   const ogImageUrl = `${SITE_URL}${post.ogImagePath}`;
   const title = t(`blog:post.${post.slug}.title`, post.slug);

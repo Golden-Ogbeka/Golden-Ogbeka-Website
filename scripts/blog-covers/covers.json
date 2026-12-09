@@ -1,0 +1,256 @@
+{
+  "the-greatest-privilege-given-to-man": {
+    "photo": "the-greatest-privilege-given-to-man.jpg",
+    "credit": "https://unsplash.com/photos/S7YqBfkUQeA",
+    "kicker": "After God · Family",
+    "title": "The greatest privilege given to man",
+    "emphasis": "privilege",
+    "focus": "78% 55%"
+  },
+  "you-are-a-product-of-your-imagination": {
+    "photo": "you-are-a-product-of-your-imagination.jpg",
+    "credit": "https://unsplash.com/photos/ndjmIXbZgIA",
+    "kicker": "Personal growth",
+    "title": "You are a product of your imagination",
+    "emphasis": "imagination"
+  },
+  "god-is-not-a-teletubby": {
+    "photo": "god-is-not-a-teletubby.jpg",
+    "credit": "https://unsplash.com/photos/eyBnuDs2Yrg",
+    "kicker": "Hebrews 12:29",
+    "title": "God is not a Teletubby",
+    "emphasis": "not",
+    "focus": "15% 50%"
+  },
+  "the-myth-about-ai-for-businesses": {
+    "photo": "the-myth-about-ai-for-businesses.jpg",
+    "credit": "https://unsplash.com/photos/dfmsZyFVi_I",
+    "kicker": "The myth about AI · I",
+    "title": "AI won't replace your team",
+    "emphasis": "team"
+  },
+  "the-myth-about-ai-for-individuals": {
+    "photo": "the-myth-about-ai-for-individuals.jpg",
+    "credit": "https://unsplash.com/photos/LE2fKER-4sA",
+    "kicker": "The myth about AI · II",
+    "title": "AI isn't taking your job",
+    "emphasis": "job"
+  },
+  "the-myth-about-ai-for-non-ai-users": {
+    "photo": "the-myth-about-ai-for-non-ai-users.jpg",
+    "credit": "https://unsplash.com/photos/qOx9KsvpqcM",
+    "kicker": "The myth about AI · III",
+    "title": "AI isn't as expensive as you think",
+    "emphasis": "expensive"
+  },
+  "africa-needs-more-creators": {
+    "photo": "africa-needs-more-creators.jpg",
+    "credit": "https://unsplash.com/photos/_AIT3BLFIag",
+    "kicker": "Africa & society",
+    "title": "Africa needs more creators",
+    "emphasis": "creators"
+  },
+  "more-countries-need-to-be-like-canada": {
+    "photo": "more-countries-need-to-be-like-canada.jpg",
+    "credit": "https://unsplash.com/photos/rE7DggD6WnA",
+    "kicker": "Africa & society",
+    "title": "More countries need to be like Canada",
+    "emphasis": "Canada"
+  },
+  "do-the-difficult-things": {
+    "photo": "do-the-difficult-things.jpg",
+    "credit": "https://unsplash.com/photos/IQxcuHBF7Uo",
+    "kicker": "Personal growth",
+    "title": "Do the difficult things",
+    "emphasis": "difficult"
+  },
+  "become-part-of-the-solution": {
+    "photo": "become-part-of-the-solution.jpg",
+    "credit": "https://unsplash.com/photos/UdDjFekHQuk",
+    "kicker": "Personal growth",
+    "title": "Become part of the solution",
+    "emphasis": "solution"
+  },
+  "the-force-of-freedom": {
+    "photo": "the-force-of-freedom.jpg",
+    "credit": "https://unsplash.com/photos/3bNmd8lulAY",
+    "kicker": "Personal growth",
+    "title": "The force of freedom",
+    "emphasis": "freedom"
+  },
+  "the-beauty-in-chaos": {
+    "photo": "the-beauty-in-chaos.jpg",
+    "credit": "https://unsplash.com/photos/cFT_Xq4XyA0",
+    "kicker": "Lagos · Africa & society",
+    "title": "The beauty in chaos",
+    "emphasis": "beauty"
+  },
+  "the-ai-shock": {
+    "photo": "the-ai-shock.jpg",
+    "credit": "https://unsplash.com/photos/odyglVvZv18",
+    "kicker": "AI",
+    "title": "The AI shock",
+    "emphasis": "shock"
+  },
+  "super-talented": {
+    "photo": "super-talented.jpg",
+    "credit": "https://unsplash.com/photos/6_eES_wqYJM",
+    "kicker": "Personal growth",
+    "title": "If you are super talented, this is for you",
+    "emphasis": "talented"
+  },
+  "hand-it-over": {
+    "photo": "hand-it-over.jpg",
+    "credit": "https://unsplash.com/photos/olmY3NkTY_M",
+    "kicker": "Luke 7 · 1 Kings 17 · 2 Kings 4",
+    "title": "Hand it over",
+    "emphasis": "over"
+  },
+  "are-you-using-the-right-fuse": {
+    "photo": "are-you-using-the-right-fuse.jpg",
+    "credit": "https://unsplash.com/photos/NboFMr70MtM",
+    "kicker": "Mark 11 · 1 Corinthians 13",
+    "title": "Are you using the right fuse?",
+    "emphasis": "fuse"
+  },
+  "are-we-still-here": {
+    "photo": "are-we-still-here.jpg",
+    "credit": "https://unsplash.com/photos/KmsDi5XH__0",
+    "kicker": "Daniel 3 · Genesis 39",
+    "title": "Are we still here?",
+    "emphasis": "still"
+  },
+  "what-is-in-thanksgiving": {
+    "photo": "what-is-in-thanksgiving.jpg",
+    "credit": "https://unsplash.com/photos/PMDmC2gouOw",
+    "kicker": "John 6 · John 11 · Isaiah 12:3",
+    "title": "What is in thanksgiving?",
+    "emphasis": "thanksgiving"
+  },
+  "he-called-you-friend": {
+    "photo": "he-called-you-friend.jpg",
+    "credit": "https://unsplash.com/photos/CIi3OG6UEb8",
+    "kicker": "John 15:14–15",
+    "title": "He called you friend",
+    "emphasis": "friend"
+  },
+  "what-exactly-was-christs-commandment": {
+    "photo": "what-exactly-was-christs-commandment.jpg",
+    "credit": "https://unsplash.com/photos/mVH02yefmUs",
+    "kicker": "John 13:34",
+    "title": "What exactly was Christ's commandment?",
+    "emphasis": "commandment"
+  },
+  "it-is-not-just-about-you": {
+    "photo": "it-is-not-just-about-you.jpg",
+    "credit": "https://unsplash.com/photos/gBdG886bLDY",
+    "kicker": "John 15 · John 21:15–17",
+    "title": "It is not just about you",
+    "emphasis": "you"
+  },
+  "now-a-christian-what-next": {
+    "photo": "now-a-christian-what-next.jpg",
+    "credit": "https://unsplash.com/photos/wv3IHjIeWh0",
+    "kicker": "Acts 11:26 · Galatians 2:20",
+    "title": "Now a Christian, what next?",
+    "emphasis": "next"
+  },
+  "why-were-you-saved": {
+    "photo": "why-were-you-saved.jpg",
+    "credit": "https://unsplash.com/photos/OUe0CoJ4RHU",
+    "kicker": "John 15:16 · Matthew 6:33",
+    "title": "Why were you saved?",
+    "emphasis": "saved"
+  },
+  "what-do-you-do-before-your-manifestation": {
+    "photo": "what-do-you-do-before-your-manifestation.jpg",
+    "credit": "https://unsplash.com/photos/Zj4y1Ci0yAk",
+    "kicker": "Romans 8:19",
+    "title": "What do you do before your manifestation?",
+    "emphasis": "manifestation"
+  },
+  "its-a-commandment": {
+    "photo": "its-a-commandment.jpg",
+    "credit": "https://unsplash.com/photos/SjU0xmqil8o",
+    "kicker": "Matthew 28:18–20",
+    "title": "It's a commandment",
+    "emphasis": "commandment"
+  },
+  "purpose-and-spirituality": {
+    "photo": "purpose-and-spirituality.jpg",
+    "credit": "https://unsplash.com/photos/5fO9grtkVYo",
+    "kicker": "Jeremiah 29:11 · Jeremiah 33:3",
+    "title": "Purpose and spirituality",
+    "emphasis": "Purpose"
+  },
+  "it-pays-to-serve-god": {
+    "photo": "it-pays-to-serve-god.jpg",
+    "credit": "https://unsplash.com/photos/NsQZkWRUwcs",
+    "kicker": "Deuteronomy 10:12–13",
+    "title": "It pays to serve God",
+    "emphasis": "serve"
+  },
+  "your-first-love": {
+    "photo": "your-first-love.jpg",
+    "credit": "https://unsplash.com/photos/KkqnhL3HjtA",
+    "kicker": "Revelation 2:4–5",
+    "title": "Your first love",
+    "emphasis": "first"
+  },
+  "just-a-reminder": {
+    "photo": "just-a-reminder.jpg",
+    "credit": "https://unsplash.com/photos/yPVQL_FKiV0",
+    "kicker": "Revelation 20:15 · Luke 9:62",
+    "title": "Just a reminder",
+    "emphasis": "reminder"
+  },
+  "your-role-to-play-as-a-christian": {
+    "photo": "your-role-to-play-as-a-christian.jpg",
+    "credit": "https://unsplash.com/photos/G2djeMdYSOM",
+    "kicker": "Genesis 4:2",
+    "title": "Your role to play as a Christian",
+    "emphasis": "role"
+  },
+  "the-tree-of-life": {
+    "photo": "the-tree-of-life.jpg",
+    "credit": "https://unsplash.com/photos/WtjaOw9G5FA",
+    "kicker": "Genesis 2 · John 14:6",
+    "title": "The tree of life",
+    "emphasis": "life"
+  },
+  "its-a-summary": {
+    "photo": "its-a-summary.jpg",
+    "credit": "https://unsplash.com/photos/JYfLlOKRMaE",
+    "kicker": "Romans 13:9–10 · Matthew 7:12",
+    "title": "It's a summary",
+    "emphasis": "summary"
+  },
+  "a-lack-of-direction": {
+    "photo": "a-lack-of-direction.jpg",
+    "credit": "https://unsplash.com/photos/SRpPfMNSY8M",
+    "kicker": "Stop · Think · Choose",
+    "title": "A lack of direction",
+    "emphasis": "direction"
+  },
+  "a-message-for-you": {
+    "photo": "a-message-for-you.jpg",
+    "credit": "https://unsplash.com/photos/lPXQL3fhCpg",
+    "kicker": "The Exodus · Isaiah 30",
+    "title": "A message for you",
+    "emphasis": "message"
+  },
+  "what-real-love-is-like": {
+    "photo": "what-real-love-is-like.jpg",
+    "credit": "https://unsplash.com/photos/a2F5f8aXu_w",
+    "kicker": "A king · A son · A ransom",
+    "title": "What real love is like",
+    "emphasis": "love"
+  },
+  "where-do-you-stand": {
+    "photo": "where-do-you-stand.jpg",
+    "credit": "https://unsplash.com/photos/CoqJGsFVJtM",
+    "kicker": "Deuteronomy 30:19",
+    "title": "Where do you stand?",
+    "emphasis": "stand"
+  }
+}

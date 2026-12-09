@@ -33,7 +33,7 @@ export default function FeaturedPost({ post, readingMinutes }: FeaturedPostProps
           priority
           coverLandscape
           sizes='(max-width: 768px) 100vw, 55vw'
-          className='transition-transform duration-700 group-hover:scale-105'
+          className='object-left transition-transform duration-700 group-hover:scale-105 origin-left'
         />
       </div>
       <div className='p-6 sm:p-8 md:p-10 flex flex-col justify-center'>
