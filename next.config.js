@@ -5,14 +5,10 @@ const nextConfig = {
 	compress: true,
 	i18n,
 	images: {
-		remotePatterns: [{ protocol: 'https', hostname: 'flagcdn.com' }],
-		formats: ['image/avif', 'image/webp'],
-		// Each width x format x source image is a billed Vercel transformation.
-		// Keep only the widths the site's `sizes` attributes actually need.
-		deviceSizes: [640, 828, 1200, 1920],
-		imageSizes: [32, 64, 128, 256, 384],
-		// Static imports have content-hashed URLs, so cached results never go stale.
-		minimumCacheTTL: 2678400,
+		// Images are served as static files, never through Vercel's optimizer: its free tier
+		// (5,000 transformations a month) is too small for this many screenshots, and images
+		// error once it runs out. Keep new files in public/ web-sized instead.
+		unoptimized: true,
 	},
 	env: {},
 	poweredByHeader: false,
