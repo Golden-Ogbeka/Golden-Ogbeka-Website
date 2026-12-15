@@ -158,6 +158,27 @@
   animation: signalPulse 2.4s ease-in-out infinite;
 }
 
+/* 404 page: numerals sliced into waveform bars (LostSignal) */
+@keyframes lostSignalRipple {
+  0%, 100% { transform: translateY(-7px); }
+  50% { transform: translateY(7px); }
+}
+
+/* Moved by the pointer; the transition smooths it and lets it settle back. */
+.lost-signal-bar {
+  transform-origin: 0 180px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lost-signal-slice {
+  animation: lostSignalRipple 4s ease-in-out infinite;
+}
+
+.lost-signal-wave {
+  transform-origin: 0 180px;
+  animation: signalPulse 2.4s ease-in-out infinite;
+}
+
 /* Animated underline for text links (View all, inline links) */
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
@@ -251,7 +272,9 @@
     opacity: 1;
   }
 
-  .signal-bar {
+  .signal-bar,
+  .lost-signal-slice,
+  .lost-signal-wave {
     animation: none;
   }
 
