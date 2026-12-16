@@ -7,6 +7,7 @@ import { toggleDarkMode } from '../../../app/slices/darkModeSlice';
 import { useTranslation } from 'next-i18next/pages';
 import AvatarImage from '../../../public/brand/golden-ogbeka.jpg';
 import { trackEvent } from '../../../utils/analytics';
+import FestiveHat from '../Festive/FestiveHat';
 
 interface LocaleInfo {
   code: string;
@@ -92,14 +93,17 @@ function Navbar() {
           className='h-16 md:h-20 px-4 sm:px-6 lg:px-8 w-full max-w-6xl mx-auto flex flex-row items-center justify-between gap-4'
         >
           <Link href='/' className='flex-shrink-0 flex items-center gap-3 rounded-full'>
-            <Image
-              src={AvatarImage}
-              alt='Golden Ogbeka'
-              width={32}
-              height={32}
-              priority
-              className='object-cover rounded-full'
-            />
+            <span className='relative shrink-0'>
+              <Image
+                src={AvatarImage}
+                alt='Golden Ogbeka'
+                width={32}
+                height={32}
+                priority
+                className='object-cover rounded-full'
+              />
+              <FestiveHat />
+            </span>
             <span className='font-semibold text-[15px] tracking-tight'>Golden Ogbeka</span>
           </Link>
 

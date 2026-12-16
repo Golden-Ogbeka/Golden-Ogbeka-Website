@@ -34,6 +34,13 @@
 - Use `Link` from `next/link` and put `className`, `onClick`, `aria-*` etc. directly on `<Link>` — it renders the `<a>` itself. Never nest an `<a>` inside `<Link>`.
 - Use `Image` from `next/image` for optimized images (modern API: `fill` instead of `layout='fill'`, and Tailwind `object-*` classes instead of `objectFit`/`objectPosition` props).
 
+### Festive Days
+- `utils/occasion.ts` maps dates to an `Occasion`: `birthday` (18 December) and `christmas` (19 December to 4 January, both included), every year, by the visitor's own clock. Christmas copy also wishes a happy New Year because it runs into January. `useOccasion()` returns today's occasion or `null`; it is always `null` in the static HTML, so nothing festive is ever cached.
+- **Preview**: add `?celebrate=birthday` or `?celebrate=christmas` to any URL. It lasts for the browser session; `?celebrate=off` ends it.
+- Pieces, all in `components/layout/Festive/`: `FestiveBanner` (ribbon + `Garland`, under the navbar), `FestiveHat` (navbar avatar), `FestiveFall` (confetti or snow canvas, mounted in `_app.tsx`, runs once per session and on `startShower()`). `Footer` swaps its call to action, and `CareerSignal` turns its gold bars into candles or a tree.
+- Copy is in the `common` namespace under `birthday.*` and `christmas.*`, which have the same keys. A new occasion needs a date and type in `occasion.ts`, the same keys in all 10 locales, and a look in each piece above.
+- The green and red `--festive-*` colours in `globals.css` are for decorations only, never text or controls. All festive motion must respect `prefers-reduced-motion`.
+
 ### Projects Section
 - Project data lives in `data/Projects.ts` (`ProjectType[]`); the homepage subset is `data/FeaturedProjects.ts`.
 - Thumbnails are never a bare cropped image: `components/reusable/DeviceShowcase/` frames them in a **desktop monitor** (web projects) or a **fan of three phones** (mobile apps) on a designed backdrop. It is used by `ProjectCard.tsx` and the homepage `FeaturedProjects.tsx` (which looks up the full project by slug so it gets all screenshots).

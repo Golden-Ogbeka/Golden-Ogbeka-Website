@@ -2,6 +2,7 @@ import React from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { setDarkMode } from '../../app/slices/darkModeSlice';
 import { useTranslation } from 'next-i18next/pages';
+import FestiveBanner from './Festive/FestiveBanner';
 import Footer from './Footer/Footer';
 import Navbar from './Navbar/Navbar';
 
@@ -27,6 +28,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         {t('a11y.skipToContent')}
       </a>
       <Navbar />
+      <FestiveBanner />
       <main id='main-content' className='flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8'>
         {children}
       </main>

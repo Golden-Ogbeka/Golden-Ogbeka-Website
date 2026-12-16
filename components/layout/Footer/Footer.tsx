@@ -3,6 +3,7 @@ import HighlightedText from '../../reusable/HighlightedText/HighlightedText';
 import ContactCard from './ContactCard';
 import { CALENDLY_URL, CONTACT_EMAIL } from '../../../utils/site';
 import { trackEvent } from '../../../utils/analytics';
+import { useOccasion } from '../../../utils/occasion';
 
 const CONTACTS = [
   { key: 'footer.bookCall', value: 'calendly.com/goldenogbeka', href: CALENDLY_URL },
@@ -14,6 +15,7 @@ const CONTACTS = [
 
 function Footer() {
   const { t } = useTranslation(['common']);
+  const occasion = useOccasion();
   const year = new Date().getFullYear();
 
   return (
@@ -21,10 +23,13 @@ function Footer() {
       <div className='max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-12'>
         <div className='md:col-span-7'>
           <h2 className='text-4xl sm:text-5xl md:text-6xl font-light leading-[1.05]'>
-            <HighlightedText text={t('footer.ctaTitle')} highlight={t('footer.ctaHighlight')} />
+            <HighlightedText
+              text={t(occasion ? `${occasion}.footerTitle` : 'footer.ctaTitle')}
+              highlight={t(occasion ? `${occasion}.footerHighlight` : 'footer.ctaHighlight')}
+            />
           </h2>
           <p className='mt-6 text-zinc-600 dark:text-zinc-400 text-base md:text-lg max-w-lg leading-relaxed'>
-            {t('footer.ctaSubtitle')}
+            {t(occasion ? `${occasion}.footerSubtitle` : 'footer.ctaSubtitle')}
           </p>
           <div className='mt-8 flex flex-wrap items-center gap-3'>
             <a
@@ -40,11 +45,11 @@ function Footer() {
               </svg>
             </a>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`mailto:${CONTACT_EMAIL}${occasion ? `?subject=${encodeURIComponent(t(`${occasion}.wishSubject`))}` : ''}`}
               onClick={() => trackEvent('click', 'contact', 'Email (footer CTA)')}
               className='inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-zinc-300 dark:border-zinc-700 font-medium hover:border-zinc-900 dark:hover:border-zinc-100 focus-visible:ring-2 focus-visible:ring-accent transition-colors'
             >
-              {t('footer.ctaButton')}
+              {t(occasion ? `${occasion}.sendWish` : 'footer.ctaButton')}
             </a>
           </div>
         </div>
