@@ -20,8 +20,8 @@ function Footer() {
 
   return (
     <footer id='contact' className='mt-24 md:mt-32 border-t border-zinc-200 dark:border-zinc-800'>
-      <div className='max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-12'>
-        <div className='md:col-span-7'>
+      <div className='max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12'>
+        <div className='lg:col-span-7'>
           <h2 className='text-4xl sm:text-5xl md:text-6xl font-light leading-[1.05]'>
             <HighlightedText
               text={t(occasion ? `${occasion}.footerTitle` : 'footer.ctaTitle')}
@@ -53,7 +53,7 @@ function Footer() {
             </a>
           </div>
         </div>
-        <div className='md:col-span-5 md:self-end'>
+        <div className='lg:col-span-5 lg:self-end'>
           <h3 className='text-xs font-sans font-semibold uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400 mb-2'>
             {t('footer.title')}
           </h3>

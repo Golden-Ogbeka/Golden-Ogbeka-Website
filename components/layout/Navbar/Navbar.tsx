@@ -107,12 +107,12 @@ function Navbar() {
             <span className='font-semibold text-[15px] tracking-tight'>Golden Ogbeka</span>
           </Link>
 
-          <div className='flex flex-row items-center gap-1 sm:gap-3 md:gap-7'>
+          <div className='flex flex-row items-center gap-1 sm:gap-3 lg:gap-7'>
             {NAV_LINKS.map((link) => {
               const active = router.pathname.startsWith(link.href);
               return (
                 <Link key={link.href} href={link.href}
-                  className={`${linkClass} hidden md:block ${active ? '!text-zinc-900 dark:!text-zinc-100 font-medium' : ''}`}
+                  className={`${linkClass} hidden lg:block ${active ? '!text-zinc-900 dark:!text-zinc-100 font-medium' : ''}`}
                   aria-current={active ? 'page' : undefined}
                   onClick={() => trackEvent('click', 'navigation', link.track)}
                 >
@@ -126,7 +126,7 @@ function Navbar() {
               rel='noopener noreferrer'
               download='Golden_Ogbeka_Resume'
               onClick={() => trackEvent('download', 'engagement', 'Resume Download')}
-              className='hidden md:inline-block text-sm font-medium px-4 py-2 rounded-full border border-zinc-300 dark:border-zinc-700 hover:border-zinc-900 dark:hover:border-zinc-100 transition-colors'
+              className='hidden lg:inline-block text-sm font-medium px-4 py-2 rounded-full border border-zinc-300 dark:border-zinc-700 hover:border-zinc-900 dark:hover:border-zinc-100 transition-colors'
             >
               {t('nav.resume')}
             </a>
@@ -237,7 +237,7 @@ function Navbar() {
               aria-expanded={menuOpen}
               aria-controls='mobile-menu'
               aria-label={menuOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
-              className='md:hidden p-2 -mr-2 rtl:mr-0 rtl:-ml-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors'
+              className='lg:hidden p-2 -mr-2 rtl:mr-0 rtl:-ml-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors'
             >
               <svg className='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
                 {menuOpen ? (
@@ -254,7 +254,7 @@ function Navbar() {
       {menuOpen && (
         <div
           id='mobile-menu'
-          className='md:hidden fixed inset-x-0 top-16 bottom-0 z-30 bg-lightBg dark:bg-darkBg border-t border-zinc-200 dark:border-zinc-800 overflow-y-auto animate-fade-in-up'
+          className='lg:hidden fixed inset-x-0 top-16 md:top-20 bottom-0 z-30 bg-lightBg dark:bg-darkBg border-t border-zinc-200 dark:border-zinc-800 overflow-y-auto animate-fade-in-up'
         >
           <ul className='px-4 sm:px-6 pt-4'>
             {[{ href: '/', key: 'nav.home', track: 'Home' }, ...NAV_LINKS].map((link) => {
