@@ -343,7 +343,8 @@ const Projects: ProjectType[] = [
     ],
     featured: true,
     apiLink: 'https://testimonies-com-backend.onrender.com/docs/user/',
-    codeLink: 'https://github.com/Golden-Ogbeka/testimonies-com-web-client',
+    // Private repository
+    // codeLink: 'https://github.com/Golden-Ogbeka/testimonies-com-web-client',
     liveLink: 'https://testimonies-com-web.vercel.app/',
     videoDemoLink: 'https://www.youtube.com/watch?v=8_foaT-G4ys',
   },
@@ -421,7 +422,8 @@ const Projects: ProjectType[] = [
     ],
     featured: true,
     apiLink: 'https://testimonies-com-backend.onrender.com/docs/user/',
-    codeLink: 'https://github.com/Golden-Ogbeka/testimonies_mobile_react_native',
+    // Private repository
+    // codeLink: 'https://github.com/Golden-Ogbeka/testimonies_mobile_react_native',
     videoDemoLink: 'https://www.youtube.com/watch?v=rzhaCN63onw',
   },
   {
@@ -721,7 +723,8 @@ const Projects: ProjectType[] = [
       TestimoniesWebAdmin5,
     ],
     apiLink: 'https://testimonies-com-backend.onrender.com/docs/user/',
-    codeLink: 'https://github.com/Golden-Ogbeka/testimonies-com-web-admin',
+    // Private repository
+    // codeLink: 'https://github.com/Golden-Ogbeka/testimonies-com-web-admin',
     videoDemoLink: 'https://www.youtube.com/watch?v=0MKILEaQpbc',
   },
   {
