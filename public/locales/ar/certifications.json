@@ -46,14 +46,14 @@
   ],
   "certification.5.title": "Six Sigma White Belt Certification",
   "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.intro": "تصدر هذه الشهادة عن Council for Six Sigma Certification (C.S.S.C)، وتبني معرفة عملية بمبادئ Lean Six Sigma وأساليب تحسين العمليات وحل المشكلات المستند إلى البيانات.",
   "certification.5.benefit.points": [
-    "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
-    "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
-    "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
-    "Meets the degree requirements for graduate roles and advanced study programmes."
+    "تُثبت فهم المبادئ الأساسية لـ Six Sigma، بما في ذلك إطار التحسين DMAIC.",
+    "تعزز حل المشكلات والتفكير المستند إلى البيانات بما ينطبق على تسليم البرمجيات والعمليات.",
+    "تضيف مؤهلًا معترفًا به عالميًا في التحسين المستمر يكمل الخبرة التقنية والإدارية.",
+    "توفر مسارًا واضحًا للتقدم نحو مستويات Yellow وGreen وBlack Belt."
   ],
-  "certification.6.title": "درجة البكالوريوس في علوم الكمبيوتر (الدرجة الأولى)",
+  "certification.6.title": "درجة البكالوريوس في علوم الحاسوب (مرتبة الشرف الأولى)",
   "certification.6.organization": "Covenant University",
   "certification.6.benefit.intro": "درجة بكالوريوس بمرتبة الشرف الأولى في علوم الكمبيوتر من Covenant University، توفر أساساً أكاديمياً متيناً لمسار مهني في هندسة البرمجيات.",
   "certification.6.benefit.points": [
@@ -260,7 +260,7 @@
   "education.8.institution": "Jobberman Nigeria",
   "education.9.degree": "دبلوم في تطوير القيادة",
   "education.9.institution": "African Leadership Development Centre",
-  "education.10.degree": "درجة البكالوريوس في علوم الكمبيوتر (الدرجة الأولى)",
+  "education.10.degree": "درجة البكالوريوس في علوم الحاسوب (مرتبة الشرف الأولى)",
   "education.10.institution": "Covenant University",
   "viewCertificate": "عرض الشهادة",
   "education.0.degree": "ماستر إدارة الأعمال (MBA)",

@@ -46,14 +46,14 @@
   ],
   "certification.5.title": "Six Sigma White Belt Certification",
   "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.intro": "Council for Six Sigma Certification (C.S.S.C) が発行するこの認定は、Lean Six Sigma の原則、プロセス改善の手法、データに基づく問題解決についての実践的な知識を養います。",
   "certification.5.benefit.points": [
-    "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
-    "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
-    "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
-    "Meets the degree requirements for graduate roles and advanced study programmes."
+    "DMAIC 改善フレームワークを含む、Six Sigma の基本原則への理解を示します。",
+    "ソフトウェアデリバリーや業務運用に応用できる問題解決力とデータに基づく思考を強化します。",
+    "技術力とマネジメント力を補完する、世界的に認められた継続的改善の資格を加えます。",
+    "Yellow、Green、Black Belt へ進む明確な道筋を示します。"
   ],
-  "certification.6.title": "コンピューターサイエンス学士号（優等）",
+  "certification.6.title": "コンピューターサイエンス学士号（最優等、First Class）",
   "certification.6.organization": "Covenant University",
   "certification.6.benefit.intro": "Covenant Universityで取得したコンピューターサイエンス優等学士号は、ソフトウェアエンジニアとしての強固な学術基盤を提供します。",
   "certification.6.benefit.points": [
@@ -246,7 +246,7 @@
   "education.1.institution": "Unicaf University",
   "education.2.degree": "組織リーダーシップ：従業員の能力最大化による成功",
   "education.2.institution": "University of California, Riverside",
-  "education.3.degree": "B.Sc. 産業数学専攻",
+  "education.3.degree": "AWS Technical Essentials",
   "education.3.institution": "Amazon Web Services (AWS)",
   "education.4.degree": "コンテンツマーケティング",
   "education.4.institution": "Hubspot Academy",
@@ -260,7 +260,7 @@
   "education.8.institution": "Jobberman Nigeria",
   "education.9.degree": "リーダーシップ開発ディプロマ",
   "education.9.institution": "African Leadership Development Centre",
-  "education.10.degree": "コンピューターサイエンス学士号（優等）",
+  "education.10.degree": "コンピューターサイエンス学士号（最優等、First Class）",
   "education.10.institution": "Covenant University",
   "viewCertificate": "証明書を見る",
   "viewValueImpact": "付加価値の効果を見る",

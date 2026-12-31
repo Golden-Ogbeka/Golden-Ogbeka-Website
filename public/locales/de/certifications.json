@@ -46,14 +46,14 @@
   ],
   "certification.5.title": "Six Sigma White Belt Certification",
   "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.intro": "Diese vom Council for Six Sigma Certification (C.S.S.C) ausgestellte Zertifizierung vermittelt praktisches Wissen über Lean-Six-Sigma-Prinzipien, Methoden der Prozessverbesserung und datengestützte Problemlösung.",
   "certification.5.benefit.points": [
-    "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
-    "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
-    "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
-    "Meets the degree requirements for graduate roles and advanced study programmes."
+    "Belegt das Verständnis der zentralen Six-Sigma-Prinzipien, einschließlich des DMAIC-Verbesserungsrahmens.",
+    "Stärkt Problemlösung und datengestütztes Denken für Softwarebereitstellung und Betrieb.",
+    "Ergänzt technische und Führungskompetenz um einen weltweit anerkannten Nachweis für kontinuierliche Verbesserung.",
+    "Bietet einen klaren Weg zu den Stufen Yellow, Green und Black Belt."
   ],
-  "certification.6.title": "Bachelor-Abschluss in Informatik (erste Klasse)",
+  "certification.6.title": "Bachelor-Abschluss in Informatik (First Class, mit Auszeichnung)",
   "certification.6.organization": "Covenant University",
   "certification.6.benefit.intro": "Ein Bachelorabschluss in Informatik (First Class Honours) der Covenant University, der eine solide akademische Grundlage für eine Karriere in der Softwareentwicklung bietet.",
   "certification.6.benefit.points": [
@@ -260,7 +260,7 @@
   "education.8.institution": "Jobberman Nigeria",
   "education.9.degree": "Diplom in Führungskräfteentwicklung",
   "education.9.institution": "African Leadership Development Centre",
-  "education.10.degree": "Bachelor-Abschluss in Informatik (erste Klasse)",
+  "education.10.degree": "Bachelor-Abschluss in Informatik (First Class, mit Auszeichnung)",
   "education.10.institution": "Covenant University",
   "viewCertificate": "Zertifikat ansehen",
   "viewValueImpact": "Wertbeitrag (Nutzen) anzeigen",

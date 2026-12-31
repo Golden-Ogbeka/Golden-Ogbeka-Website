@@ -46,14 +46,14 @@
   ],
   "certification.5.title": "Six Sigma White Belt Certification",
   "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.intro": "Council for Six Sigma Certification (C.S.S.C)에서 발급한 이 인증은 Lean Six Sigma 원칙, 프로세스 개선 방법, 데이터 기반 문제 해결에 대한 실무 지식을 길러 줍니다.",
   "certification.5.benefit.points": [
-    "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
-    "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
-    "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
-    "Meets the degree requirements for graduate roles and advanced study programmes."
+    "DMAIC 개선 프레임워크를 포함한 Six Sigma 핵심 원칙에 대한 이해를 입증합니다.",
+    "소프트웨어 딜리버리와 운영에 적용할 수 있는 문제 해결력과 데이터 기반 사고를 강화합니다.",
+    "기술 및 관리 전문성을 보완하는, 세계적으로 인정받는 지속적 개선 자격을 더합니다.",
+    "Yellow, Green, Black Belt 단계로 나아가는 명확한 경로를 제공합니다."
   ],
-  "certification.6.title": "컴퓨터 과학 학사 (일등급)",
+  "certification.6.title": "컴퓨터 과학 학사 (최우등, First Class)",
   "certification.6.organization": "Covenant University",
   "certification.6.benefit.intro": "Covenant University의 컴퓨터 과학 일등급 우등 학위로, 소프트웨어 엔지니어링 경력에 강력한 학문적 기반을 제공합니다.",
   "certification.6.benefit.points": [
@@ -246,7 +246,7 @@
   "education.1.institution": "Unicaf University",
   "education.2.degree": "조직 리더십: 직원 역량 극대화를 통한 성공",
   "education.2.institution": "University of California, Riverside",
-  "education.3.degree": "B.Sc. 산업수학 전공",
+  "education.3.degree": "AWS Technical Essentials",
   "education.3.institution": "Amazon Web Services (AWS)",
   "education.4.degree": "콘텐츠 마케팅",
   "education.4.institution": "Hubspot Academy",
@@ -260,7 +260,7 @@
   "education.8.institution": "Jobberman Nigeria",
   "education.9.degree": "리더십 개발 디플로마",
   "education.9.institution": "African Leadership Development Centre",
-  "education.10.degree": "컴퓨터 과학 학사 (일등급)",
+  "education.10.degree": "컴퓨터 과학 학사 (최우등, First Class)",
   "education.10.institution": "Covenant University",
   "viewCertificate": "인증서 보기",
   "viewValueImpact": "가치 영향 보기 (혜택)",

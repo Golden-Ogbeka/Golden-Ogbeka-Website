@@ -46,14 +46,14 @@
   ],
   "certification.5.title": "Six Sigma White Belt Certification",
   "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.intro": "Emitida por el Council for Six Sigma Certification (C.S.S.C), esta certificación aporta un conocimiento práctico de los principios de Lean Six Sigma, los métodos de mejora de procesos y la resolución de problemas basada en datos.",
   "certification.5.benefit.points": [
-    "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
-    "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
-    "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
-    "Meets the degree requirements for graduate roles and advanced study programmes."
+    "Demuestra comprensión de los principios fundamentales de Six Sigma, incluido el marco de mejora DMAIC.",
+    "Refuerza la resolución de problemas y el pensamiento basado en datos, aplicables a la entrega de software y a las operaciones.",
+    "Añade una credencial de mejora continua reconocida mundialmente que complementa la experiencia técnica y de gestión.",
+    "Ofrece un camino claro de progreso hacia los niveles Yellow, Green y Black Belt."
   ],
-  "certification.6.title": "Licenciatura en Informática (Primera Promoción)",
+  "certification.6.title": "Licenciatura en Informática (First Class, máxima distinción)",
   "certification.6.organization": "Covenant University",
   "certification.6.benefit.intro": "Una Licenciatura con honores de Primera Clase en Informática de Covenant University, que proporciona una sólida base académica para una carrera en ingeniería de software.",
   "certification.6.benefit.points": [
@@ -260,7 +260,7 @@
   "education.8.institution": "Jobberman Nigeria",
   "education.9.degree": "Diplomado en Desarrollo de Liderazgo",
   "education.9.institution": "African Leadership Development Centre",
-  "education.10.degree": "Licenciatura en Informática (Primera Promoción)",
+  "education.10.degree": "Licenciatura en Informática (First Class, máxima distinción)",
   "education.10.institution": "Covenant University",
   "viewCertificate": "Ver certificado",
   "viewValueImpact": "Ver impacto de valor (beneficio)",
