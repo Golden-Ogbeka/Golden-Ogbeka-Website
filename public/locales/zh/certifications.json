@@ -46,14 +46,14 @@
   ],
   "certification.5.title": "Six Sigma White Belt Certification",
   "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.intro": "该认证由 Council for Six Sigma Certification (C.S.S.C) 颁发，培养对 Lean Six Sigma 原则、流程改进方法和数据驱动问题解决的实用知识。",
   "certification.5.benefit.points": [
-    "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
-    "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
-    "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
-    "Meets the degree requirements for graduate roles and advanced study programmes."
+    "证明理解 Six Sigma 核心原则，包括 DMAIC 改进框架。",
+    "强化适用于软件交付和运营的问题解决能力与数据思维。",
+    "增添一项全球认可的持续改进资质，与技术和管理专长相辅相成。",
+    "提供通往 Yellow、Green 和 Black Belt 级别的清晰进阶路径。"
   ],
-  "certification.6.title": "计算机科学学士学位（一级荣誉）",
+  "certification.6.title": "计算机科学学士学位（一等荣誉）",
   "certification.6.organization": "Covenant University",
   "certification.6.benefit.intro": "Covenant University颁发的计算机科学一级荣誉学士学位，为软件工程职业生涯奠定坚实的学术基础。",
   "certification.6.benefit.points": [
@@ -260,7 +260,7 @@
   "education.8.institution": "Jobberman Nigeria",
   "education.9.degree": "领导力发展文凭",
   "education.9.institution": "African Leadership Development Centre",
-  "education.10.degree": "计算机科学学士学位（一级荣誉）",
+  "education.10.degree": "计算机科学学士学位（一等荣誉）",
   "education.10.institution": "Covenant University",
   "viewCertificate": "查看证书",
   "viewValueImpact": "查看价值影响（益处）",

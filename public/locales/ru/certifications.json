@@ -46,12 +46,12 @@
   ],
   "certification.5.title": "Six Sigma White Belt Certification",
   "certification.5.organization": "Council for Six Sigma Certification (C.S.S.C)",
-  "certification.5.benefit.intro": "A First Class honours degree in Computer Science from Covenant University, providing a strong academic foundation for a career in software engineering.",
+  "certification.5.benefit.intro": "Эта сертификация, выданная Council for Six Sigma Certification (C.S.S.C), даёт практические знания принципов Lean Six Sigma, методов улучшения процессов и решения проблем на основе данных.",
   "certification.5.benefit.points": [
-    "First Class standing signals exceptional academic discipline, analytical ability, and intellectual rigour.",
-    "Covers core software engineering foundations: algorithms, data structures, databases, and systems design.",
-    "Provides the theoretical grounding behind the technologies used in day-to-day engineering work.",
-    "Meets the degree requirements for graduate roles and advanced study programmes."
+    "Подтверждает понимание основных принципов Six Sigma, включая модель улучшения DMAIC.",
+    "Укрепляет навыки решения проблем и мышление на основе данных, применимые к поставке ПО и операционной деятельности.",
+    "Добавляет признанную во всём мире квалификацию в области непрерывного улучшения, дополняющую технический и управленческий опыт.",
+    "Открывает понятный путь к уровням Yellow, Green и Black Belt."
   ],
   "certification.6.title": "Степень бакалавра в области компьютерных наук (с отличием)",
   "certification.6.organization": "Covenant University",
